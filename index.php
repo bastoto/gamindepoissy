@@ -564,6 +564,7 @@
     </div>
 
     <!-- Scripts -->
+    <script src="js/content-loader.js"></script>
     <script src="js/main.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/reservation.js"></script>
