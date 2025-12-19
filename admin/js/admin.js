@@ -220,6 +220,7 @@ function createMenuItemElement(category, item, index) {
         <div class="menu-item-fields">
             <input type="text" class="form-control" placeholder="Name" value="${item.name}" data-field="name">
             <input type="text" class="form-control" placeholder="Price (€)" value="${item.price}" data-field="price">
+            <input type="text" class="form-control" placeholder="Image URL (optional)" value="${item.imageUrl || ''}" data-field="imageUrl">
             <input type="text" class="form-control" placeholder="Description (optional)" value="${item.description || ''}" data-field="description">
             <input type="text" class="form-control" placeholder="Note (optional)" value="${item.note || ''}" data-field="note">
         </div>
@@ -237,6 +238,7 @@ window.addMenuItem = function (category) {
         name: '',
         price: '',
         description: '',
+        imageUrl: '',
         note: ''
     };
 
@@ -375,8 +377,9 @@ function collectMenuData() {
                 id: 'item-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9),
                 name: fields[0].value,
                 price: fields[1].value,
-                description: fields[2].value,
-                note: fields[3].value
+                imageUrl: fields[2].value,
+                description: fields[3].value,
+                note: fields[4].value
             };
             items.push(item);
         });

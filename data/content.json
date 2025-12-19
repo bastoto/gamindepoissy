@@ -10,6 +10,7 @@
                 "id": "formule-gamin",
                 "name": "Formule du Gamin",
                 "price": "19.50",
+                "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400",
                 "description": "Plat formule + Tarte du jour + Café bio",
                 "note": "Mar-Ven, 12h-14h"
             },
@@ -17,6 +18,7 @@
                 "id": "menu-enfant",
                 "name": "Menu Enfant",
                 "price": "12.00",
+                "imageUrl": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400",
                 "description": "Jus de fruit + Plat au choix + Glace artisanale",
                 "note": ""
             },
@@ -24,6 +26,7 @@
                 "id": "happy-hour",
                 "name": "Happy Hour",
                 "price": "5.50",
+                "imageUrl": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400",
                 "description": "Bière Sirius ou Cocktail \"Le Gamin\"",
                 "note": "Mar-Ven, 16h-19h",
                 "highlight": true
@@ -34,30 +37,35 @@
                 "id": "oeufs-mimosa",
                 "name": "Œufs Mimosa Bio",
                 "price": "6.80",
+                "imageUrl": "https://images.unsplash.com/photo-1587486937773-e8c1c4d3a8b5?w=400",
                 "description": ""
             },
             {
                 "id": "falafels",
                 "name": "Falafels Maison",
                 "price": "8.50",
+                "imageUrl": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400",
                 "description": ""
             },
             {
                 "id": "briques-chevre",
                 "name": "Briques de Chèvre",
                 "price": "9.50",
+                "imageUrl": "https://images.unsplash.com/photo-1619158401362-c0e6b4e8e4e6?w=400",
                 "description": ""
             },
             {
                 "id": "accras",
                 "name": "Accras de Morue",
                 "price": "9.50",
+                "imageUrl": "https://images.unsplash.com/photo-1625938145312-598e25ca1f6c?w=400",
                 "description": ""
             },
             {
                 "id": "charcuterie",
                 "name": "Planche de Charcuterie",
                 "price": "12.00",
+                "imageUrl": "https://images.unsplash.com/photo-1542843137-8791a6904d14?w=400",
                 "description": ""
             }
         ],
@@ -67,24 +75,28 @@
                     "id": "confit-canard",
                     "name": "Confit de Canard",
                     "price": "19.50",
+                    "imageUrl": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400",
                     "description": ""
                 },
                 {
                     "id": "magret-canard",
                     "name": "Magret de Canard",
                     "price": "19.50",
+                    "imageUrl": "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=400",
                     "description": ""
                 },
                 {
                     "id": "andouillette",
                     "name": "Andouillette",
                     "price": "17.50",
+                    "imageUrl": "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=400",
                     "description": ""
                 },
                 {
                     "id": "faux-filet",
                     "name": "Faux-Filet",
                     "price": "19.50",
+                    "imageUrl": "https://images.unsplash.com/photo-1558030006-450675393462?w=400",
                     "description": ""
                 }
             ],
@@ -93,18 +105,21 @@
                     "id": "buns-classique",
                     "name": "Buns Classique",
                     "price": "17.50",
+                    "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400",
                     "description": ""
                 },
                 {
                     "id": "burger-bbq",
                     "name": "Burger BBQ",
                     "price": "18.50",
+                    "imageUrl": "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400",
                     "description": ""
                 },
                 {
                     "id": "burger-poulet",
                     "name": "Burger Poulet",
                     "price": "17.50",
+                    "imageUrl": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=400",
                     "description": ""
                 }
             ],
@@ -113,12 +128,14 @@
                     "id": "lasagnes-veggie",
                     "name": "Lasagnes Veggie",
                     "price": "17.50",
+                    "imageUrl": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400",
                     "description": ""
                 },
                 {
                     "id": "ravioles",
                     "name": "Ravioles du Dauphiné",
                     "price": "17.50",
+                    "imageUrl": "https://images.unsplash.com/photo-1587740908075-9e245070dfaa?w=400",
                     "description": ""
                 }
             ]
@@ -128,18 +145,21 @@
                 "id": "cesar",
                 "name": "Salade César",
                 "price": "16.50",
+                "imageUrl": "https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400",
                 "description": ""
             },
             {
                 "id": "berger",
                 "name": "Salade du Berger",
                 "price": "17.50",
+                "imageUrl": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400",
                 "description": "Chèvre chaud"
             },
             {
                 "id": "farfalle",
                 "name": "Salade Farfalle",
                 "price": "18.00",
+                "imageUrl": "https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=400",
                 "description": ""
             }
         ],
@@ -148,18 +168,21 @@
                 "id": "tartare-trad",
                 "name": "Tartare Traditionnel",
                 "price": "18.50",
+                "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?w=400",
                 "description": ""
             },
             {
                 "id": "tartare-italien",
                 "name": "Tartare Italien",
                 "price": "19.50",
+                "imageUrl": "https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400",
                 "description": ""
             },
             {
                 "id": "tartare-thai",
                 "name": "Tartare Thaï",
                 "price": "19.50",
+                "imageUrl": "https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=400",
                 "description": ""
             }
         ],
@@ -168,18 +191,21 @@
                 "id": "bar-frais",
                 "name": "Bar Frais",
                 "price": "22.50",
+                "imageUrl": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400",
                 "description": ""
             },
             {
                 "id": "tartare-daurade",
                 "name": "Tartare de Daurade",
                 "price": "21.00",
+                "imageUrl": "https://images.unsplash.com/photo-1580959375944-0b6e6d6e5e2a?w=400",
                 "description": ""
             },
             {
                 "id": "pave-saumon",
                 "name": "Pavé de Saumon",
                 "price": "21.00",
+                "imageUrl": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400",
                 "description": ""
             }
         ],
@@ -188,6 +214,7 @@
                 "id": "tiramisu",
                 "name": "Tiramisu \"Légendaire\"",
                 "price": "9.00",
+                "imageUrl": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400",
                 "description": "",
                 "highlight": true
             },
@@ -195,30 +222,35 @@
                 "id": "brioche-perdue",
                 "name": "Brioche Perdue",
                 "price": "9.00",
+                "imageUrl": "https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400",
                 "description": ""
             },
             {
                 "id": "cheesecake",
                 "name": "Cheesecake",
                 "price": "9.00",
+                "imageUrl": "https://images.unsplash.com/photo-1533134486753-c833f0ed4866?w=400",
                 "description": ""
             },
             {
                 "id": "moelleux-chocolat",
                 "name": "Moelleux au Chocolat",
                 "price": "9.00",
+                "imageUrl": "https://images.unsplash.com/photo-1606312619070-d48b4ceb6b55?w=400",
                 "description": ""
             },
             {
                 "id": "cafe-gourmand",
                 "name": "Café Gourmand",
                 "price": "11.00",
+                "imageUrl": "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400",
                 "description": ""
             },
             {
                 "id": "champagne-gourmand",
                 "name": "Champagne Gourmand",
                 "price": "16.00",
+                "imageUrl": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=400",
                 "description": ""
             }
         ]
