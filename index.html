@@ -26,6 +26,7 @@
     <!-- Styles -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/reservation-modal.css">
 
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="images/images.jpg">
@@ -54,7 +55,7 @@
                         <option value="fr">🇫🇷 FR</option>
                         <option value="en">🇬🇧 EN</option>
                     </select>
-                    <a href="#contact" class="btn btn-primary" data-i18n="nav.reserve">Réserver</a>
+                    <button class="btn btn-primary reservation-btn" data-i18n="nav.reserve">Réserver</button>
                 </div>
             </div>
 
@@ -75,7 +76,7 @@
             <p class="hero__subtitle fade-in" data-i18n="hero.subtitle">Cuisine française généreuse et authentique</p>
             <div class="hero__buttons fade-in">
                 <a href="#menu" class="btn btn-primary" data-i18n="hero.viewMenu">Voir le menu</a>
-                <a href="#contact" class="btn btn-secondary" data-i18n="hero.reserve">Réserver une table</a>
+                <button class="btn btn-secondary reservation-btn" data-i18n="hero.reserve">Réserver une table</button>
             </div>
         </div>
         <div class="hero__scroll">
@@ -489,8 +490,8 @@
                     <div class="contact__cta">
                         <a href="tel:+33139195903" class="btn btn-primary" data-i18n="contact.call">Appeler
                             maintenant</a>
-                        <a href="mailto:contactlegamindepoissy@gmail.com" class="btn btn-secondary"
-                            data-i18n="contact.reserve">Réserver une table</a>
+                        <button class="btn btn-secondary reservation-btn" data-i18n="contact.reserve">Réserver une
+                            table</button>
                     </div>
                 </div>
 
@@ -539,9 +540,30 @@
         </div>
     </footer>
 
+    <!-- Reservation Modal -->
+    <div class="reservation-modal" id="reservation-modal">
+        <div class="reservation-modal__overlay"></div>
+        <div class="reservation-modal__content">
+            <button class="reservation-modal__close" id="close-modal">
+                <span>&times;</span>
+            </button>
+            <div class="reservation-modal__header">
+                <h2 data-i18n="modal.title">Réserver une table</h2>
+            </div>
+            <div class="reservation-modal__body">
+                <iframe id="reservationWidget"
+                    src="https://reservation.dish.co/widget/hydra-88ede1f0-579c-11ee-a000-7bfc336b06dc?&eid=hydra-88ede1f0-579c-11ee-a000-7bfc336b06dc&tagid=hors-hydra-88ede1f0-579c-11ee-a000-7bfc336b06dc&width=100%&height=500&foregroundColor=#575656&backgroundColor=#fff&linkColor=&errorColor=#ffa500&primaryButtonForegroundColor=#fff&primaryButtonBackgroundColor=#ff5722&secondaryButtonForegroundColor=#000&secondaryButtonBackgroundColor=#fff&cookieAcceptanceLevel=2"
+                    width="100%" height="600" frameborder="0">
+                    <p>Your browser does not support iframes.</p>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
     <script src="js/main.js"></script>
     <script src="js/i18n.js"></script>
+    <script src="js/reservation.js"></script>
 </body>
 
 </html>

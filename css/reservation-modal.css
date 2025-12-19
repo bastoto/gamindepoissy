@@ -1,0 +1,147 @@
+/* ===================================
+   RESERVATION MODAL STYLES
+   =================================== */
+
+.reservation-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.reservation-modal.active {
+    display: flex;
+}
+
+.reservation-modal__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.reservation-modal__content {
+    position: relative;
+    background: var(--color-secondary);
+    border-radius: var(--radius-lg);
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--color-border);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.reservation-modal__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: var(--color-text);
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+}
+
+.reservation-modal__close:hover {
+    background: var(--color-primary);
+    color: var(--color-accent);
+    transform: rotate(90deg);
+}
+
+.reservation-modal__header {
+    padding: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-primary);
+}
+
+.reservation-modal__header h2 {
+    color: var(--color-accent);
+    margin: 0;
+    text-align: center;
+}
+
+.reservation-modal__body {
+    padding: 0;
+    overflow-y: auto;
+    max-height: calc(90vh - 100px);
+}
+
+.reservation-modal__body iframe {
+    display: block;
+    width: 100%;
+    min-height: 600px;
+    border: none;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .reservation-modal__content {
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    .reservation-modal__body iframe {
+        min-height: 500px;
+    }
+
+    .reservation-modal__header {
+        padding: var(--space-sm);
+    }
+
+    .reservation-modal__header h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Smooth scroll for modal content */
+.reservation-modal__body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent) var(--color-primary);
+}
+
+.reservation-modal__body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.reservation-modal__body::-webkit-scrollbar-track {
+    background: var(--color-primary);
+}
+
+.reservation-modal__body::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 4px;
+}
+
+.reservation-modal__body::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent-hover);
+}

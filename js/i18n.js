@@ -76,7 +76,10 @@ const translations = {
         "footer.links": "Liens utiles",
         "footer.legal": "Informations légales",
         "footer.privacy": "Protection des données",
-        "footer.terms": "Mentions légales"
+        "footer.terms": "Mentions légales",
+
+        // Modal
+        "modal.title": "Réserver une table"
     },
 
     en: {
@@ -151,7 +154,10 @@ const translations = {
         "footer.links": "Useful links",
         "footer.legal": "Legal information",
         "footer.privacy": "Privacy policy",
-        "footer.terms": "Legal notice"
+        "footer.terms": "Legal notice",
+
+        // Modal
+        "modal.title": "Book a table"
     }
 };
 
