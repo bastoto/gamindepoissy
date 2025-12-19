@@ -1,0 +1,269 @@
+{
+    "about": {
+        "title": "À propos de nous",
+        "description": "Le Gamin de Poissy est bien plus qu'un restaurant : c'est un lieu de vie où se mêlent gourmandise, convivialité et authenticité. Niché au cœur de Poissy, notre établissement vous invite à partager un moment chaleureux autour d'une cuisine française généreuse, faite maison et inspirée des saveurs du terroir.",
+        "description2": "Que ce soit pour un déjeuner entre collègues, un dîner en famille ou une soirée entre amis, nous mettons un point d'honneur à vous accueillir comme à la maison. Dans une ambiance à la fois élégante et décontractée, chaque plat raconte une histoire : celle des produits frais soigneusement sélectionnés et des recettes préparées avec passion."
+    },
+    "menu": {
+        "specials": [
+            {
+                "id": "formule-gamin",
+                "name": "Formule du Gamin",
+                "price": "19.50",
+                "description": "Plat formule + Tarte du jour + Café bio",
+                "note": "Mar-Ven, 12h-14h"
+            },
+            {
+                "id": "menu-enfant",
+                "name": "Menu Enfant",
+                "price": "12.00",
+                "description": "Jus de fruit + Plat au choix + Glace artisanale",
+                "note": ""
+            },
+            {
+                "id": "happy-hour",
+                "name": "Happy Hour",
+                "price": "5.50",
+                "description": "Bière Sirius ou Cocktail \"Le Gamin\"",
+                "note": "Mar-Ven, 16h-19h",
+                "highlight": true
+            }
+        ],
+        "starters": [
+            {
+                "id": "oeufs-mimosa",
+                "name": "Œufs Mimosa Bio",
+                "price": "6.80",
+                "description": ""
+            },
+            {
+                "id": "falafels",
+                "name": "Falafels Maison",
+                "price": "8.50",
+                "description": ""
+            },
+            {
+                "id": "briques-chevre",
+                "name": "Briques de Chèvre",
+                "price": "9.50",
+                "description": ""
+            },
+            {
+                "id": "accras",
+                "name": "Accras de Morue",
+                "price": "9.50",
+                "description": ""
+            },
+            {
+                "id": "charcuterie",
+                "name": "Planche de Charcuterie",
+                "price": "12.00",
+                "description": ""
+            }
+        ],
+        "mains": {
+            "viandes": [
+                {
+                    "id": "confit-canard",
+                    "name": "Confit de Canard",
+                    "price": "19.50",
+                    "description": ""
+                },
+                {
+                    "id": "magret-canard",
+                    "name": "Magret de Canard",
+                    "price": "19.50",
+                    "description": ""
+                },
+                {
+                    "id": "andouillette",
+                    "name": "Andouillette",
+                    "price": "17.50",
+                    "description": ""
+                },
+                {
+                    "id": "faux-filet",
+                    "name": "Faux-Filet",
+                    "price": "19.50",
+                    "description": ""
+                }
+            ],
+            "burgers": [
+                {
+                    "id": "buns-classique",
+                    "name": "Buns Classique",
+                    "price": "17.50",
+                    "description": ""
+                },
+                {
+                    "id": "burger-bbq",
+                    "name": "Burger BBQ",
+                    "price": "18.50",
+                    "description": ""
+                },
+                {
+                    "id": "burger-poulet",
+                    "name": "Burger Poulet",
+                    "price": "17.50",
+                    "description": ""
+                }
+            ],
+            "vegetarien": [
+                {
+                    "id": "lasagnes-veggie",
+                    "name": "Lasagnes Veggie",
+                    "price": "17.50",
+                    "description": ""
+                },
+                {
+                    "id": "ravioles",
+                    "name": "Ravioles du Dauphiné",
+                    "price": "17.50",
+                    "description": ""
+                }
+            ]
+        },
+        "salads": [
+            {
+                "id": "cesar",
+                "name": "Salade César",
+                "price": "16.50",
+                "description": ""
+            },
+            {
+                "id": "berger",
+                "name": "Salade du Berger",
+                "price": "17.50",
+                "description": "Chèvre chaud"
+            },
+            {
+                "id": "farfalle",
+                "name": "Salade Farfalle",
+                "price": "18.00",
+                "description": ""
+            }
+        ],
+        "tartares": [
+            {
+                "id": "tartare-trad",
+                "name": "Tartare Traditionnel",
+                "price": "18.50",
+                "description": ""
+            },
+            {
+                "id": "tartare-italien",
+                "name": "Tartare Italien",
+                "price": "19.50",
+                "description": ""
+            },
+            {
+                "id": "tartare-thai",
+                "name": "Tartare Thaï",
+                "price": "19.50",
+                "description": ""
+            }
+        ],
+        "fish": [
+            {
+                "id": "bar-frais",
+                "name": "Bar Frais",
+                "price": "22.50",
+                "description": ""
+            },
+            {
+                "id": "tartare-daurade",
+                "name": "Tartare de Daurade",
+                "price": "21.00",
+                "description": ""
+            },
+            {
+                "id": "pave-saumon",
+                "name": "Pavé de Saumon",
+                "price": "21.00",
+                "description": ""
+            }
+        ],
+        "desserts": [
+            {
+                "id": "tiramisu",
+                "name": "Tiramisu \"Légendaire\"",
+                "price": "9.00",
+                "description": "",
+                "highlight": true
+            },
+            {
+                "id": "brioche-perdue",
+                "name": "Brioche Perdue",
+                "price": "9.00",
+                "description": ""
+            },
+            {
+                "id": "cheesecake",
+                "name": "Cheesecake",
+                "price": "9.00",
+                "description": ""
+            },
+            {
+                "id": "moelleux-chocolat",
+                "name": "Moelleux au Chocolat",
+                "price": "9.00",
+                "description": ""
+            },
+            {
+                "id": "cafe-gourmand",
+                "name": "Café Gourmand",
+                "price": "11.00",
+                "description": ""
+            },
+            {
+                "id": "champagne-gourmand",
+                "name": "Champagne Gourmand",
+                "price": "16.00",
+                "description": ""
+            }
+        ]
+    },
+    "hours": {
+        "monday": {
+            "open": false,
+            "hours": "Fermé"
+        },
+        "tuesday": {
+            "open": true,
+            "hours": "09:00 - 23:30"
+        },
+        "wednesday": {
+            "open": true,
+            "hours": "09:00 - 23:30"
+        },
+        "thursday": {
+            "open": true,
+            "hours": "09:00 - 00:00"
+        },
+        "friday": {
+            "open": true,
+            "hours": "09:00 - 00:00"
+        },
+        "saturday": {
+            "open": true,
+            "hours": "09:00 - 00:00"
+        },
+        "sunday": {
+            "open": true,
+            "hours": "10:00 - 16:00"
+        }
+    },
+    "contact": {
+        "address": {
+            "street": "18 Rue du 8 Mai 1945",
+            "additional": "En face de la Mairie, Place de la République",
+            "city": "78300 POISSY",
+            "country": "France"
+        },
+        "phone": {
+            "main": "+33 1 39 19 59 03",
+            "mobile": "+33 6 61 42 54 22"
+        },
+        "email": "contactlegamindepoissy@gmail.com"
+    }
+}

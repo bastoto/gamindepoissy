@@ -1,0 +1,431 @@
+// ===================================
+// ADMIN PANEL JAVASCRIPT
+// ===================================
+
+let contentData = null;
+
+// Initialize
+document.addEventListener('DOMContentLoaded', async () => {
+    await checkAuth();
+    setupEventListeners();
+});
+
+// Check authentication status
+async function checkAuth() {
+    try {
+        const response = await fetch('api.php?action=checkSetup');
+        const data = await response.json();
+
+        if (!data.setupComplete) {
+            showScreen('setup-screen');
+        } else if (!data.loggedIn) {
+            showScreen('login-screen');
+        } else {
+            showScreen('dashboard-screen');
+            await loadContent();
+        }
+    } catch (error) {
+        console.error('Auth check failed:', error);
+        showError('Failed to check authentication status');
+    }
+}
+
+// Show specific screen
+function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.style.display = 'none';
+    });
+    document.getElementById(screenId).style.display = 'block';
+}
+
+// Setup event listeners
+function setupEventListeners() {
+    // Setup form
+    document.getElementById('setup-form').addEventListener('submit', handleSetup);
+
+    // Login form
+    document.getElementById('login-form').addEventListener('submit', handleLogin);
+
+    // Logout buttons
+    document.getElementById('logout-btn').addEventListener('click', handleLogout);
+
+    // Save buttons
+    document.getElementById('save-all-btn').addEventListener('click', saveAllChanges);
+    document.getElementById('save-all-btn-bottom').addEventListener('click', saveAllChanges);
+}
+
+// Handle setup
+async function handleSetup(e) {
+    e.preventDefault();
+
+    const password = document.getElementById('setup-password').value;
+    const confirm = document.getElementById('setup-confirm').value;
+    const errorEl = document.getElementById('setup-error');
+
+    if (password !== confirm) {
+        errorEl.textContent = 'Passwords do not match';
+        errorEl.classList.add('show');
+        return;
+    }
+
+    if (password.length < 8) {
+        errorEl.textContent = 'Password must be at least 8 characters';
+        errorEl.classList.add('show');
+        return;
+    }
+
+    showLoading(true);
+
+    try {
+        const response = await fetch('api.php?action=setup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            showToast('Admin account created successfully!');
+            setTimeout(() => window.location.reload(), 1000);
+        } else {
+            errorEl.textContent = data.message;
+            errorEl.classList.add('show');
+        }
+    } catch (error) {
+        errorEl.textContent = 'Setup failed. Please try again.';
+        errorEl.classList.add('show');
+    } finally {
+        showLoading(false);
+    }
+}
+
+// Handle login
+async function handleLogin(e) {
+    e.preventDefault();
+
+    const password = document.getElementById('login-password').value;
+    const errorEl = document.getElementById('login-error');
+
+    showLoading(true);
+
+    try {
+        const response = await fetch('api.php?action=login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            showToast('Login successful!');
+            setTimeout(() => window.location.reload(), 500);
+        } else {
+            errorEl.textContent = data.message;
+            errorEl.classList.add('show');
+        }
+    } catch (error) {
+        errorEl.textContent = 'Login failed. Please try again.';
+        errorEl.classList.add('show');
+    } finally {
+        showLoading(false);
+    }
+}
+
+// Handle logout
+async function handleLogout() {
+    if (!confirm('Are you sure you want to logout?')) return;
+
+    showLoading(true);
+
+    try {
+        await fetch('api.php?action=logout');
+        window.location.reload();
+    } catch (error) {
+        showError('Logout failed');
+    } finally {
+        showLoading(false);
+    }
+}
+
+// Load content
+async function loadContent() {
+    showLoading(true);
+
+    try {
+        const response = await fetch('api.php?action=getContent');
+        const result = await response.json();
+
+        if (result.success) {
+            contentData = result.data;
+            populateForm();
+        } else {
+            showError('Failed to load content');
+        }
+    } catch (error) {
+        showError('Failed to load content');
+    } finally {
+        showLoading(false);
+    }
+}
+
+// Populate form with content
+function populateForm() {
+    // About section
+    document.getElementById('about-title').value = contentData.about.title;
+    document.getElementById('about-desc1').value = contentData.about.description;
+    document.getElementById('about-desc2').value = contentData.about.description2;
+
+    // Menu sections
+    renderMenuItems('specials', contentData.menu.specials);
+    renderMenuItems('starters', contentData.menu.starters);
+    renderMenuItems('mains-viandes', contentData.menu.mains.viandes);
+    renderMenuItems('mains-burgers', contentData.menu.mains.burgers);
+    renderMenuItems('mains-vegetarien', contentData.menu.mains.vegetarien);
+    renderMenuItems('salads', contentData.menu.salads);
+    renderMenuItems('tartares', contentData.menu.tartares);
+    renderMenuItems('fish', contentData.menu.fish);
+    renderMenuItems('desserts', contentData.menu.desserts);
+
+    // Hours
+    renderHours();
+
+    // Contact
+    document.getElementById('contact-street').value = contentData.contact.address.street;
+    document.getElementById('contact-additional').value = contentData.contact.address.additional;
+    document.getElementById('contact-city').value = contentData.contact.address.city;
+    document.getElementById('contact-country').value = contentData.contact.address.country;
+    document.getElementById('contact-phone-main').value = contentData.contact.phone.main;
+    document.getElementById('contact-phone-mobile').value = contentData.contact.phone.mobile;
+    document.getElementById('contact-email').value = contentData.contact.email;
+}
+
+// Render menu items
+function renderMenuItems(category, items) {
+    const container = document.getElementById(`menu-${category}`);
+    container.innerHTML = '';
+
+    items.forEach((item, index) => {
+        const itemEl = createMenuItemElement(category, item, index);
+        container.appendChild(itemEl);
+    });
+}
+
+// Create menu item element
+function createMenuItemElement(category, item, index) {
+    const div = document.createElement('div');
+    div.className = 'menu-item';
+    div.innerHTML = `
+        <div class="menu-item-fields">
+            <input type="text" class="form-control" placeholder="Name" value="${item.name}" data-field="name">
+            <input type="text" class="form-control" placeholder="Price (€)" value="${item.price}" data-field="price">
+            <input type="text" class="form-control" placeholder="Description (optional)" value="${item.description || ''}" data-field="description">
+            <input type="text" class="form-control" placeholder="Note (optional)" value="${item.note || ''}" data-field="note">
+        </div>
+        <div class="menu-item-actions" style="margin-top: 0.75rem;">
+            <button class="btn btn-small btn-danger" onclick="removeMenuItem('${category}', ${index})">🗑️ Remove</button>
+        </div>
+    `;
+    return div;
+}
+
+// Add menu item
+window.addMenuItem = function (category) {
+    const newItem = {
+        id: 'new-' + Date.now(),
+        name: '',
+        price: '',
+        description: '',
+        note: ''
+    };
+
+    const path = getMenuPath(category);
+    const items = getNestedValue(contentData.menu, path);
+    items.push(newItem);
+
+    renderMenuItems(category, items);
+};
+
+// Remove menu item
+window.removeMenuItem = function (category, index) {
+    if (!confirm('Are you sure you want to remove this item?')) return;
+
+    const path = getMenuPath(category);
+    const items = getNestedValue(contentData.menu, path);
+    items.splice(index, 1);
+
+    renderMenuItems(category, items);
+};
+
+// Get menu path
+function getMenuPath(category) {
+    const paths = {
+        'specials': 'specials',
+        'starters': 'starters',
+        'mains-viandes': 'mains.viandes',
+        'mains-burgers': 'mains.burgers',
+        'mains-vegetarien': 'mains.vegetarien',
+        'salads': 'salads',
+        'tartares': 'tartares',
+        'fish': 'fish',
+        'desserts': 'desserts'
+    };
+    return paths[category];
+}
+
+// Get nested value
+function getNestedValue(obj, path) {
+    return path.split('.').reduce((current, prop) => current[prop], obj);
+}
+
+// Render hours
+function renderHours() {
+    const container = document.getElementById('hours-container');
+    const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+    const dayNames = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+
+    container.innerHTML = '';
+
+    days.forEach((day, index) => {
+        const dayData = contentData.hours[day];
+        const div = document.createElement('div');
+        div.className = 'hours-row';
+        div.innerHTML = `
+            <strong>${dayNames[index]}</strong>
+            <input type="text" class="form-control" placeholder="e.g., 09:00 - 23:30" value="${dayData.hours}" data-day="${day}">
+            <label><input type="checkbox" ${dayData.open ? 'checked' : ''} data-day-open="${day}"> Open</label>
+        `;
+        container.appendChild(div);
+    });
+}
+
+// Save all changes
+async function saveAllChanges() {
+    if (!confirm('Save all changes?')) return;
+
+    showLoading(true);
+
+    try {
+        // Collect all data
+        const updatedData = {
+            about: {
+                title: document.getElementById('about-title').value,
+                description: document.getElementById('about-desc1').value,
+                description2: document.getElementById('about-desc2').value
+            },
+            menu: collectMenuData(),
+            hours: collectHoursData(),
+            contact: {
+                address: {
+                    street: document.getElementById('contact-street').value,
+                    additional: document.getElementById('contact-additional').value,
+                    city: document.getElementById('contact-city').value,
+                    country: document.getElementById('contact-country').value
+                },
+                phone: {
+                    main: document.getElementById('contact-phone-main').value,
+                    mobile: document.getElementById('contact-phone-mobile').value
+                },
+                email: document.getElementById('contact-email').value
+            }
+        };
+
+        const response = await fetch('api.php?action=saveContent', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updatedData)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            showToast('✅ Changes saved successfully!');
+            contentData = updatedData;
+        } else {
+            showError('Failed to save changes');
+        }
+    } catch (error) {
+        showError('Failed to save changes');
+    } finally {
+        showLoading(false);
+    }
+}
+
+// Collect menu data
+function collectMenuData() {
+    const categories = ['specials', 'starters', 'mains-viandes', 'mains-burgers', 'mains-vegetarien', 'salads', 'tartares', 'fish', 'desserts'];
+    const menuData = {
+        specials: [],
+        starters: [],
+        mains: { viandes: [], burgers: [], vegetarien: [] },
+        salads: [],
+        tartares: [],
+        fish: [],
+        desserts: []
+    };
+
+    categories.forEach(category => {
+        const container = document.getElementById(`menu-${category}`);
+        const items = [];
+
+        container.querySelectorAll('.menu-item').forEach(itemEl => {
+            const fields = itemEl.querySelectorAll('.form-control');
+            const item = {
+                id: 'item-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9),
+                name: fields[0].value,
+                price: fields[1].value,
+                description: fields[2].value,
+                note: fields[3].value
+            };
+            items.push(item);
+        });
+
+        // Set to correct path
+        if (category === 'mains-viandes') menuData.mains.viandes = items;
+        else if (category === 'mains-burgers') menuData.mains.burgers = items;
+        else if (category === 'mains-vegetarien') menuData.mains.vegetarien = items;
+        else menuData[category] = items;
+    });
+
+    return menuData;
+}
+
+// Collect hours data
+function collectHoursData() {
+    const hoursData = {};
+    const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+
+    days.forEach(day => {
+        const input = document.querySelector(`input[data-day="${day}"]`);
+        const checkbox = document.querySelector(`input[data-day-open="${day}"]`);
+
+        hoursData[day] = {
+            open: checkbox.checked,
+            hours: input.value
+        };
+    });
+
+    return hoursData;
+}
+
+// Show loading overlay
+function showLoading(show) {
+    document.getElementById('loading-overlay').style.display = show ? 'flex' : 'none';
+}
+
+// Show toast message
+function showToast(message) {
+    const toast = document.getElementById('success-message');
+    toast.textContent = message;
+    toast.style.display = 'block';
+
+    setTimeout(() => {
+        toast.style.display = 'none';
+    }, 3000);
+}
+
+// Show error
+function showError(message) {
+    alert('Error: ' + message);
+}
