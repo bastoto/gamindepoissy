@@ -38,7 +38,12 @@ require_once 'auth.php';
         <div id="setup-screen" class="screen hidden">
             <div class="min-h-screen flex items-center justify-center p-8 bg-gradient-to-br from-purple-600 to-purple-900">
                 <div class="bg-zinc-900 p-8 rounded-2xl shadow-2xl max-w-md w-full border border-zinc-800">
-                    <h1 class="text-2xl font-bold text-center mb-2">🔐 Admin Setup</h1>
+                    <h1 class="text-2xl font-bold text-center mb-2 flex items-center justify-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        Admin Setup
+                    </h1>
                     <p class="text-center text-zinc-400 mb-8">Create your admin password to get started</p>
                     <form id="setup-form">
                         <div class="mb-6">
@@ -66,7 +71,12 @@ require_once 'auth.php';
         <div id="login-screen" class="screen hidden">
             <div class="min-h-screen flex items-center justify-center p-8 bg-gradient-to-br from-purple-600 to-purple-900">
                 <div class="bg-zinc-900 p-8 rounded-2xl shadow-2xl max-w-md w-full border border-zinc-800">
-                    <h1 class="text-2xl font-bold text-center mb-2">🔐 Admin Login</h1>
+                    <h1 class="text-2xl font-bold text-center mb-2 flex items-center justify-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        Admin Login
+                    </h1>
                     <p class="text-center text-zinc-400 mb-8">Le Gamin de Poissy</p>
                     <form id="login-form">
                         <div class="mb-6">
@@ -90,26 +100,44 @@ require_once 'auth.php';
             <aside class="w-60 bg-zinc-900 border-r border-zinc-800 fixed left-0 top-0 bottom-0 overflow-y-auto flex flex-col">
                 <div class="p-6 border-b border-zinc-800">
                     <div class="text-base font-bold flex items-center gap-2">
-                        🍽️ Le Gamin de Poissy
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        Le Gamin de Poissy
                     </div>
                 </div>
                 <nav class="p-3 flex-1">
                     <a href="#about" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
-                        📝 About Section
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        About Section
                     </a>
                     <a href="#menu" class="sidebar-nav-item active flex items-center gap-3 px-4 py-2.5 text-sm font-medium bg-zinc-800 text-primary-500 rounded-lg transition-all cursor-pointer mb-1">
-                        🍽️ Menu Management
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Menu Management
                     </a>
                     <a href="#hours" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
-                        ⏰ Opening Hours
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Opening Hours
                     </a>
                     <a href="#contact" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
-                        📞 Contact Info
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        Contact Info
                     </a>
                 </nav>
                 <div class="p-6 border-t border-zinc-800">
-                    <button id="logout-btn-sidebar" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold py-2.5 rounded-lg transition-all text-sm">
-                        🚪 Logout
+                    <button id="logout-btn-sidebar" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold py-2.5 rounded-lg transition-all text-sm flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                        Logout
                     </button>
                 </div>
             </aside>
@@ -119,8 +147,11 @@ require_once 'auth.php';
                 <header class="bg-zinc-900 border-b border-zinc-800 px-8 py-4 sticky top-0 z-50">
                     <div class="flex justify-between items-center max-w-6xl">
                         <h1 class="text-lg font-semibold">Dashboard</h1>
-                        <button id="save-all-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-4 py-2 rounded-lg transition-all text-sm hover:-translate-y-0.5">
-                            💾 Save All Changes
+                        <button id="save-all-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-4 py-2 rounded-lg transition-all text-sm hover:-translate-y-0.5 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                            </svg>
+                            Save All Changes
                         </button>
                     </div>
                 </header>
@@ -130,7 +161,12 @@ require_once 'auth.php';
                         
                         <!-- About Section -->
                         <section id="about" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
-                            <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800">📝 About Section</h2>
+                            <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                About Section
+                            </h2>
                             <div class="mb-6">
                                 <label class="block text-sm font-medium text-zinc-300 mb-2">Title</label>
                                 <input type="text" id="about-title" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
@@ -147,7 +183,12 @@ require_once 'auth.php';
 
                         <!-- Menu Sections -->
                         <section id="menu" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
-                            <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800">🍽️ Menu Management</h2>
+                            <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                Menu Management
+                            </h2>
                             
                             <!-- Specials -->
                             <div class="mb-6 p-6 bg-zinc-950 rounded-lg border border-zinc-800">
@@ -251,13 +292,23 @@ require_once 'auth.php';
 
                         <!-- Opening Hours -->
                         <section id="hours" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
-                            <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800">⏰ Opening Hours</h2>
+                            <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                Opening Hours
+                            </h2>
                             <div id="hours-container" class="space-y-3"></div>
                         </section>
 
                         <!-- Contact -->
                         <section id="contact" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
-                            <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800">📞 Contact Information</h2>
+                            <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                                Contact Information
+                            </h2>
                             <div class="grid grid-cols-2 gap-4 mb-4">
                                 <div>
                                     <label class="block text-sm font-medium text-zinc-300 mb-2">Street Address</label>
@@ -296,8 +347,11 @@ require_once 'auth.php';
 
                         <!-- Save Button (Bottom) -->
                         <div class="text-center py-8">
-                            <button id="save-all-btn-bottom" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-8 py-3 rounded-lg transition-all hover:-translate-y-0.5">
-                                💾 Save All Changes
+                            <button id="save-all-btn-bottom" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-8 py-3 rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                                </svg>
+                                Save All Changes
                             </button>
                         </div>
 
