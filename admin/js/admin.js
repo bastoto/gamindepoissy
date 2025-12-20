@@ -704,9 +704,13 @@ function handleDragEnd(e) {
         menuItem.classList.remove('opacity-50', 'border-dashed', 'border-accent');
     }
 
-    // Remove all drag-over styles
-    document.querySelectorAll('.drag-over').forEach(el => {
-        el.classList.remove('drag-over', 'border-t-2', 'border-accent');
+    // Remove all drag-over styles and reset transforms
+    document.querySelectorAll('.menu-item-draggable').forEach(el => {
+        el.classList.remove('drag-over');
+        el.style.borderTop = '';
+        el.style.borderBottom = '';
+        el.style.transform = '';
+        el.style.transition = '';
     });
 
     draggedItem = null;
@@ -716,22 +720,64 @@ function handleDragEnd(e) {
 function handleDragOver(e) {
     e.preventDefault();
     e.dataTransfer.dropEffect = 'move';
+
+    const menuItem = e.target.closest('.menu-item-draggable');
+    if (!menuItem || !draggedItem || menuItem === draggedItem) return;
+    if (menuItem.dataset.category !== draggedCategory) return;
+
+    const container = menuItem.parentNode;
+    const rect = menuItem.getBoundingClientRect();
+    const midY = rect.top + rect.height / 2;
+
+    // Remove existing placeholder styles from all items in this container
+    container.querySelectorAll('.menu-item-draggable').forEach(el => {
+        el.style.transform = '';
+        el.style.transition = 'transform 0.2s ease';
+    });
+
+    // Determine if dropping above or below based on mouse position
+    const allItems = [...container.querySelectorAll('.menu-item-draggable')];
+    const draggedIndex = allItems.indexOf(draggedItem);
+    const hoverIndex = allItems.indexOf(menuItem);
+
+    if (draggedIndex < hoverIndex) {
+        // Dragging down - items above should shift up
+        for (let i = draggedIndex + 1; i <= hoverIndex; i++) {
+            if (allItems[i] !== draggedItem) {
+                allItems[i].style.transform = e.clientY > midY ? '' : 'translateY(10px)';
+            }
+        }
+    } else {
+        // Dragging up - items below should shift down
+        for (let i = hoverIndex; i < draggedIndex; i++) {
+            if (allItems[i] !== draggedItem) {
+                allItems[i].style.transform = e.clientY < midY ? 'translateY(10px)' : '';
+            }
+        }
+    }
+
+    // Show drop indicator
+    menuItem.classList.add('drag-over');
+    if (e.clientY < midY) {
+        menuItem.style.borderTop = '3px solid #d4af37';
+        menuItem.style.borderBottom = '';
+    } else {
+        menuItem.style.borderBottom = '3px solid #d4af37';
+        menuItem.style.borderTop = '';
+    }
 }
 
 function handleDragEnter(e) {
-    const menuItem = e.target.closest('.menu-item-draggable');
-    if (!menuItem || !draggedItem || menuItem === draggedItem) return;
-
-    // Only allow dropping within same category
-    if (menuItem.dataset.category !== draggedCategory) return;
-
-    menuItem.classList.add('drag-over', 'border-t-2', 'border-accent');
+    // Handled in dragOver for smoother behavior
 }
 
 function handleDragLeave(e) {
     const menuItem = e.target.closest('.menu-item-draggable');
-    if (menuItem) {
-        menuItem.classList.remove('drag-over', 'border-t-2', 'border-accent');
+    if (menuItem && !menuItem.contains(e.relatedTarget)) {
+        menuItem.classList.remove('drag-over');
+        menuItem.style.borderTop = '';
+        menuItem.style.borderBottom = '';
+        menuItem.style.transform = '';
     }
 }
 
