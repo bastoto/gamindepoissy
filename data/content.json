@@ -10,7 +10,7 @@
                 "id": "item-1766191976447-lcw3lop1g",
                 "name": "Formule du Gamin",
                 "price": "19.50",
-                "imageUrl": "https:\/\/images.unsplash.com\/photo-1546069901-ba9599a7e63c?w=400",
+                "imageUrl": "images/menu/formule_restaurant.png",
                 "description": "Plat formule + Tarte du jour + Café bio",
                 "note": "Mar-Ven, 12h-14h"
             },
@@ -18,7 +18,7 @@
                 "id": "item-1766191976447-synpmv19p",
                 "name": "Menu Enfant",
                 "price": "12.00",
-                "imageUrl": "https:\/\/images.unsplash.com\/photo-1565299624946-b28f40a0ae38?w=400",
+                "imageUrl": "images/menu/menu_enfant.png",
                 "description": "Jus de fruit + Plat au choix + Glace artisanale",
                 "note": ""
             },
@@ -36,7 +36,7 @@
                 "id": "item-1766191976447-j13jbe8s7",
                 "name": "Œufs Mimosa Bio",
                 "price": "6.80",
-                "imageUrl": "https:\/\/images.unsplash.com\/photo-1608039829572-8b56e3b1c267?w=400",
+                "imageUrl": "images/menu/oeufs_mimosa.png",
                 "description": "",
                 "note": ""
             },
@@ -44,7 +44,7 @@
                 "id": "item-1766191976447-t65g4jkbh",
                 "name": "Falafels Maison",
                 "price": "8.50",
-                "imageUrl": "https:\/\/images.unsplash.com\/photo-1601050690597-df0568f70950?w=400",
+                "imageUrl": "images/menu/falafels_maison.png",
                 "description": "",
                 "note": ""
             },
@@ -52,7 +52,7 @@
                 "id": "item-1766191976447-dqx2o3r9e",
                 "name": "Briques de Chèvre",
                 "price": "9.50",
-                "imageUrl": "https:\/\/images.unsplash.com\/photo-1631452180519-c014fe946bc7?w=400",
+                "imageUrl": "images/menu/briques_de_chevre.png",
                 "description": "",
                 "note": ""
             },
@@ -60,7 +60,7 @@
                 "id": "item-1766191976447-gzqvdhlhr",
                 "name": "Accras de Morue",
                 "price": "9.50",
-                "imageUrl": "https:\/\/images.unsplash.com\/photo-1604909052743-94e838986d24?w=400",
+                "imageUrl": "images/menu/accras_de_morue.png",
                 "description": "",
                 "note": ""
             },
@@ -68,7 +68,7 @@
                 "id": "item-1766191976447-hjjpmp70q",
                 "name": "Planche de Charcuterie",
                 "price": "12.00",
-                "imageUrl": "https:\/\/images.unsplash.com\/photo-1542843137-8791a6904d14?w=400",
+                "imageUrl": "images/menu/planche_charcuterie.png",
                 "description": "",
                 "note": ""
             }
@@ -79,7 +79,7 @@
                     "id": "item-1766191976447-o6z1notio",
                     "name": "Confit de Canard",
                     "price": "19.50",
-                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1598103442097-8b74394b95c6?w=400",
+                    "imageUrl": "images/menu/confit_de_canard.png",
                     "description": "",
                     "note": ""
                 },
@@ -87,7 +87,7 @@
                     "id": "item-1766191976447-k1c9vmlvj",
                     "name": "Magret de Canard",
                     "price": "19.50",
-                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1588168333986-5078d3ae3976?w=400",
+                    "imageUrl": "images/menu/magret_de_canard.png",
                     "description": "",
                     "note": ""
                 },
@@ -95,7 +95,7 @@
                     "id": "item-1766191976447-fwo2jubdz",
                     "name": "Andouillette",
                     "price": "17.50",
-                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1529692236671-f1f6cf9683ba?w=400",
+                    "imageUrl": "images/menu/andouillette.png",
                     "description": "",
                     "note": ""
                 },
@@ -103,7 +103,7 @@
                     "id": "item-1766191976447-1g8pr6w3z",
                     "name": "Faux-Filet",
                     "price": "19.50",
-                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1558030006-450675393462?w=400",
+                    "imageUrl": "images/menu/faux_filet.png",
                     "description": "",
                     "note": ""
                 }
@@ -139,7 +139,7 @@
                     "id": "item-1766191976447-ydgg3vakq",
                     "name": "Lasagnes Veggie",
                     "price": "17.50",
-                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1621996346565-e3dbc646d9a9?w=400",
+                    "imageUrl": "images/menu/lasagnes_veggie.png",
                     "description": "",
                     "note": ""
                 },
@@ -147,7 +147,7 @@
                     "id": "item-1766191976447-ym008kdw0",
                     "name": "Ravioles du Dauphiné",
                     "price": "17.50",
-                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1587740908075-9e245070dfaa?w=400",
+                    "imageUrl": "images/menu/ravioles_dauphine.png",
                     "description": "",
                     "note": ""
                 }
@@ -326,3 +326,16 @@
         "email": "contactlegamindepoissy@gmail.com"
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
