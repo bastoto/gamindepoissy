@@ -238,14 +238,22 @@ function renderMenuItems(category, items) {
 // Create menu item element
 function createMenuItemElement(category, item, index) {
     const div = document.createElement('div');
-    div.className = 'bg-zinc-800 p-4 rounded-lg border border-zinc-700 hover:border-zinc-600 transition-all';
+    div.className = 'bg-zinc-800 p-4 rounded-lg border border-zinc-700 hover:border-zinc-600 transition-all menu-item-draggable';
+    div.draggable = true;
+    div.dataset.category = category;
+    div.dataset.index = index;
 
     const imagePreviewId = `preview-${category}-${index}-${Date.now()}`;
     const imageInputId = `img-input-${category}-${index}-${Date.now()}`;
 
     div.innerHTML = `
         <div class="flex gap-4 mb-3">
-            <div class="flex-shrink-0">
+            <div class="flex-shrink-0 flex flex-col items-center gap-2">
+                <div class="drag-handle cursor-grab active:cursor-grabbing p-2 bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-all" title="Drag to reorder">
+                    <svg class="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
+                    </svg>
+                </div>
                 <label class="block text-xs font-medium text-zinc-400 mb-1">Image</label>
                 <div id="${imagePreviewId}" class="w-24 h-24 bg-zinc-900 border border-zinc-700 rounded-lg overflow-hidden flex items-center justify-center">
                     ${item.imageUrl ?
@@ -660,3 +668,140 @@ async function customAlert(title, message, type = 'info') {
         ]);
     });
 }
+
+// =====================
+// Drag and Drop Reordering
+// =====================
+
+let draggedItem = null;
+let draggedCategory = null;
+
+// Initialize drag and drop
+function initDragAndDrop() {
+    document.addEventListener('dragstart', handleDragStart);
+    document.addEventListener('dragend', handleDragEnd);
+    document.addEventListener('dragover', handleDragOver);
+    document.addEventListener('dragenter', handleDragEnter);
+    document.addEventListener('dragleave', handleDragLeave);
+    document.addEventListener('drop', handleDrop);
+}
+
+function handleDragStart(e) {
+    const menuItem = e.target.closest('.menu-item-draggable');
+    if (!menuItem) return;
+
+    draggedItem = menuItem;
+    draggedCategory = menuItem.dataset.category;
+
+    menuItem.classList.add('opacity-50', 'border-dashed', 'border-accent');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/html', menuItem.innerHTML);
+}
+
+function handleDragEnd(e) {
+    const menuItem = e.target.closest('.menu-item-draggable');
+    if (menuItem) {
+        menuItem.classList.remove('opacity-50', 'border-dashed', 'border-accent');
+    }
+
+    // Remove all drag-over styles
+    document.querySelectorAll('.drag-over').forEach(el => {
+        el.classList.remove('drag-over', 'border-t-2', 'border-accent');
+    });
+
+    draggedItem = null;
+    draggedCategory = null;
+}
+
+function handleDragOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+}
+
+function handleDragEnter(e) {
+    const menuItem = e.target.closest('.menu-item-draggable');
+    if (!menuItem || !draggedItem || menuItem === draggedItem) return;
+
+    // Only allow dropping within same category
+    if (menuItem.dataset.category !== draggedCategory) return;
+
+    menuItem.classList.add('drag-over', 'border-t-2', 'border-accent');
+}
+
+function handleDragLeave(e) {
+    const menuItem = e.target.closest('.menu-item-draggable');
+    if (menuItem) {
+        menuItem.classList.remove('drag-over', 'border-t-2', 'border-accent');
+    }
+}
+
+function handleDrop(e) {
+    e.preventDefault();
+
+    const dropTarget = e.target.closest('.menu-item-draggable');
+    if (!dropTarget || !draggedItem || dropTarget === draggedItem) return;
+
+    // Only allow dropping within same category
+    if (dropTarget.dataset.category !== draggedCategory) return;
+
+    const container = dropTarget.parentNode;
+    const allItems = [...container.querySelectorAll('.menu-item-draggable')];
+
+    const draggedIndex = allItems.indexOf(draggedItem);
+    const dropIndex = allItems.indexOf(dropTarget);
+
+    // Reorder in DOM
+    if (draggedIndex < dropIndex) {
+        container.insertBefore(draggedItem, dropTarget.nextSibling);
+    } else {
+        container.insertBefore(draggedItem, dropTarget);
+    }
+
+    // Update data indices and reorder in contentData
+    reorderMenuItems(draggedCategory, draggedIndex, dropIndex);
+
+    dropTarget.classList.remove('drag-over', 'border-t-2', 'border-accent');
+    showToast('Item reordered! Remember to save changes.');
+}
+
+function reorderMenuItems(category, fromIndex, toIndex) {
+    let items;
+
+    // Get the right array based on category
+    if (category === 'specials') {
+        items = contentData.menu.specials;
+    } else if (category === 'starters') {
+        items = contentData.menu.starters;
+    } else if (category === 'viandes') {
+        items = contentData.menu.mains.viandes;
+    } else if (category === 'burgers') {
+        items = contentData.menu.mains.burgers;
+    } else if (category === 'vegetarien') {
+        items = contentData.menu.mains.vegetarien;
+    } else if (category === 'salads') {
+        items = contentData.menu.salads;
+    } else if (category === 'tartares') {
+        items = contentData.menu.tartares;
+    } else if (category === 'fish') {
+        items = contentData.menu.fish;
+    } else if (category === 'desserts') {
+        items = contentData.menu.desserts;
+    }
+
+    if (!items) return;
+
+    // Reorder the array
+    const [movedItem] = items.splice(fromIndex, 1);
+    items.splice(toIndex, 0, movedItem);
+
+    // Update data-index attributes
+    const container = document.getElementById(`menu-${category}`);
+    if (container) {
+        container.querySelectorAll('.menu-item-draggable').forEach((el, idx) => {
+            el.dataset.index = idx;
+        });
+    }
+}
+
+// Initialize drag and drop when DOM is ready
+document.addEventListener('DOMContentLoaded', initDragAndDrop);
