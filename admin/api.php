@@ -17,11 +17,14 @@ switch ($action) {
     case 'checkSetup':
         echo json_encode([
             'setupComplete' => Auth::isSetupComplete(),
-            'loggedIn' => Auth::isLoggedIn()
+            'loggedIn' => Auth::isLoggedIn(),
+            'adminEmail' => Auth::isLoggedIn() ? (isset($_SESSION['admin_email']) ? $_SESSION['admin_email'] : null) : null,
+            'adminName' => Auth::isLoggedIn() ? (isset($_SESSION['admin_name']) ? $_SESSION['admin_name'] : null) : null,
+            'adminPicture' => Auth::isLoggedIn() ? (isset($_SESSION['admin_picture']) ? $_SESSION['admin_picture'] : null) : null
         ]);
         break;
     
-    case 'setup':
+    case 'registerGoogle':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             http_response_code(405);
             echo json_encode(['success' => false, 'message' => 'Method not allowed']);
@@ -29,13 +32,19 @@ switch ($action) {
         }
         
         $data = json_decode(file_get_contents('php://input'), true);
-        $password = isset($data['password']) ? $data['password'] : '';
+        $idToken = isset($data['idToken']) ? $data['idToken'] : '';
         
-        $result = Auth::setup($password);
+        if (empty($idToken)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'ID token required']);
+            break;
+        }
+        
+        $result = Auth::registerWithGoogle($idToken);
         echo json_encode($result);
         break;
     
-    case 'login':
+    case 'loginGoogle':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             http_response_code(405);
             echo json_encode(['success' => false, 'message' => 'Method not allowed']);
@@ -43,9 +52,15 @@ switch ($action) {
         }
         
         $data = json_decode(file_get_contents('php://input'), true);
-        $password = isset($data['password']) ? $data['password'] : '';
+        $idToken = isset($data['idToken']) ? $data['idToken'] : '';
         
-        $result = Auth::login($password);
+        if (empty($idToken)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'ID token required']);
+            break;
+        }
+        
+        $result = Auth::loginWithGoogle($idToken);
         echo json_encode($result);
         break;
     

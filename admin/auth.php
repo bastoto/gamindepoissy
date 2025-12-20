@@ -1,13 +1,13 @@
 <?php
 // ===================================
-// AUTHENTICATION
+// GOOGLE OAUTH AUTHENTICATION
 // ===================================
 
 require_once 'config.php';
 
 class Auth {
     
-    // Check if admin setup is complete
+    // Check if admin setup is complete (Google account linked)
     public static function isSetupComplete() {
         $adminData = readJsonFile(ADMIN_FILE);
         return $adminData && isset($adminData['setupComplete']) && $adminData['setupComplete'] === true;
@@ -18,55 +18,139 @@ class Auth {
         return isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true;
     }
     
-    // Setup admin account (first time)
-    public static function setup($password) {
+    // Get the registered admin email
+    public static function getAdminEmail() {
+        $adminData = readJsonFile(ADMIN_FILE);
+        return $adminData && isset($adminData['authorizedEmail']) ? $adminData['authorizedEmail'] : null;
+    }
+    
+    // Verify Google ID token
+    public static function verifyGoogleToken($idToken) {
+        // Use Google's tokeninfo endpoint to verify the token
+        $url = 'https://oauth2.googleapis.com/tokeninfo?id_token=' . urlencode($idToken);
+        
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+        
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        
+        if ($httpCode !== 200) {
+            return null;
+        }
+        
+        $tokenData = json_decode($response, true);
+        
+        // Verify the token contains required fields
+        if (!isset($tokenData['email']) || !isset($tokenData['sub'])) {
+            return null;
+        }
+        
+        // Verify email is verified
+        if (!isset($tokenData['email_verified']) || $tokenData['email_verified'] !== 'true') {
+            return null;
+        }
+        
+        return [
+            'email' => $tokenData['email'],
+            'googleId' => $tokenData['sub'],
+            'name' => isset($tokenData['name']) ? $tokenData['name'] : null,
+            'picture' => isset($tokenData['picture']) ? $tokenData['picture'] : null
+        ];
+    }
+    
+    // Register first admin with Google (first-time setup)
+    public static function registerWithGoogle($idToken) {
         if (self::isSetupComplete()) {
-            return ['success' => false, 'message' => 'Admin already set up'];
+            return ['success' => false, 'message' => 'Admin already registered. Please sign in.'];
         }
         
-        if (strlen($password) < 8) {
-            return ['success' => false, 'message' => 'Password must be at least 8 characters'];
+        // Verify the Google token
+        $userData = self::verifyGoogleToken($idToken);
+        
+        if (!$userData) {
+            return ['success' => false, 'message' => 'Invalid Google authentication'];
         }
         
-        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-        
+        // Register this email as the admin
         $adminData = [
             'setupComplete' => true,
-            'passwordHash' => $passwordHash,
-            'lastLogin' => null
+            'authorizedEmail' => $userData['email'],
+            'googleId' => $userData['googleId'],
+            'adminName' => $userData['name'],
+            'registeredAt' => date('c'),
+            'lastLogin' => date('c')
         ];
         
         if (writeJsonFile(ADMIN_FILE, $adminData)) {
-            return ['success' => true, 'message' => 'Admin account created successfully'];
+            // Log them in
+            $_SESSION['admin_logged_in'] = true;
+            $_SESSION['admin_email'] = $userData['email'];
+            $_SESSION['admin_name'] = $userData['name'];
+            $_SESSION['admin_picture'] = $userData['picture'];
+            $_SESSION['login_time'] = time();
+            
+            return [
+                'success' => true, 
+                'message' => 'Admin account created successfully',
+                'email' => $userData['email'],
+                'name' => $userData['name']
+            ];
         }
         
         return ['success' => false, 'message' => 'Failed to create admin account'];
     }
     
-    // Login
-    public static function login($password) {
+    // Login with Google
+    public static function loginWithGoogle($idToken) {
         if (!self::isSetupComplete()) {
-            return ['success' => false, 'message' => 'Admin not set up'];
+            return ['success' => false, 'message' => 'No admin registered. Please set up first.', 'needsSetup' => true];
         }
         
+        // Verify the Google token
+        $userData = self::verifyGoogleToken($idToken);
+        
+        if (!$userData) {
+            return ['success' => false, 'message' => 'Invalid Google authentication'];
+        }
+        
+        // Check if email matches the registered admin
         $adminData = readJsonFile(ADMIN_FILE);
         
-        if (!$adminData || !isset($adminData['passwordHash'])) {
-            return ['success' => false, 'message' => 'Invalid admin data'];
+        if (!$adminData || !isset($adminData['authorizedEmail'])) {
+            return ['success' => false, 'message' => 'Invalid admin configuration'];
         }
         
-        if (password_verify($password, $adminData['passwordHash'])) {
-            $_SESSION['admin_logged_in'] = true;
-            $_SESSION['login_time'] = time();
-            
-            // Update last login
-            $adminData['lastLogin'] = date('c');
-            writeJsonFile(ADMIN_FILE, $adminData);
-            
-            return ['success' => true, 'message' => 'Login successful'];
+        if (strtolower($userData['email']) !== strtolower($adminData['authorizedEmail'])) {
+            return [
+                'success' => false, 
+                'message' => 'This Google account is not authorized to access the admin panel.',
+                'unauthorized' => true
+            ];
         }
         
-        return ['success' => false, 'message' => 'Invalid password'];
+        // Login successful
+        $_SESSION['admin_logged_in'] = true;
+        $_SESSION['admin_email'] = $userData['email'];
+        $_SESSION['admin_name'] = $userData['name'];
+        $_SESSION['admin_picture'] = $userData['picture'];
+        $_SESSION['login_time'] = time();
+        
+        // Update last login
+        $adminData['lastLogin'] = date('c');
+        writeJsonFile(ADMIN_FILE, $adminData);
+        
+        return [
+            'success' => true, 
+            'message' => 'Login successful',
+            'email' => $userData['email'],
+            'name' => $userData['name'],
+            'picture' => $userData['picture']
+        ];
     }
     
     // Logout

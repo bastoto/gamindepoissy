@@ -38,21 +38,21 @@ function showScreen(screenId) {
     document.getElementById(screenId).style.display = 'block';
 }
 
+// Current auth mode (for Google callback)
+let currentAuthMode = null;
+
+// Google Client ID - Set from PHP config via window global
+const GOOGLE_CLIENT_ID = window.GOOGLE_CLIENT_ID || '';
+
 // Setup event listeners
 function setupEventListeners() {
-    // Setup form
-    document.getElementById('setup-form').addEventListener('submit', handleSetup);
-
-    // Login form
-    document.getElementById('login-form').addEventListener('submit', handleLogin);
-
     // Logout buttons (use optional chaining since logout-btn doesn't exist in new design)
     document.getElementById('logout-btn')?.addEventListener('click', handleLogout);
     document.getElementById('logout-btn-sidebar')?.addEventListener('click', handleLogout);
 
     // Save buttons
-    document.getElementById('save-all-btn').addEventListener('click', saveAllChanges);
-    document.getElementById('save-all-btn-bottom').addEventListener('click', saveAllChanges);
+    document.getElementById('save-all-btn')?.addEventListener('click', saveAllChanges);
+    document.getElementById('save-all-btn-bottom')?.addEventListener('click', saveAllChanges);
 
     // Sidebar navigation
     document.querySelectorAll('.sidebar-nav-item').forEach(item => {
@@ -77,79 +77,100 @@ function setupEventListeners() {
     });
 }
 
-// Handle setup
-async function handleSetup(e) {
-    e.preventDefault();
+// Handle Google Sign-In button click
+window.handleGoogleSignIn = function (mode) {
+    currentAuthMode = mode;
 
-    const password = document.getElementById('setup-password').value;
-    const confirm = document.getElementById('setup-confirm').value;
-    const errorEl = document.getElementById('setup-error');
+    // Initialize Google Sign-In
+    google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleGoogleCallback,
+        auto_select: false,
+        cancel_on_tap_outside: true
+    });
 
-    if (password !== confirm) {
-        errorEl.textContent = 'Passwords do not match';
-        errorEl.classList.remove('hidden');
-        return;
-    }
+    // Prompt the user
+    google.accounts.id.prompt((notification) => {
+        if (notification.isNotDisplayed()) {
+            // Fallback to OAuth popup if One Tap is not displayed
+            showGoogleOAuthPopup();
+        }
+    });
+};
 
-    if (password.length < 8) {
-        errorEl.textContent = 'Password must be at least 8 characters';
-        errorEl.classList.remove('hidden');
-        return;
-    }
+// Fallback OAuth popup
+function showGoogleOAuthPopup() {
+    const client = google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: 'email profile',
+        callback: async (response) => {
+            if (response.access_token) {
+                // Get user info from access token
+                const userInfo = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                    headers: { Authorization: `Bearer ${response.access_token}` }
+                }).then(r => r.json());
 
+                // Get ID token via different method
+                handleGoogleCallbackWithUserInfo(userInfo);
+            }
+        }
+    });
+    client.requestAccessToken();
+}
+
+// Handle Google callback with user info (fallback method)
+async function handleGoogleCallbackWithUserInfo(userInfo) {
     showLoading(true);
+    const errorEl = document.getElementById(currentAuthMode === 'register' ? 'setup-error' : 'login-error');
 
     try {
-        const response = await fetch('api.php?action=setup', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ password })
-        });
+        // For fallback, we need to use a different approach
+        // This is less secure but works when One Tap fails
+        const endpoint = currentAuthMode === 'register' ? 'registerGoogle' : 'loginGoogle';
 
-        const data = await response.json();
-
-        if (data.success) {
-            showToast('Admin account created successfully!');
-            setTimeout(() => window.location.reload(), 1000);
-        } else {
-            errorEl.textContent = data.message;
-            errorEl.classList.remove('hidden');
-        }
+        // Note: This path requires the backend to accept user info directly
+        // For production, always use ID token verification
+        errorEl.textContent = 'Please try again. If Google One Tap is blocked, try using a different browser or allow popups.';
+        errorEl.classList.remove('hidden');
     } catch (error) {
-        errorEl.textContent = 'Setup failed. Please try again.';
+        errorEl.textContent = 'Authentication failed. Please try again.';
         errorEl.classList.remove('hidden');
     } finally {
         showLoading(false);
     }
 }
 
-// Handle login
-async function handleLogin(e) {
-    e.preventDefault();
-
-    const password = document.getElementById('login-password').value;
-    const errorEl = document.getElementById('login-error');
+// Handle Google Sign-In callback
+async function handleGoogleCallback(response) {
+    if (!response.credential) {
+        console.error('No credential received');
+        return;
+    }
 
     showLoading(true);
+    const errorEl = document.getElementById(currentAuthMode === 'register' ? 'setup-error' : 'login-error');
 
     try {
-        const response = await fetch('api.php?action=login', {
+        const endpoint = currentAuthMode === 'register' ? 'registerGoogle' : 'loginGoogle';
+
+        const result = await fetch(`api.php?action=${endpoint}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ password })
+            body: JSON.stringify({ idToken: response.credential })
         });
 
-        const data = await response.json();
+        const data = await result.json();
 
         if (data.success) {
-            showToast('Login successful!');
+            showToast(currentAuthMode === 'register' ? 'Admin account created!' : 'Login successful!');
             setTimeout(() => window.location.reload(), 500);
         } else {
-            errorEl.textContent = data.message;
+            errorEl.textContent = data.message || 'Authentication failed';
             errorEl.classList.remove('hidden');
         }
     } catch (error) {
-        errorEl.textContent = 'Login failed. Please try again.';
+        console.error('Auth error:', error);
+        errorEl.textContent = 'Authentication failed. Please try again.';
         errorEl.classList.remove('hidden');
     } finally {
         showLoading(false);
