@@ -158,7 +158,7 @@ async function handleLogin(e) {
 
 // Handle logout
 async function handleLogout() {
-    if (!confirm('Are you sure you want to logout?')) return;
+    if (!await customConfirm('Logout', 'Are you sure you want to logout?')) return;
 
     showLoading(true);
 
@@ -332,8 +332,8 @@ window.addMenuItem = function (category) {
 };
 
 // Remove menu item
-window.removeMenuItem = function (category, index) {
-    if (!confirm('Are you sure you want to remove this item?')) return;
+window.removeMenuItem = async function (category, index) {
+    if (!await customConfirm('Remove Item', 'Are you sure you want to remove this item?')) return;
 
     const path = getMenuPath(category);
     const items = getNestedValue(contentData.menu, path);
@@ -391,7 +391,7 @@ function renderHours() {
 
 // Save all changes
 async function saveAllChanges() {
-    if (!confirm('Save all changes?')) return;
+    if (!await customConfirm('Save Changes', 'Save all changes to the website content?')) return;
 
     showLoading(true);
 
@@ -521,5 +521,86 @@ function showToast(message) {
 
 // Show error
 function showError(message) {
-    alert('Error: ' + message);
+    customAlert('Error', message, 'error');
+}
+
+// Custom modal functions
+function showModal(title, message, type = 'info', buttons = []) {
+    const modal = document.getElementById('custom-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMessage = document.getElementById('modal-message');
+    const modalIcon = document.getElementById('modal-icon');
+    const modalButtons = document.getElementById('modal-buttons');
+
+    // Set title and message
+    modalTitle.textContent = title;
+    modalMessage.textContent = message;
+
+    // Set icon based on type
+    const icons = {
+        success: `<svg class="w-12 h-12 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>`,
+        error: `<svg class="w-12 h-12 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>`,
+        warning: `<svg class="w-12 h-12 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>`,
+        info: `<svg class="w-12 h-12 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>`
+    };
+    modalIcon.innerHTML = icons[type] || icons.info;
+
+    // Set buttons
+    modalButtons.innerHTML = '';
+    buttons.forEach(btn => {
+        const button = document.createElement('button');
+        button.textContent = btn.text;
+        button.className = btn.className || 'px-4 py-2 rounded-lg font-semibold text-sm transition-all';
+        button.onclick = () => {
+            hideModal();
+            if (btn.onClick) btn.onClick();
+        };
+        modalButtons.appendChild(button);
+    });
+
+    // Show modal
+    modal.classList.remove('hidden');
+}
+
+function hideModal() {
+    document.getElementById('custom-modal').classList.add('hidden');
+}
+
+// Custom confirm dialog
+async function customConfirm(title, message) {
+    return new Promise((resolve) => {
+        showModal(title, message, 'warning', [
+            {
+                text: 'Cancel',
+                className: 'px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white rounded-lg font-semibold text-sm transition-all',
+                onClick: () => resolve(false)
+            },
+            {
+                text: 'Confirm',
+                className: 'px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-semibold text-sm transition-all',
+                onClick: () => resolve(true)
+            }
+        ]);
+    });
+}
+
+// Custom alert dialog
+async function customAlert(title, message, type = 'info') {
+    return new Promise((resolve) => {
+        showModal(title, message, type, [
+            {
+                text: 'OK',
+                className: 'px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-semibold text-sm transition-all',
+                onClick: () => resolve(true)
+            }
+        ]);
+    });
 }

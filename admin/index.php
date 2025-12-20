@@ -367,6 +367,22 @@ require_once 'auth.php';
 
         <!-- Success Message -->
         <div id="success-message" class="hidden fixed top-6 right-6 bg-emerald-500 text-white px-6 py-4 rounded-lg shadow-2xl z-[10000] font-medium text-sm"></div>
+
+        <!-- Custom Modal -->
+        <div id="custom-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[10001]">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl max-w-md w-full mx-4 overflow-hidden">
+                <div class="p-6">
+                    <div class="flex items-start gap-4">
+                        <div id="modal-icon" class="flex-shrink-0"></div>
+                        <div class="flex-1">
+                            <h3 id="modal-title" class="text-lg font-semibold mb-2"></h3>
+                            <p id="modal-message" class="text-zinc-400 text-sm"></p>
+                        </div>
+                    </div>
+                </div>
+                <div id="modal-buttons" class="bg-zinc-950 px-6 py-4 flex gap-3 justify-end"></div>
+            </div>
+        </div>
     </div>
 
     <script src="js/admin.js"></script>
