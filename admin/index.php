@@ -60,15 +60,42 @@ require_once 'auth.php';
 
         <!-- Dashboard Screen -->
         <div id="dashboard-screen" class="screen" style="display: none;">
-            <header class="admin-header">
-                <div class="admin-header__content">
-                    <h1>🍽️ Le Gamin de Poissy - Admin</h1>
-                    <div class="admin-header__actions">
-                        <button id="save-all-btn" class="btn btn-success">💾 Save All Changes</button>
-                        <button id="logout-btn" class="btn btn-secondary">🚪 Logout</button>
+            <!-- Sidebar -->
+            <aside class="admin-sidebar">
+                <div class="admin-sidebar__header">
+                    <div class="admin-sidebar__logo">
+                        🍽️ Le Gamin de Poissy
                     </div>
                 </div>
-            </header>
+                <nav class="admin-sidebar__nav">
+                    <a href="#about" class="sidebar-nav-item" data-section="about">
+                        📝 About Section
+                    </a>
+                    <a href="#menu" class="sidebar-nav-item active" data-section="menu">
+                        🍽️ Menu Management
+                    </a>
+                    <a href="#hours" class="sidebar-nav-item" data-section="hours">
+                        ⏰ Opening Hours
+                    </a>
+                    <a href="#contact" class="sidebar-nav-item" data-section="contact">
+                        📞 Contact Info
+                    </a>
+                </nav>
+                <div class="admin-sidebar__footer">
+                    <button id="logout-btn-sidebar" class="btn btn-secondary" style="width: 100%;">🚪 Logout</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="admin-content">
+                <header class="admin-header">
+                    <div class="admin-header__content">
+                        <h1>Dashboard</h1>
+                        <div class="admin-header__actions">
+                            <button id="save-all-btn" class="btn btn-success">💾 Save All Changes</button>
+                        </div>
+                    </div>
+                </header>
 
             <main class="admin-main">
                 <div class="admin-container">
@@ -210,7 +237,8 @@ require_once 'auth.php';
 
                 </div>
             </main>
-        </div>
+            </div><!-- .admin-content -->
+        </div><!-- #dashboard-screen -->
 
         <!-- Loading Overlay -->
         <div id="loading-overlay" style="display: none;">
