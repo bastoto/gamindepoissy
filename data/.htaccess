@@ -1,1 +1,11 @@
-Deny from all
+# Allow access to content.json
+<Files "content.json">
+    Order Allow,Deny
+    Allow from all
+</Files>
+
+# Deny access to admin.json
+<Files "admin.json">
+    Order Deny,Allow
+    Deny from all
+</Files>
