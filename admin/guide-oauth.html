@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide de Configuration Google OAuth - Le Gamin de Poissy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-zinc-950 text-white min-h-screen">
+    <div class="max-w-4xl mx-auto px-6 py-12">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="w-16 h-16 mx-auto mb-6 bg-primary-500/20 rounded-full flex items-center justify-center">
+                <svg class="w-8 h-8 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold mb-4">Configuration de Google OAuth</h1>
+            <p class="text-zinc-400 max-w-2xl mx-auto">
+                Ce guide vous explique comment configurer l'authentification Google pour le panneau d'administration du
+                Gamin de Poissy.
+            </p>
+        </div>
+
+        <!-- Back button -->
+        <a href="index.php"
+            class="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 mb-8 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Retour à la connexion
+        </a>
+
+        <!-- Steps -->
+        <div class="space-y-8">
+
+            <!-- Step 1 -->
+            <div class="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h2 class="text-xl font-semibold mb-2">Accéder à Google Cloud Console</h2>
+                        <p class="text-zinc-400">
+                            Rendez-vous sur <a href="https://console.cloud.google.com/" target="_blank"
+                                class="text-indigo-400 hover:underline">console.cloud.google.com</a>
+                            et connectez-vous avec votre compte Google.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h2 class="text-xl font-semibold mb-2">Créer un nouveau projet</h2>
+                        <p class="text-zinc-400 mb-4">
+                            Cliquez sur le sélecteur de projet en haut de la page, puis sur "Nouveau projet".
+                            Donnez-lui un nom comme "GaminDePoissy" et cliquez sur "Créer".
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h2 class="text-xl font-semibold mb-2">Accéder aux identifiants OAuth</h2>
+                        <p class="text-zinc-400 mb-4">
+                            Dans le menu de gauche, allez dans <strong>"API et services"</strong> →
+                            <strong>"Identifiants"</strong>.
+                            Vous verrez une page similaire à celle-ci :
+                        </p>
+                        <img src="img/google_oauth_step2.png" alt="Page des identifiants Google Cloud"
+                            class="rounded-lg border border-zinc-700 w-full">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h2 class="text-xl font-semibold mb-2">Configurer l'écran de consentement OAuth</h2>
+                        <p class="text-zinc-400 mb-4">
+                            Avant de créer des identifiants, vous devez configurer l'écran de consentement.
+                            Cliquez sur <strong>"Configurer l'écran de consentement"</strong>.
+                        </p>
+                        <img src="img/google_oauth_step1.png" alt="Configuration de l'écran de consentement"
+                            class="rounded-lg border border-zinc-700 w-full mb-4">
+                        <div class="bg-zinc-800 rounded-lg p-4">
+                            <p class="text-sm text-zinc-300">
+                                <strong>Type d'utilisateur :</strong> Sélectionnez "Externe" si vous n'avez pas Google
+                                Workspace.<br>
+                                <strong>Nom de l'application :</strong> "Le Gamin de Poissy Admin"<br>
+                                <strong>Email d'assistance :</strong> Votre adresse email<br>
+                                <strong>Domaines autorisés :</strong> Laissez vide pour l'instant
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="step-number">5</div>
+                    <div>
+                        <h2 class="text-xl font-semibold mb-2">Créer un ID client OAuth</h2>
+                        <p class="text-zinc-400 mb-4">
+                            Retournez dans "Identifiants" et cliquez sur <strong>"+ Créer des identifiants"</strong> →
+                            <strong>"ID client OAuth"</strong>.
+                        </p>
+                        <div class="bg-zinc-800 rounded-lg p-4 space-y-3">
+                            <p class="text-sm text-zinc-300">
+                                <strong>Type d'application :</strong> Application Web
+                            </p>
+                            <p class="text-sm text-zinc-300">
+                                <strong>Nom :</strong> "Le Gamin de Poissy Admin"
+                            </p>
+                            <p class="text-sm text-zinc-300">
+                                <strong>Origines JavaScript autorisées :</strong>
+                            </p>
+                            <ul class="text-sm text-zinc-400 list-disc list-inside ml-4">
+                                <li>http://localhost</li>
+                                <li>http://127.0.0.1</li>
+                                <li>https://votredomaine.com (si applicable)</li>
+                            </ul>
+                            <p class="text-sm text-zinc-300">
+                                <strong>URI de redirection autorisés :</strong>
+                            </p>
+                            <ul class="text-sm text-zinc-400 list-disc list-inside ml-4">
+                                <li>http://localhost/GaminDePoissy/admin/</li>
+                                <li>https://votredomaine.com/admin/ (si applicable)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="step-number">6</div>
+                    <div>
+                        <h2 class="text-xl font-semibold mb-2">Copier l'ID client</h2>
+                        <p class="text-zinc-400 mb-4">
+                            Après avoir créé l'ID client, Google affichera votre <strong>ID client</strong> et votre
+                            <strong>secret client</strong>.
+                            Copiez l'ID client (ressemble à : <code
+                                class="bg-zinc-800 px-2 py-1 rounded text-indigo-300">123456789-abc.apps.googleusercontent.com</code>).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="step-number">7</div>
+                    <div>
+                        <h2 class="text-xl font-semibold mb-2">Configurer le fichier google-config.php</h2>
+                        <p class="text-zinc-400 mb-4">
+                            Ouvrez le fichier <code class="bg-zinc-800 px-2 py-1 rounded">admin/google-config.php</code>
+                            et remplacez
+                            <code class="bg-zinc-800 px-2 py-1 rounded">YOUR_GOOGLE_CLIENT_ID_HERE</code> par votre ID
+                            client :
+                        </p>
+                        <div class="bg-zinc-950 rounded-lg p-4 font-mono text-sm overflow-x-auto">
+                            <pre class="text-zinc-300"><span class="text-pink-400">&lt;?php</span>
+<span class="text-blue-400">define</span>(<span class="text-green-400">'GOOGLE_CLIENT_ID'</span>, <span class="text-yellow-400">'VOTRE_ID_CLIENT.apps.googleusercontent.com'</span>);
+<span class="text-pink-400">?&gt;</span></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 8 -->
+            <div class="bg-zinc-900 rounded-xl p-6 border border-zinc-800 border-green-500/50">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="step-number bg-green-600">✓</div>
+                    <div>
+                        <h2 class="text-xl font-semibold mb-2 text-green-400">Terminé !</h2>
+                        <p class="text-zinc-400 mb-4">
+                            Retournez sur la page de connexion et cliquez sur <strong>"Sign in with Google"</strong>.
+                            La première personne à se connecter deviendra l'administrateur du site.
+                        </p>
+                        <a href="index.php"
+                            class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-lg transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                            </svg>
+                            Retour à la connexion
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Help section -->
+        <div class="mt-12 bg-zinc-900/50 rounded-xl p-6 border border-zinc-800">
+            <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
+                <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Besoin d'aide ?
+            </h3>
+            <p class="text-zinc-400 text-sm">
+                Si vous rencontrez des difficultés, consultez la
+                <a href="https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid" target="_blank"
+                    class="text-indigo-400 hover:underline">documentation officielle de Google</a>
+                ou contactez votre développeur web.
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-12 text-center text-zinc-500 text-sm">
+            <p>Le Gamin de Poissy - Panneau d'Administration</p>
+        </div>
+    </div>
+</body>
+
+</html>
