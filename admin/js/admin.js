@@ -249,7 +249,7 @@ function createMenuItemElement(category, item, index) {
                 <label class="block text-xs font-medium text-zinc-400 mb-1">Image</label>
                 <div id="${imagePreviewId}" class="w-24 h-24 bg-zinc-900 border border-zinc-700 rounded-lg overflow-hidden flex items-center justify-center">
                     ${item.imageUrl ?
-            `<img src="${item.imageUrl}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-zinc-600 text-xs\\'>No image</span>'">` :
+            `<img src="${item.imageUrl.startsWith('http') ? item.imageUrl : '../' + item.imageUrl}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-zinc-600 text-xs\\'>No image</span>'">` :
             '<span class="text-zinc-600 text-xs">No image</span>'
         }
                 </div>
@@ -316,7 +316,8 @@ function createMenuItemElement(category, item, index) {
             imageInput.addEventListener('input', (e) => {
                 const url = e.target.value.trim();
                 if (url) {
-                    imagePreview.innerHTML = `<img src="${url}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-zinc-600 text-xs\\'>Invalid URL</span>'">`;
+                    const displayUrl = url.startsWith('http') ? url : '../' + url;
+                    imagePreview.innerHTML = `<img src="${displayUrl}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-zinc-600 text-xs\\'>Invalid URL</span>'">`;
                 } else {
                     imagePreview.innerHTML = '<span class="text-zinc-600 text-xs">No image</span>';
                 }
