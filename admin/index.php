@@ -47,9 +47,9 @@ require_once 'auth.php';
                     <p>Le Gamin de Poissy</p>
                     <form id="login-form">
                         <div class="form-group">
+                            <input type="password" id="login-password" class="form-control" required 
+                                   placeholder=" ">
                             <label for="login-password">Password</label>
-                            <input type="password" id="login-password" required 
-                                   placeholder="Enter your password">
                         </div>
                         <div id="login-error" class="error-message"></div>
                         <button type="submit" class="btn btn-primary">Login</button>
