@@ -247,40 +247,10 @@
             <h2 class="text-center mb-16 text-accent font-heading text-4xl md:text-5xl relative fade-in after:content-[''] after:block after:w-20 after:h-1 after:bg-accent after:mx-auto after:mt-4" data-i18n="menu.title">Notre Menu</h2>
 
             <!-- Special Offers -->
-            <div class="mb-16 fade-in">
-                <h3 class="text-accent text-2xl md:text-3xl font-heading mb-8 text-center" data-i18n="menu.specials">Formules & Menus</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div class="menu__item bg-zinc-800 p-6 rounded-lg border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent">
-                        <div class="flex flex-col gap-2 mb-4">
-                            <h4 class="font-accent text-white text-xl font-semibold" data-i18n="menu.formule.name">Formule du Gamin</h4>
-                            <span class="text-accent font-bold text-lg">19,50€</span>
-                        </div>
-                        <p class="text-zinc-300 text-sm mb-3 leading-relaxed" data-i18n="menu.formule.desc">
-                            Plat formule + Tarte du jour + Café bio
-                        </p>
-                        <span class="inline-block text-xs text-accent italic mt-2 px-3 py-1 bg-accent/15 rounded" data-i18n="menu.formule.time">Mar-Ven, 12h-14h</span>
-                    </div>
-
-                    <div class="menu__item bg-zinc-800 p-6 rounded-lg border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent">
-                        <div class="flex flex-col gap-2 mb-4">
-                            <h4 class="font-accent text-white text-xl font-semibold" data-i18n="menu.kids.name">Menu Enfant</h4>
-                            <span class="text-accent font-bold text-lg">12,00€</span>
-                        </div>
-                        <p class="text-zinc-300 text-sm leading-relaxed" data-i18n="menu.kids.desc">
-                            Jus de fruit + Plat au choix + Glace artisanale
-                        </p>
-                    </div>
-
-                    <div class="menu__item menu__item--highlight bg-gradient-to-br from-zinc-800 to-accent/10 p-6 rounded-lg border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)]">
-                        <div class="flex flex-col gap-2 mb-4">
-                            <h4 class="font-accent text-white text-xl font-semibold" data-i18n="menu.happy.name">Happy Hour</h4>
-                            <span class="text-accent font-bold text-lg">5,50€</span>
-                        </div>
-                        <p class="text-zinc-300 text-sm mb-3 leading-relaxed" data-i18n="menu.happy.desc">
-                            Bière Sirius ou Cocktail "Le Gamin"
-                        </p>
-                        <span class="inline-block text-xs text-accent italic mt-2 px-3 py-1 bg-accent/15 rounded" data-i18n="menu.happy.time">Mar-Ven, 16h-19h</span>
-                    </div>
+            <div class="menu__category fade-in mb-16">
+                <h3 class="menu__category-title text-accent text-2xl md:text-3xl font-heading mb-8 text-center" data-i18n="menu.specials">Formules & Menus</h3>
+                <div class="menu__grid">
+                    <!-- Items loaded dynamically by content-loader.js -->
                 </div>
             </div>
 
