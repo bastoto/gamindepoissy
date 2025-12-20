@@ -1,10 +1,8 @@
-# Allow access to content.json
-<Files "content.json">
-    Order Allow,Deny
-    Allow from all
-</Files>
+# Allow all access to this directory
+Order Allow,Deny
+Allow from all
 
-# Deny access to admin.json
+# But deny access to admin.json specifically
 <Files "admin.json">
     Order Deny,Allow
     Deny from all
