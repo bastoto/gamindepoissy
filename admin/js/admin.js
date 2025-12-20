@@ -270,6 +270,19 @@ function createMenuItemElement(category, item, index) {
                     <input type="text" id="${imageInputId}" placeholder="https://..." value="${item.imageUrl || ''}" data-field="imageUrl"
                            class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                 </div>
+                <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1">Or Upload</label>
+                    <div class="flex gap-2">
+                        <input type="file" id="file-${imageInputId}" accept="image/*" class="hidden">
+                        <button type="button" onclick="document.getElementById('file-${imageInputId}').click()" 
+                                class="flex-1 px-3 py-2 bg-zinc-700 hover:bg-zinc-600 border border-zinc-600 rounded-lg text-white text-sm transition-all flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            Upload
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="grid grid-cols-2 gap-3 mb-3">
@@ -297,6 +310,7 @@ function createMenuItemElement(category, item, index) {
     setTimeout(() => {
         const imageInput = document.getElementById(imageInputId);
         const imagePreview = document.getElementById(imagePreviewId);
+        const fileInput = document.getElementById(`file-${imageInputId}`);
 
         if (imageInput && imagePreview) {
             imageInput.addEventListener('input', (e) => {
@@ -306,6 +320,47 @@ function createMenuItemElement(category, item, index) {
                 } else {
                     imagePreview.innerHTML = '<span class="text-zinc-600 text-xs">No image</span>';
                 }
+            });
+        }
+
+        // File upload handler
+        if (fileInput && imageInput && imagePreview) {
+            fileInput.addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                // Show loading state
+                imagePreview.innerHTML = '<span class="text-zinc-400 text-xs">Uploading...</span>';
+
+                try {
+                    const formData = new FormData();
+                    formData.append('image', file);
+
+                    const response = await fetch('upload.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        // Update URL input with new image path
+                        imageInput.value = result.imageUrl;
+                        // Update preview
+                        imagePreview.innerHTML = `<img src="../${result.imageUrl}" alt="Preview" class="w-full h-full object-cover">`;
+                        showToast('Image uploaded successfully!');
+                    } else {
+                        imagePreview.innerHTML = '<span class="text-red-400 text-xs">Upload failed</span>';
+                        customAlert('Upload failed: ' + result.error);
+                    }
+                } catch (error) {
+                    console.error('Upload error:', error);
+                    imagePreview.innerHTML = '<span class="text-red-400 text-xs">Upload error</span>';
+                    customAlert('Upload failed: ' + error.message);
+                }
+
+                // Reset file input
+                fileInput.value = '';
             });
         }
     }, 0);
