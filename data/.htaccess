@@ -1,9 +1,0 @@
-# Allow all access to this directory
-Order Allow,Deny
-Allow from all
-
-# But deny access to admin.json specifically
-<Files "admin.json">
-    Order Deny,Allow
-    Deny from all
-</Files>
