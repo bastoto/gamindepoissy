@@ -85,42 +85,41 @@ function renderMenuCategory(categoryId, items) {
 
 function createMenuItem(item) {
     const div = document.createElement('div');
-    div.className = 'menu__item fade-in';
 
+    // Base Tailwind classes for menu items
+    div.className = 'menu__item bg-zinc-800 p-6 rounded-lg border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent fade-in';
+
+    // Add highlight styling if needed
     if (item.highlight) {
-        div.classList.add('menu__item--highlight');
+        div.className = 'menu__item menu__item--highlight bg-gradient-to-br from-zinc-800 to-accent/10 p-6 rounded-lg border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] fade-in';
     }
 
-    // Build HTML with image if available
+    // Build HTML
     let html = '';
 
-    // Add image if URL exists
+    // Add image if URL exists (with Tailwind styling)
     if (item.imageUrl && item.imageUrl.trim() !== '') {
-        html += `<img src="${item.imageUrl}" alt="${item.name}" class="menu__item-image" onerror="this.style.display='none'">`;
+        html += `<img src="${item.imageUrl}" alt="${item.name}" class="w-full h-48 object-cover rounded-lg mb-4" onerror="this.style.display='none'">`;
     }
 
-    // Add content wrapper
-    html += '<div class="menu__item-content">';
+    // Add header (name and price) with Tailwind classes
+    html += '<div class="flex flex-col gap-2 mb-4">';
+    html += `<h4 class="font-accent text-white text-xl font-semibold">${item.name}</h4>`;
 
-    // Add header (name and price)
-    html += '<div class="menu__item-header">';
-    html += `<h4 class="menu__item-name">${item.name}</h4>`;
     // Format price with comma (replace . with ,)
     const formattedPrice = item.price.toString().replace('.', ',');
-    html += `<span class="menu__item-price">${formattedPrice}€</span>`;
+    html += `<span class="text-accent font-bold text-lg">${formattedPrice}€</span>`;
     html += '</div>';
 
     // Add description if exists
     if (item.description && item.description.trim() !== '') {
-        html += `<p class="menu__item-description">${item.description}</p>`;
+        html += `<p class="text-zinc-300 text-sm mb-3 leading-relaxed">${item.description}</p>`;
     }
 
     // Add note if exists
     if (item.note && item.note.trim() !== '') {
-        html += `<span class="menu__item-note">${item.note}</span>`;
+        html += `<span class="inline-block text-xs text-accent italic mt-2 px-3 py-1 bg-accent/15 rounded">${item.note}</span>`;
     }
-
-    html += '</div>'; // Close content wrapper
 
     div.innerHTML = html;
     return div;
