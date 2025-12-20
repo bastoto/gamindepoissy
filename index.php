@@ -106,20 +106,22 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero__overlay"></div>
-        <div class="hero__content container">
-            <img src="images/images.jpg" alt="Le Gamin de Poissy" class="hero__logo fade-in">
-            <h1 class="hero__title fade-in" data-i18n="hero.title">Le Gamin de Poissy</h1>
-            <p class="hero__subtitle fade-in" data-i18n="hero.subtitle">Cuisine française généreuse et authentique</p>
-            <div class="hero__buttons fade-in">
-                <a href="#menu" class="btn btn-primary" data-i18n="hero.viewMenu">Voir le menu</a>
-                <button class="btn btn-secondary reservation-btn" data-i18n="hero.reserve">Réserver une table</button>
+    <section class="relative min-h-screen flex flex-col justify-center items-center bg-cover bg-center bg-fixed overflow-hidden" 
+             style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/hero-background.jpg') center/cover no-repeat;" id="home">
+        <div class="relative z-10 text-center px-8 max-w-4xl">
+            <img src="images/images.jpg" alt="Le Gamin de Poissy" class="w-36 h-36 mx-auto mb-8 rounded-full border-4 border-accent shadow-[0_0_20px_rgba(212,175,55,0.3)] fade-in">
+            <h1 class="font-heading text-5xl md:text-6xl lg:text-7xl text-accent mb-4 fade-in" style="text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.6);" data-i18n="hero.title">Le Gamin de Poissy</h1>
+            <p class="font-accent text-xl md:text-2xl text-white mb-12 font-medium fade-in" style="text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 0, 0, 0.7);" data-i18n="hero.subtitle">Cuisine française généreuse et authentique</p>
+            <div class="flex gap-4 justify-center flex-wrap fade-in">
+                <a href="#menu" class="bg-accent text-zinc-900 px-8 py-4 rounded-lg font-semibold uppercase text-sm tracking-wide hover:bg-accent-hover transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.3)]" data-i18n="hero.viewMenu">Voir le menu</a>
+                <button class="bg-transparent text-accent border-2 border-accent px-8 py-4 rounded-lg font-semibold uppercase text-sm tracking-wide hover:bg-accent hover:text-zinc-900 transition-all duration-300 hover:-translate-y-1 reservation-btn" data-i18n="hero.reserve">Réserver une table</button>
             </div>
         </div>
-        <div class="hero__scroll">
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-center text-zinc-400 text-sm animate-bounce">
             <span data-i18n="hero.scroll">Défiler</span>
-            <div class="hero__scroll-arrow"></div>
+            <svg class="w-5 h-5 mx-auto mt-2 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
         </div>
     </section>
 
