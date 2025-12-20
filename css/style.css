@@ -337,15 +337,15 @@ p {
    HERO SECTION
    =================================== */
 .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
     position: relative;
-    background:
-        linear-gradient(135deg, rgba(26, 26, 26, 0.85) 0%, rgba(42, 42, 42, 0.85) 100%),
-        url('../images/hero-background.png') center/cover no-repeat;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url('../images/hero-background.jpg') center/cover no-repeat;
+    background-attachment: fixed;
     overflow: hidden;
 }
 
