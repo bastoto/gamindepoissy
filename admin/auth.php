@@ -4,6 +4,7 @@
 // ===================================
 
 require_once 'config.php';
+require_once 'google-config.php';
 
 class Auth {
     
@@ -47,6 +48,11 @@ class Auth {
         
         // Verify the token contains required fields
         if (!isset($tokenData['email']) || !isset($tokenData['sub'])) {
+            return null;
+        }
+        
+        // Verify audience (Client ID) matches ours
+        if (defined('GOOGLE_CLIENT_ID') && isset($tokenData['aud']) && $tokenData['aud'] !== GOOGLE_CLIENT_ID) {
             return null;
         }
         
