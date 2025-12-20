@@ -385,6 +385,6 @@ require_once 'auth.php';
         </div>
     </div>
 
-    <script src="js/admin.js"></script>
+    <script src="js/admin.js?v=<?php echo time(); ?>"></script>
 </body>
 </html>
