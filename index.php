@@ -62,35 +62,45 @@
 
 <body class="dark">
     <!-- Navigation -->
-    <header class="header" id="header">
-        <nav class="nav container">
-            <div class="nav__logo">
-                <img src="images/images.jpg" alt="Le Gamin de Poissy Logo">
-                <span class="nav__logo-text">Le Gamin de Poissy</span>
+    <header class="fixed top-0 left-0 w-full bg-zinc-900/95 backdrop-blur-lg z-[1000] border-b border-zinc-800" id="header">
+        <nav class="max-w-7xl mx-auto px-8 flex justify-between items-center py-4">
+            <div class="flex items-center gap-4">
+                <img src="images/images.jpg" alt="Le Gamin de Poissy Logo" class="w-12 h-12 rounded-full object-cover">
+                <span class="font-heading text-xl text-accent">Le Gamin de Poissy</span>
             </div>
 
-            <div class="nav__menu" id="nav-menu">
-                <ul class="nav__list">
-                    <li class="nav__item"><a href="#home" class="nav__link" data-i18n="nav.home">Accueil</a></li>
-                    <li class="nav__item"><a href="#about" class="nav__link" data-i18n="nav.about">À propos</a></li>
-                    <li class="nav__item"><a href="#menu" class="nav__link" data-i18n="nav.menu">Menu</a></li>
-                    <li class="nav__item"><a href="#hours" class="nav__link" data-i18n="nav.hours">Horaires</a></li>
-                    <li class="nav__item"><a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a></li>
+            <div class="nav__menu flex items-center gap-8" id="nav-menu">
+                <ul class="nav__list flex list-none gap-8">
+                    <li class="nav__item">
+                        <a href="#home" class="nav__link text-white font-medium py-2 relative hover:text-accent transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.home">Accueil</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#about" class="nav__link text-white font-medium py-2 relative hover:text-accent transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.about">À propos</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#menu" class="nav__link text-white font-medium py-2 relative hover:text-accent transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.menu">Menu</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#hours" class="nav__link text-white font-medium py-2 relative hover:text-accent transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.hours">Horaires</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#contact" class="nav__link text-white font-medium py-2 relative hover:text-accent transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.contact">Contact</a>
+                    </li>
                 </ul>
 
-                <div class="nav__actions">
-                    <select class="language-select" id="language-select">
+                <div class="nav__actions flex items-center gap-4">
+                    <select class="language-select bg-zinc-800 text-white border border-zinc-700 px-4 py-2 rounded cursor-pointer text-sm" id="language-select">
                         <option value="fr">🇫🇷 FR</option>
                         <option value="en">🇬🇧 EN</option>
                     </select>
-                    <button class="btn btn-primary reservation-btn" data-i18n="nav.reserve">Réserver</button>
+                    <button class="btn btn-primary bg-accent text-zinc-900 px-6 py-2 rounded-lg font-semibold uppercase text-sm tracking-wide hover:bg-accent-hover transition-all duration-300 hover:-translate-y-0.5 reservation-btn" data-i18n="nav.reserve">Réserver</button>
                 </div>
             </div>
 
-            <div class="nav__toggle" id="nav-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="nav__toggle hidden flex-col gap-1.5 cursor-pointer" id="nav-toggle">
+                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
             </div>
         </nav>
     </header>
