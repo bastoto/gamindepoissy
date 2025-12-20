@@ -86,40 +86,33 @@ function renderMenuCategory(categoryId, items) {
 function createMenuItem(item) {
     const div = document.createElement('div');
 
-    // Base Tailwind classes for menu items
-    div.className = 'menu__item bg-zinc-800 p-3 rounded-lg border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent fade-in';
+    // Base classes - relative positioning for overlay
+    div.className = 'menu__item relative rounded-lg overflow-hidden border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent fade-in';
 
-    // Add highlight styling if needed
     if (item.highlight) {
-        div.className = 'menu__item menu__item--highlight bg-gradient-to-br from-zinc-800 to-accent/10 p-3 rounded-lg border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] fade-in';
+        div.className = 'menu__item relative rounded-lg overflow-hidden border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] fade-in';
     }
 
     // Build HTML
     let html = '';
 
-    // Add image if URL exists (with Tailwind styling)
+    // Full-bleed background image or placeholder
     if (item.imageUrl && item.imageUrl.trim() !== '') {
-        html += `<img src="${item.imageUrl}" alt="${item.name}" class="w-full h-24 object-cover rounded-md mb-2" onerror="this.style.display='none'">`;
+        html += `<img src="${item.imageUrl}" alt="${item.name}" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">`;
     }
 
-    // Add header (name and price) with Tailwind classes
-    html += '<div class="flex justify-between items-start gap-2 mb-1">';
-    html += `<h4 class="font-accent text-accent text-xl font-semibold flex-1">${item.name}</h4>`;
+    // Dark gradient overlay for readability
+    html += '<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>';
 
-    // Format price with comma (replace . with ,)
+    // Label box at bottom with title and price
+    html += '<div class="absolute bottom-0 left-0 right-0 p-3 bg-zinc-900/90 backdrop-blur-sm">';
+    html += '<div class="flex justify-between items-center gap-2">';
+    html += `<h4 class="font-accent text-accent text-lg font-semibold truncate">${item.name}</h4>`;
+
     const formattedPrice = item.price.toString().replace('.', ',');
-    html += `<span class="text-accent font-bold text-sm whitespace-nowrap">${formattedPrice}€</span>`;
+    html += `<span class="text-accent font-bold text-lg whitespace-nowrap">${formattedPrice}€</span>`;
     html += '</div>';
-
-    // Add description if exists
-    if (item.description && item.description.trim() !== '') {
-        html += `<p class="text-zinc-400 text-xs leading-tight mb-1">${item.description}</p>`;
-    }
-
-    // Add note if exists
-    if (item.note && item.note.trim() !== '') {
-        html += `<span class="inline-block text-xs text-accent italic px-2 py-0.5 bg-accent/10 rounded">${item.note}</span>`;
-    }
+    html += '</div>';
 
     div.innerHTML = html;
     return div;

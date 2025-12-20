@@ -64,20 +64,7 @@
         }
         .menu__item {
             aspect-ratio: 1 / 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        .menu__item img {
-            flex-shrink: 0;
-            height: 50%;
-            object-fit: cover;
-        }
-        .menu__item > div,
-        .menu__item > p,
-        .menu__item > span {
-            flex-shrink: 1;
-            overflow: hidden;
+            background-color: #27272a;
         }
         .menu__category {
             margin-bottom: 3rem;
