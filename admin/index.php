@@ -45,13 +45,13 @@ require_once 'auth.php';
                             <label class="block text-sm font-medium text-zinc-300 mb-2">Password</label>
                             <input type="password" id="setup-password" required minlength="8" 
                                    placeholder="Minimum 8 characters"
-                                   class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                   class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                         </div>
                         <div class="mb-6">
                             <label class="block text-sm font-medium text-zinc-300 mb-2">Confirm Password</label>
                             <input type="password" id="setup-confirm" required minlength="8" 
                                    placeholder="Re-enter password"
-                                   class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                   class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                         </div>
                         <div id="setup-error" class="hidden text-red-400 text-sm mb-4 p-3 bg-red-500/10 border-l-4 border-red-500 rounded"></div>
                         <button type="submit" class="w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5">
@@ -73,7 +73,7 @@ require_once 'auth.php';
                             <label class="block text-sm font-medium text-zinc-300 mb-2">Password</label>
                             <input type="password" id="login-password" required 
                                    placeholder="Enter your password"
-                                   class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                   class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                         </div>
                         <div id="login-error" class="hidden text-red-400 text-sm mb-4 p-3 bg-red-500/10 border-l-4 border-red-500 rounded"></div>
                         <button type="submit" class="w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5">
@@ -129,24 +129,24 @@ require_once 'auth.php';
                     <div class="max-w-6xl">
                         
                         <!-- About Section -->
-                        <section class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800">
+                        <section id="about" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
                             <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800">📝 About Section</h2>
                             <div class="mb-6">
                                 <label class="block text-sm font-medium text-zinc-300 mb-2">Title</label>
-                                <input type="text" id="about-title" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                <input type="text" id="about-title" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                             </div>
                             <div class="mb-6">
                                 <label class="block text-sm font-medium text-zinc-300 mb-2">Description (Paragraph 1)</label>
-                                <textarea id="about-desc1" rows="4" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"></textarea>
+                                <textarea id="about-desc1" rows="4" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"></textarea>
                             </div>
                             <div class="mb-6">
                                 <label class="block text-sm font-medium text-zinc-300 mb-2">Description (Paragraph 2)</label>
-                                <textarea id="about-desc2" rows="4" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"></textarea>
+                                <textarea id="about-desc2" rows="4" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"></textarea>
                             </div>
                         </section>
 
                         <!-- Menu Sections -->
-                        <section class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800">
+                        <section id="menu" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
                             <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800">🍽️ Menu Management</h2>
                             
                             <!-- Specials -->
@@ -250,47 +250,47 @@ require_once 'auth.php';
                         </section>
 
                         <!-- Opening Hours -->
-                        <section class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800">
+                        <section id="hours" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
                             <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800">⏰ Opening Hours</h2>
                             <div id="hours-container" class="space-y-3"></div>
                         </section>
 
                         <!-- Contact -->
-                        <section class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800">
+                        <section id="contact" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
                             <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800">📞 Contact Information</h2>
                             <div class="grid grid-cols-2 gap-4 mb-4">
                                 <div>
                                     <label class="block text-sm font-medium text-zinc-300 mb-2">Street Address</label>
-                                    <input type="text" id="contact-street" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                    <input type="text" id="contact-street" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-zinc-300 mb-2">Additional Info</label>
-                                    <input type="text" id="contact-additional" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                    <input type="text" id="contact-additional" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-4 mb-4">
                                 <div>
                                     <label class="block text-sm font-medium text-zinc-300 mb-2">City</label>
-                                    <input type="text" id="contact-city" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                    <input type="text" id="contact-city" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-zinc-300 mb-2">Country</label>
-                                    <input type="text" id="contact-country" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                    <input type="text" id="contact-country" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-4 mb-4">
                                 <div>
                                     <label class="block text-sm font-medium text-zinc-300 mb-2">Main Phone</label>
-                                    <input type="tel" id="contact-phone-main" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                    <input type="tel" id="contact-phone-main" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-zinc-300 mb-2">Mobile Phone</label>
-                                    <input type="tel" id="contact-phone-mobile" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                    <input type="tel" id="contact-phone-mobile" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 </div>
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-zinc-300 mb-2">Email</label>
-                                <input type="email" id="contact-email" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                <input type="email" id="contact-email" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                             </div>
                         </section>
 

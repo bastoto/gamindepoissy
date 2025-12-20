@@ -52,6 +52,28 @@ function setupEventListeners() {
     // Save buttons
     document.getElementById('save-all-btn').addEventListener('click', saveAllChanges);
     document.getElementById('save-all-btn-bottom').addEventListener('click', saveAllChanges);
+
+    // Sidebar navigation
+    document.querySelectorAll('.sidebar-nav-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = item.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+
+            if (targetSection) {
+                // Update active state
+                document.querySelectorAll('.sidebar-nav-item').forEach(nav => {
+                    nav.classList.remove('active', 'bg-zinc-800', 'text-primary-500');
+                    nav.classList.add('text-zinc-400');
+                });
+                item.classList.remove('text-zinc-400');
+                item.classList.add('active', 'bg-zinc-800', 'text-primary-500');
+
+                // Smooth scroll to section
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
 }
 
 // Handle setup

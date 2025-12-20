@@ -6,27 +6,9 @@ body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Floating label animation */
-.form-group {
-    position: relative;
-}
-
-.form-group label {
-    position: absolute;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    transition: all 150ms;
-    pointer-events: none;
-    background: inherit;
-    padding: 0 0.5rem;
-}
-
-.form-control:focus+label,
-.form-control:not(:placeholder-shown)+label {
-    top: 0;
-    font-size: 0.75rem;
-    font-weight: 600;
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
 }
 
 /* Smooth scrollbar */
