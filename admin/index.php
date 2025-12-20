@@ -161,16 +161,19 @@ require_once 'oauth-config.php';
                         Sign in with Google
                     </button>
                     <?php else: ?>
-                    <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-4 mb-4">
-                        <div class="flex items-start gap-3">
-                            <svg class="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-5 mb-6 text-center">
+                        <div class="flex flex-col items-center gap-2 mb-3">
+                            <svg class="w-8 h-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                             </svg>
-                            <div>
-                                <h3 class="font-semibold text-amber-400 text-sm mb-1">Configuration requise</h3>
-                                <p class="text-zinc-400 text-xs">La configuration OAuth a été réinitialisée ou est invalide.</p>
-                            </div>
+                            <h3 class="font-bold text-amber-400 text-base">Action Requise : Configuration</h3>
                         </div>
+                        <p class="text-zinc-300 text-sm mb-4">
+                            L'accès à l'administration nécessite une configuration active (Client ID & Clé API).
+                        </p>
+                        <a href="guide-oauth.html" class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg transition-all text-center">
+                            Configurer l'accès maintenant
+                        </a>
                     </div>
                     <?php endif; ?>
                     
@@ -178,12 +181,7 @@ require_once 'oauth-config.php';
                         Only the registered admin account can access this panel.
                     </p>
                     <div class="text-center mt-4 pt-4 border-t border-zinc-800">
-                        <a href="guide-oauth.html" class="text-indigo-400 hover:text-indigo-300 text-sm inline-flex items-center gap-2 transition-colors">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                            Guide de configuration Google OAuth
-                        </a>
+                        <!-- Helper link removed as the main button serves this purpose now -->
                     </div>
                 </div>
             </div>
