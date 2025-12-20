@@ -27,6 +27,9 @@ require_once 'oauth-config.php';
     </script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Quill WYSIWYG Editor -->
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
@@ -56,6 +59,52 @@ require_once 'oauth-config.php';
         .google-btn svg {
             width: 20px;
             height: 20px;
+        }
+        /* Quill Dark Theme Styles */
+        .ql-toolbar.ql-snow {
+            background: #18181b;
+            border-color: #3f3f46 !important;
+            border-radius: 8px 8px 0 0;
+        }
+        .ql-container.ql-snow {
+            background: #18181b;
+            border-color: #3f3f46 !important;
+            border-radius: 0 0 8px 8px;
+            min-height: 200px;
+            font-size: 14px;
+        }
+        .ql-editor {
+            color: #fff;
+            min-height: 200px;
+        }
+        .ql-editor.ql-blank::before {
+            color: #71717a;
+            font-style: normal;
+        }
+        .ql-snow .ql-stroke { stroke: #a1a1aa; }
+        .ql-snow .ql-fill { fill: #a1a1aa; }
+        .ql-snow .ql-picker { color: #a1a1aa; }
+        .ql-snow .ql-picker-options { background: #27272a; border-color: #3f3f46; }
+        .ql-snow .ql-picker-item:hover { color: #fff; }
+        .ql-toolbar.ql-snow .ql-picker.ql-expanded .ql-picker-label { border-color: #6366f1; }
+        .ql-toolbar.ql-snow button:hover,
+        .ql-toolbar.ql-snow button:focus,
+        .ql-toolbar.ql-snow .ql-picker-label:hover { color: #6366f1; }
+        .ql-toolbar.ql-snow button:hover .ql-stroke,
+        .ql-toolbar.ql-snow button:focus .ql-stroke { stroke: #6366f1; }
+        
+        /* Drag and Drop Animations */
+        .draggable-item {
+            cursor: grab;
+            transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s;
+            touch-action: none;
+        }
+        .draggable-item.dragging {
+            cursor: grabbing;
+            opacity: 0.5;
+            background: #27272a; /* zinc-800 */
+            border-color: #10b981; /* emerald-500 */
+            z-index: 10;
         }
     </style>
 </head>
@@ -246,6 +295,12 @@ require_once 'oauth-config.php';
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
                         Contact Info
+                    </a>
+                    <a href="#legal" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Documents Légaux
                     </a>
                 </nav>
                 <div class="p-6 border-t border-zinc-800">
@@ -452,6 +507,58 @@ require_once 'oauth-config.php';
                                     </div>
                                 </a>
                                 <p class="text-xs text-zinc-500 mt-1">Click on the map to open in Google Maps</p>
+                            </div>
+                        </section>
+
+                        <!-- Legal Documents Section -->
+                        <section id="legal" class="section-content space-y-6">
+                            <div class="flex items-center justify-between mb-6">
+                                <div>
+                                    <h2 class="text-xl font-bold">Documents Légaux</h2>
+                                    <p class="text-zinc-400 text-sm mt-1">Gérez les mentions légales, politique de confidentialité et options de cookies</p>
+                                </div>
+                            </div>
+
+                            <!-- Privacy Policy -->
+                            <div class="bg-zinc-800 rounded-xl p-6 border border-zinc-700">
+                                <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                    Protection des données
+                                </h3>
+                                <div>
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Contenu</label>
+                                    <div id="legal-privacy-editor" class="h-64"></div>
+                                </div>
+                            </div>
+
+                            <!-- Terms / Legal Notice -->
+                            <div class="bg-zinc-800 rounded-xl p-6 border border-zinc-700">
+                                <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                    </svg>
+                                    Mentions légales
+                                </h3>
+                                <div>
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Contenu</label>
+                                    <div id="legal-terms-editor" class="h-64"></div>
+                                </div>
+                            </div>
+
+                            <!-- Cookie Options -->
+                            <div class="bg-zinc-800 rounded-xl p-6 border border-zinc-700">
+                                <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    Options de confidentialité
+                                </h3>
+                                <div>
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Contenu</label>
+                                    <div id="legal-cookies-editor" class="h-64"></div>
+                                </div>
                             </div>
                         </section>
 

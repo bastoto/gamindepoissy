@@ -242,20 +242,49 @@ function translateText($text, $targetLang = 'en', $sourceLang = 'fr') {
 
 // Helper to recursively process content and translate changed fields
 function processAndTranslate(&$newData, $oldData, $languages = ['en']) {
+    $translatableFields = ['name', 'description', 'description2', 'title', 'note', 'section_name'];
+    
+    // Special handling for static translations (UI text)
+    if (isset($newData['translations']) && isset($newData['translations']['fr'])) {
+        foreach ($languages as $lang) {
+            if ($lang === 'fr') continue;
+
+            if (!isset($newData['translations'][$lang])) {
+                $newData['translations'][$lang] = [];
+            }
+
+            foreach ($newData['translations']['fr'] as $key => $frValue) {
+                // If translation missing or empty, translate it
+                if (!isset($newData['translations'][$lang][$key]) || empty($newData['translations'][$lang][$key])) {
+                    // Avoid translating structural keys if any, but here we assume flat key-value
+                    $newData['translations'][$lang][$key] = translateText($frValue, $lang);
+                }
+            }
+        }
+    }
+    
     foreach ($newData as $key => &$value) {
-        // Translation needed for these fields
-        $translatableFields = ['name', 'description', 'description2', 'title', 'note', 'section_name'];
-        
-        // Handling arrays (like menu categories or services)
+        // Handling arrays
         if (is_array($value)) {
-            // If it's an indexed array of items
+            // If it's an indexed array (like menu sections or items)
             if (isset($value[0]) && is_array($value[0])) {
                 foreach ($value as $index => &$item) {
-                    $oldItem = isset($oldData[$key][$index]) ? $oldData[$key][$index] : [];
+                    // Find the old item by id if available, otherwise by index
+                    $oldItem = [];
+                    if (isset($item['id']) && isset($oldData[$key])) {
+                        foreach ($oldData[$key] as $oldCandidate) {
+                            if (isset($oldCandidate['id']) && $oldCandidate['id'] === $item['id']) {
+                                $oldItem = $oldCandidate;
+                                break;
+                            }
+                        }
+                    } elseif (isset($oldData[$key][$index])) {
+                        $oldItem = $oldData[$key][$index];
+                    }
                     
+                    // Translate translatable fields in this item
                     foreach ($translatableFields as $field) {
                         if (isset($item[$field])) {
-                            // Translate for each active language (skipping source 'fr')
                             foreach ($languages as $lang) {
                                 if ($lang === 'fr') continue;
 
@@ -274,11 +303,16 @@ function processAndTranslate(&$newData, $oldData, $languages = ['en']) {
                             }
                         }
                     }
+                    
+                    // Recursively process nested arrays (like 'items' inside menu sections)
+                    if (isset($item['items']) && is_array($item['items'])) {
+                        processAndTranslate($item, $oldItem, $languages);
+                    }
                 }
             } else {
-                // Recursive call for nested associative arrays
+                // Recursive call for nested associative arrays (like 'about', 'services', etc.)
                 $oldNested = isset($oldData[$key]) ? $oldData[$key] : [];
-                processAndTranslate($value, $oldNested, $languages); // Pass languages down
+                processAndTranslate($value, $oldNested, $languages);
             }
         } 
         // Handling direct string fields

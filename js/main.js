@@ -225,3 +225,75 @@ function debounce(func, wait = 20, immediate = true) {
         if (callNow) func.apply(context, args);
     };
 }
+
+// ===================================
+// LEGAL POPUP FUNCTIONS
+// ===================================
+
+// Open legal content popup
+function openLegalPopup(type) {
+    const modal = document.getElementById('legal-modal');
+    const titleEl = document.getElementById('legal-modal-title');
+    const contentEl = document.getElementById('legal-modal-content');
+
+    if (!modal || !titleEl || !contentEl) return;
+
+    // Map type to content.json keys
+    const typeMap = {
+        'privacy': { key: 'privacy', titleFr: 'Protection des données' },
+        'terms': { key: 'terms', titleFr: 'Mentions légales' },
+        'cookies': { key: 'cookies', titleFr: 'Options de confidentialité' }
+    };
+
+    const config = typeMap[type];
+    if (!config) return;
+
+    // Get content from cached menu content (legal section)
+    if (window.menuContent && window.menuContent.legal) {
+        const legal = window.menuContent.legal;
+        const item = legal[config.key];
+
+        if (item) {
+            // Get localized title
+            titleEl.textContent = getLocalizedContent(item, 'title') || config.titleFr;
+            // Get localized content
+            contentEl.innerHTML = getLocalizedContent(item, 'content') || '';
+        } else {
+            titleEl.textContent = config.titleFr;
+            contentEl.innerHTML = '<p>Contenu en cours de chargement...</p>';
+        }
+    } else {
+        titleEl.textContent = config.titleFr;
+        contentEl.innerHTML = '<p>Contenu en cours de chargement...</p>';
+    }
+
+    // Show modal
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100');
+    document.body.style.overflow = 'hidden';
+}
+
+// Close legal popup
+function closeLegalPopup() {
+    const modal = document.getElementById('legal-modal');
+    if (!modal) return;
+
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    modal.classList.remove('opacity-100');
+    document.body.style.overflow = '';
+}
+
+// Close on escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeLegalPopup();
+    }
+});
+
+// Close on overlay click
+document.addEventListener('click', (e) => {
+    const modal = document.getElementById('legal-modal');
+    if (modal && e.target === modal) {
+        closeLegalPopup();
+    }
+});

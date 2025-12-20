@@ -44,9 +44,20 @@ function writeJsonFile($filepath, $data) {
 }
 
 // Helper function to sanitize input
-function sanitizeInput($data) {
+function sanitizeInput($data, $key = null) {
     if (is_array($data)) {
-        return array_map('sanitizeInput', $data);
+        $sanitized = [];
+        foreach ($data as $k => $v) {
+            $sanitized[$k] = sanitizeInput($v, $k);
+        }
+        return $sanitized;
     }
+
+    // Allow HTML for 'content' fields (used in legal section) - just remove scripts
+    if ($key === 'content') {
+        $clean = preg_replace('/<script\b[^>]*>(.*?)<\/script>/is', "", $data);
+        return trim($clean);
+    }
+
     return htmlspecialchars(strip_tags(trim($data)), ENT_QUOTES, 'UTF-8');
 }

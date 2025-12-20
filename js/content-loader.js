@@ -68,6 +68,11 @@ async function loadDynamicContent() {
             updateLanguageSelector(content.settings.languages);
         }
 
+        // Update Dynamic Translations (UI strings)
+        if (content.translations && window.updateTranslations) {
+            window.updateTranslations(content.translations);
+        }
+
         // Render Services
         if (content.services && content.services.items) {
             renderServices(content.services.items);

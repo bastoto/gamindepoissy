@@ -3,12 +3,44 @@
 // ===================================
 
 let contentData = null;
+let privacyEditor = null;
+let termsEditor = null;
+let cookiesEditor = null;
 
 // Initialize
 document.addEventListener('DOMContentLoaded', async () => {
+    setupLegalEditors();
     await checkAuth();
     setupEventListeners();
 });
+
+function setupLegalEditors() {
+    const toolbarOptions = [
+        [{ 'header': [1, 2, 3, false] }],
+        ['bold', 'italic', 'underline', 'strike'],
+        [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+        [{ 'color': [] }, { 'background': [] }],
+        ['link'],
+        ['clean']
+    ];
+
+    const options = {
+        theme: 'snow',
+        modules: {
+            toolbar: toolbarOptions
+        }
+    };
+
+    if (document.getElementById('legal-privacy-editor')) {
+        privacyEditor = new Quill('#legal-privacy-editor', options);
+    }
+    if (document.getElementById('legal-terms-editor')) {
+        termsEditor = new Quill('#legal-terms-editor', options);
+    }
+    if (document.getElementById('legal-cookies-editor')) {
+        cookiesEditor = new Quill('#legal-cookies-editor', options);
+    }
+}
 
 // Check authentication status
 async function checkAuth() {
@@ -301,6 +333,19 @@ function populateForm() {
         renderServices(contentData.services.items);
     }
 
+    // Legal Documents
+    if (contentData.legal) {
+        if (contentData.legal.privacy && privacyEditor) {
+            privacyEditor.root.innerHTML = decodeHtml(contentData.legal.privacy.content || '');
+        }
+        if (contentData.legal.terms && termsEditor) {
+            termsEditor.root.innerHTML = decodeHtml(contentData.legal.terms.content || '');
+        }
+        if (contentData.legal.cookies && cookiesEditor) {
+            cookiesEditor.root.innerHTML = decodeHtml(contentData.legal.cookies.content || '');
+        }
+    }
+
     // Update map preview
     updateMapPreview();
 }
@@ -457,9 +502,115 @@ function removeMenuItemFromSection(sectionIndex, itemIndex) {
     }
 }
 
+// Drag and Drop State
+// (Variables are defined at the top of the scope or check for existence)
+if (typeof draggedItem === 'undefined') {
+    var draggedItem = null;
+    var draggedSectionIndex = null;
+    var draggedItemIndex = null;
+}
+
 function createMenuItemElement(item, sectionIndex, itemIndex) {
     const div = document.createElement('div');
-    div.className = 'bg-zinc-950 p-4 rounded-lg border border-zinc-800 hover:border-zinc-700 transition-colors';
+    div.className = 'bg-zinc-950 p-4 rounded-lg border border-zinc-800 hover:border-zinc-700 transition-colors draggable-item relative';
+    // Start with draggable FALSE (enabled only via handle)
+    div.draggable = false;
+    div.dataset.sectionIndex = sectionIndex;
+    div.dataset.itemIndex = itemIndex;
+
+    div.addEventListener('dragstart', (e) => {
+        // Ensure we are allowed to drag (property set by handle mousedown)
+        if (div.draggable !== true) {
+            e.preventDefault();
+            return;
+        }
+        draggedItem = item;
+        draggedSectionIndex = sectionIndex;
+        draggedItemIndex = itemIndex;
+        e.dataTransfer.effectAllowed = 'move';
+        setTimeout(() => div.classList.add('dragging'), 0);
+    });
+
+    div.addEventListener('dragend', () => {
+        div.classList.remove('dragging', 'border-t-2', 'border-b-2', 'border-emerald-500');
+
+        // Reset transforms
+        const container = document.getElementById(`menu-section-${sectionIndex}-items`);
+        if (container) {
+            container.querySelectorAll('.draggable-item').forEach(el => {
+                el.style.transform = '';
+            });
+        }
+        draggedItem = null;
+        draggedSectionIndex = null;
+        draggedItemIndex = null;
+    });
+
+    div.addEventListener('dragover', (e) => {
+        e.preventDefault(); // Necessary to allow dropping
+        e.dataTransfer.dropEffect = 'move';
+
+        if (draggedSectionIndex !== sectionIndex) return;
+
+        // Visual Feedback: Shift items to create a gap
+        const container = document.getElementById(`menu-section-${sectionIndex}-items`);
+        // Select direct children that are draggable items (in case of nested weirdness, but here structure is flat)
+        const siblings = [...container.querySelectorAll('.draggable-item:not(.dragging)')];
+
+        // Find closest sibling based on mouse position
+        const nextSibling = siblings.find(sibling => {
+            const rect = sibling.getBoundingClientRect();
+            const midpoint = rect.top + rect.height / 2;
+            return e.clientY <= midpoint;
+        });
+
+        siblings.forEach(sib => {
+            if (sib === nextSibling) {
+                // Mouse is above this element's midpoint -> Drop before
+                sib.style.transform = 'translateY(20px)'; // Move it down to make space above
+                sib.style.transition = 'transform 0.2s cubic-bezier(0.2, 0, 0, 1)';
+            } else {
+                sib.style.transform = '';
+                sib.style.transition = 'transform 0.2s cubic-bezier(0.2, 0, 0, 1)';
+            }
+        });
+    });
+
+    div.addEventListener('dragleave', () => {
+        // Optional cleanup if needed
+    });
+
+    div.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (draggedSectionIndex === null || draggedSectionIndex !== sectionIndex) return;
+        if (draggedItemIndex === itemIndex) return;
+
+        // Determine drop position
+        const rect = div.getBoundingClientRect();
+        const midpoint = rect.top + rect.height / 2;
+        const dropPosition = e.clientY < midpoint ? 'before' : 'after';
+
+        // Calculate target index
+        let targetIndex = itemIndex;
+
+        const items = contentData.menu[sectionIndex].items;
+        const [removedItem] = items.splice(draggedItemIndex, 1);
+
+        // If we removed an item from before the drop target, indices shifted
+        if (draggedItemIndex < targetIndex) {
+            if (dropPosition === 'before') targetIndex -= 1;
+        } else {
+            if (dropPosition === 'after') targetIndex += 1;
+        }
+
+        items.splice(targetIndex, 0, removedItem);
+
+        // Re-render
+        const container = document.getElementById(`menu-section-${sectionIndex}-items`);
+        renderItemsForSection(container, items, sectionIndex);
+    });
+
+
 
     // Helper to get display URL (add ../ for relative paths since we're in /admin/)
     const getDisplayUrl = (url) => {
@@ -477,9 +628,14 @@ function createMenuItemElement(item, sectionIndex, itemIndex) {
     const externalUrlValue = isExternalUrl(item.imageUrl) ? item.imageUrl : '';
 
     div.innerHTML = `
-        <!-- Mobile: vertical layout, Desktop: horizontal -->
-        <div class="flex flex-col md:flex-row gap-4">
-            <!-- Image & Upload - centered on mobile -->
+        <!-- Drag Handle - Visible on Desktop & Mobile -->
+        <div class="absolute top-0 bottom-0 left-0 w-8 bg-zinc-900/50 hover:bg-zinc-800 rounded-l-lg flex items-center justify-center cursor-grab drag-handle group-hover:bg-zinc-800 transition-colors z-20">
+            <i class="fa-solid fa-grip-lines-vertical text-zinc-500 group-hover:text-zinc-300"></i>
+        </div>
+
+        <!-- Content (Added pl-10 padding for handle) -->
+        <div class="flex flex-col md:flex-row gap-4 relative pl-8">
+            <!-- Image & Upload -->
             <div class="flex md:block gap-4 items-start">
                 <div class="w-20 h-20 md:w-24 md:h-24 rounded-lg bg-zinc-900 overflow-hidden border border-zinc-700 flex-shrink-0" id="preview-${imageInputId}">
                     <img src="${displayImageUrl}" 
@@ -548,6 +704,31 @@ function createMenuItemElement(item, sectionIndex, itemIndex) {
             </div>
         </div>
     `;
+
+    // Add Handle Logic - Only enable drag when holding the handle
+    const handle = div.querySelector('.drag-handle');
+    if (handle) {
+        handle.addEventListener('mousedown', () => {
+            div.draggable = true;
+        });
+        handle.addEventListener('mouseup', () => {
+            // Small delay to allow dragstart to fire if needed, but usually dragstart fires on mousedown+move
+            // Actually, if we release, we shouldn't be dragging. 
+            // But if we are mid-drag, mouseup might happen differently. 
+            // Ideally we reset on dragend. But if just clicking, reset.
+            div.draggable = false;
+        });
+        handle.addEventListener('mouseleave', () => {
+            // If cursor leaves handle without dragging, disable.
+            // But valid drag interactions might be fast. 
+            // Safer to just disable on mouseup or dragend.
+            // Use a timeout or just on dragend is sufficient if we trust dragstart.
+            // But to be safe against "click and move away":
+            if (!div.classList.contains('dragging')) {
+                div.draggable = false;
+            }
+        });
+    }
 
     return div;
 }
@@ -740,7 +921,23 @@ async function saveAllChanges() {
                     mobile: document.getElementById('contact-phone-mobile').value
                 },
                 email: document.getElementById('contact-email').value
-            }
+            },
+            legal: {
+                privacy: {
+                    title: "Protection des données",
+                    content: privacyEditor ? privacyEditor.root.innerHTML : ''
+                },
+                terms: {
+                    title: "Mentions légales",
+                    content: termsEditor ? termsEditor.root.innerHTML : ''
+                },
+                cookies: {
+                    title: "Options de confidentialité",
+                    content: cookiesEditor ? cookiesEditor.root.innerHTML : ''
+                }
+            },
+            // Persist translations object (dynamic, not edited in form)
+            translations: contentData.translations || {}
         };
 
         const response = await fetch('api.php?action=saveContent', {
@@ -898,12 +1095,7 @@ async function customAlert(title, message, type = 'info') {
     });
 }
 
-// =====================
-// Drag and Drop Reordering
-// =====================
 
-let draggedItem = null;
-let draggedCategory = null;
 
 // Initialize drag and drop
 function initDragAndDrop() {

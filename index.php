@@ -27,13 +27,15 @@
     
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Quill CSS for content formatting -->
+    <link href="https://cdn.quilljs.com/1.3.7/quill.core.css" rel="stylesheet">
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/animations.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="css/reservation-modal.css?v=<?php echo time(); ?>">
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -348,8 +350,9 @@
                 <div>
                     <h3 class="text-accent text-xl font-heading mb-4" data-i18n="footer.legal">Informations légales</h3>
                     <ul class="space-y-2">
-                        <li><a href="#" class="text-zinc-400 hover:text-accent transition-colors text-sm" data-i18n="footer.privacy">Protection des données</a></li>
-                        <li><a href="#" class="text-zinc-400 hover:text-accent transition-colors text-sm" data-i18n="footer.terms">Mentions légales</a></li>
+                        <li><a href="#" onclick="openLegalPopup('privacy'); return false;" class="text-zinc-400 hover:text-accent transition-colors text-sm" data-i18n="footer.privacy">Protection des données</a></li>
+                        <li><a href="#" onclick="openLegalPopup('terms'); return false;" class="text-zinc-400 hover:text-accent transition-colors text-sm" data-i18n="footer.terms">Mentions légales</a></li>
+                        <li><a href="#" onclick="openLegalPopup('cookies'); return false;" class="text-zinc-400 hover:text-accent transition-colors text-sm" data-i18n="footer.cookies">Options de confidentialité</a></li>
                     </ul>
                 </div>
             </div>
@@ -380,6 +383,23 @@
                     width="100%" height="600" frameborder="0">
                     <p>Your browser does not support iframes.</p>
                 </iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal Content Modal -->
+    <div id="legal-modal" class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="relative max-w-3xl w-full max-h-[90vh] bg-zinc-900 rounded-2xl overflow-hidden shadow-2xl">
+            <button onclick="closeLegalPopup()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-black/50 hover:bg-black/70 rounded-full flex items-center justify-center text-white transition-all">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="p-6 overflow-y-auto max-h-[85vh]">
+                <h2 id="legal-modal-title" class="text-accent font-heading text-2xl font-bold mb-6"></h2>
+                <div id="legal-modal-content" class="text-zinc-300 prose prose-invert prose-sm max-w-none">
+                    <!-- Content loaded dynamically -->
+                </div>
             </div>
         </div>
     </div>

@@ -3,7 +3,8 @@
 // ===================================
 
 // Translation data
-const translations = {
+// Translation data
+let translations = {
     fr: {
         // Navigation
         "nav.home": "Accueil",
@@ -77,6 +78,7 @@ const translations = {
         "footer.legal": "Informations légales",
         "footer.privacy": "Protection des données",
         "footer.terms": "Mentions légales",
+        "footer.cookies": "Options de confidentialité",
 
         // Modal
         "modal.title": "Réserver une table"
@@ -155,6 +157,7 @@ const translations = {
         "footer.legal": "Legal information",
         "footer.privacy": "Privacy policy",
         "footer.terms": "Legal notice",
+        "footer.cookies": "Privacy options",
 
         // Modal
         "modal.title": "Book a table"
@@ -223,6 +226,7 @@ const translations = {
         "footer.legal": "Información legal",
         "footer.privacy": "Política de privacidad",
         "footer.terms": "Aviso legal",
+        "footer.cookies": "Opciones de privacidad",
 
         // Modal
         "modal.title": "Reservar mesa"
@@ -242,15 +246,13 @@ function initI18n() {
     const urlLang = urlParams.get('lang');
     const savedLang = localStorage.getItem('preferredLanguage');
 
-    if (urlLang && translations[urlLang]) {
+    if (urlLang) {
         currentLanguage = urlLang;
-    } else if (savedLang && translations[savedLang]) {
+    } else if (savedLang) {
         currentLanguage = savedLang;
     } else {
         const browserLang = navigator.language.split('-')[0];
-        if (translations[browserLang]) {
-            currentLanguage = browserLang;
-        }
+        currentLanguage = browserLang;
     }
 
     window.currentLanguage = currentLanguage; // Expose globally
@@ -270,7 +272,7 @@ function initI18n() {
 
 // Change language
 function changeLanguage(lang) {
-    if (!translations[lang]) return;
+    // if (!translations[lang]) return; // Removed to allow dynamic languages
 
     currentLanguage = lang;
     window.currentLanguage = lang; // Expose globally
@@ -296,7 +298,20 @@ function updateContent(lang) {
 
     elements.forEach(element => {
         const key = element.getAttribute('data-i18n');
-        const translation = translations[lang][key];
+
+        // Try exact language match
+        let translation = null;
+        if (translations[lang] && translations[lang][key]) {
+            translation = translations[lang][key];
+        }
+        // Fallback to English
+        else if (translations['en'] && translations['en'][key]) {
+            translation = translations['en'][key];
+        }
+        // Fallback to French
+        else if (translations['fr'] && translations['fr'][key]) {
+            translation = translations['fr'][key];
+        }
 
         if (translation) {
             // Check if element is an input placeholder
@@ -353,3 +368,21 @@ function decodeHtmlEntities(str) {
     txt.innerHTML = str;
     return txt.value;
 }
+
+// Allow external scripts to update translations (e.g. from content.json)
+window.updateTranslations = function (newTranslations) {
+    if (!newTranslations) return;
+
+    // Deep merge or simple assign
+    for (const lang in newTranslations) {
+        if (!translations[lang]) {
+            translations[lang] = {};
+        }
+        Object.assign(translations[lang], newTranslations[lang]);
+    }
+
+    console.log('Translations updated from dynamic content');
+
+    // Refresh content with current language
+    updateContent(window.currentLanguage);
+};

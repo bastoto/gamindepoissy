@@ -1,21 +1,13 @@
 {
     "settings": {
         "languages": [
-            "fr",
-            "en",
-            "es"
+            "fr"
         ]
     },
     "about": {
         "title": "À propos de nous",
         "description": "Le Gamin de Poissy est bien plus qu&#039;un restaurant : c&#039;est un lieu de vie où se mêlent gourmandise, convivialité et authenticité. Niché au cœur de Poissy, notre établissement vous invite à partager un moment chaleureux autour d&#039;une cuisine française généreuse, faite maison et inspirée des saveurs du terroir.",
-        "description2": "Que ce soit pour un déjeuner entre collègues, un dîner en famille ou une soirée entre amis, nous mettons un point d&#039;honneur à vous accueillir comme à la maison. Dans une ambiance à la fois élégante et décontractée, chaque plat raconte une histoire : celle des produits frais soigneusement sélectionnés et des recettes préparées avec passion.",
-        "title_en": "About Us",
-        "title_es": "Sobre nosotros",
-        "description_en": "Le Gamin de Poissy is much more than a restaurant: it is a place of life where deliciousness, conviviality and authenticity combine. Nestled in the heart of Poissy, our establishment invites you to share a warm moment around generous French cuisine, homemade and inspired by local flavors.",
-        "description_es": "Le Gamin de Poissy es mucho más que un restaurante: es un lugar de vida donde se combinan delicias, convivencia y autenticidad. Ubicado en el corazón de Poissy, nuestro establecimiento le invita a compartir un momento cálido en torno a una generosa cocina francesa, casera e inspirada en los sabores locales.",
-        "description2_en": "Whether for a lunch with colleagues, a dinner with family or an evening with friends, we make a point of welcoming you as if you were at home. In an atmosphere that is both elegant and relaxed, each dish tells a story: that of carefully selected fresh products and recipes prepared with passion.",
-        "description2_es": "Ya sea para un almuerzo con compañeros, una cena en familia o una velada con amigos, nos esforzamos en recibirle como si estuviera en casa. En un ambiente elegante y relajado, cada plato cuenta una historia: la de productos frescos cuidadosamente seleccionados y recetas preparadas con pasión."
+        "description2": "Que ce soit pour un déjeuner entre collègues, un dîner en famille ou une soirée entre amis, nous mettons un point d&#039;honneur à vous accueillir comme à la maison. Dans une ambiance à la fois élégante et décontractée, chaque plat raconte une histoire : celle des produits frais soigneusement sélectionnés et des recettes préparées avec passion."
     },
     "menu": [
         {
@@ -29,12 +21,15 @@
                     "imageUrl": "images\/menu\/menu_enfant.png",
                     "description": "Jus de fruit + Plat au choix + Glace artisanale",
                     "note": "",
-                    "name_en": "Children&amp;amp;#039;s Menu",
+                    "name_en": "Children&amp;amp;amp;amp;amp;#039;s Menu",
                     "name_es": "Menú Infantil",
                     "description_en": "Fruit juice + Dish of your choice + Homemade ice cream",
                     "description_es": "Jugo de frutas + Plato a elegir + Helado casero",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Kindermenü",
+                    "description_de": "Fruchtsaft + Gericht Ihrer Wahl + hausgemachtes Eis",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-ddddwlqz8",
@@ -48,7 +43,10 @@
                     "description_en": "Sirius Beer or Cocktail",
                     "description_es": "Cerveza o cóctel Sirius",
                     "note_en": "Tue-Fri, 4 p.m.-7 p.m.",
-                    "note_es": "Martes a viernes, de 16 a 19 horas."
+                    "note_es": "Martes a viernes, de 16 a 19 horas.",
+                    "name_de": "Glückliche Stunde",
+                    "description_de": "Sirius-Bier oder Cocktail",
+                    "note_de": "Di-Fr, 16-19 Uhr"
                 },
                 {
                     "id": "item-1766238269788-jbm14ud02",
@@ -57,35 +55,25 @@
                     "imageUrl": "images\/menu\/formule_restaurant.png",
                     "description": "Plat formule + Tarte du jour + Café bio",
                     "note": "Mar-Ven, 12h-14h",
-                    "name_en": "Kid&amp;amp;#039;s Formula",
+                    "name_en": "Kid&amp;amp;amp;amp;amp;#039;s Formula",
                     "name_es": "Fórmula para niños",
                     "description_en": "Formula dish + Pie of the day + Organic coffee",
                     "description_es": "Plato fórmula + Tarta del día + Café orgánico",
                     "note_en": "Tue-Fri, 12 p.m.-2 p.m.",
-                    "note_es": "Martes a viernes, de 12 a 14 horas."
+                    "note_es": "Martes a viernes, de 12 a 14 horas.",
+                    "name_de": "Kindernahrung",
+                    "description_de": "Formelgericht + Kuchen des Tages + Bio-Kaffee",
+                    "note_de": "Di-Fr, 12-14 Uhr"
                 }
             ],
             "title_en": "Our Specials",
-            "title_es": "Nuestras ofertas especiales"
+            "title_es": "Nuestras ofertas especiales",
+            "title_de": "Unsere Specials"
         },
         {
             "id": "starters",
             "title": "Entrées",
             "items": [
-                {
-                    "id": "item-1766238269788-i13bnwnwz",
-                    "name": "Œufs Mimosa Bio",
-                    "price": "6.80",
-                    "imageUrl": "images\/menu\/oeufs_mimosa.png",
-                    "description": "",
-                    "note": "",
-                    "name_en": "Organic Mimosa Eggs",
-                    "name_es": "Huevos De Mimosa Orgánicos",
-                    "description_en": "",
-                    "description_es": "",
-                    "note_en": "",
-                    "note_es": ""
-                },
                 {
                     "id": "item-1766238269788-45y6lnvd0",
                     "name": "Falafels Maison",
@@ -98,7 +86,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Hausgemachte Falafel",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-r2y6zg62z",
@@ -112,7 +103,27 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Ziegensteine",
+                    "description_de": "",
+                    "note_de": ""
+                },
+                {
+                    "id": "item-1766238269788-i13bnwnwz",
+                    "name": "Œufs Mimosa Bio",
+                    "price": "6.80",
+                    "imageUrl": "images\/menu\/oeufs_mimosa.png",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Organic Mimosa Eggs",
+                    "name_es": "Huevos De Mimosa Orgánicos",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": "",
+                    "name_de": "Bio-Mimosen-Eier",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-dux317orm",
@@ -126,7 +137,27 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Kabeljau Accras",
+                    "description_de": "",
+                    "note_de": ""
+                },
+                {
+                    "id": "item-1766245264332-c99r1gl60",
+                    "name": "new meals",
+                    "price": "18.15",
+                    "description": "",
+                    "imageUrl": "images\/menu\/menu_6946c395be144_1766245269.jpg",
+                    "note": "",
+                    "name_en": "new meals",
+                    "name_es": "nuevas comidas",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": "",
+                    "name_de": "neue Mahlzeiten",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-qqvshu9e4",
@@ -140,19 +171,15 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
-                },
-                {
-                    "id": "item-1766245264332-c99r1gl60",
-                    "name": "new meal",
-                    "price": "18.15",
-                    "description": "",
-                    "imageUrl": "images\/menu\/menu_6946c395be144_1766245269.jpg",
-                    "note": ""
+                    "note_es": "",
+                    "name_de": "Schneidebrett",
+                    "description_de": "",
+                    "note_de": ""
                 }
             ],
             "title_en": "Starters",
-            "title_es": "Entrantes"
+            "title_es": "Entrantes",
+            "title_de": "Vorspeisen"
         },
         {
             "id": "mains-viandes",
@@ -170,7 +197,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Entenconfit",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-tsakjlnwg",
@@ -184,7 +214,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Entenbrust",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-g3l6w9zb4",
@@ -198,7 +231,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Andouillette",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-xic6017td",
@@ -212,11 +248,15 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Ribeye",
+                    "description_de": "",
+                    "note_de": ""
                 }
             ],
             "title_en": "Meats",
-            "title_es": "carnes"
+            "title_es": "carnes",
+            "title_de": "Fleisch"
         },
         {
             "id": "mains-burgers",
@@ -234,7 +274,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Klassische Brötchen",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-c84fpl81f",
@@ -248,7 +291,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "BBQ-Burger",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-puw1t4lkb",
@@ -262,11 +308,15 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Hühnerburger",
+                    "description_de": "",
+                    "note_de": ""
                 }
             ],
             "title_en": "Burgers",
-            "title_es": "hamburguesas"
+            "title_es": "hamburguesas",
+            "title_de": "Burger"
         },
         {
             "id": "mains-vegetarien",
@@ -284,7 +334,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Gemüselasagne",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-ylayy1wqh",
@@ -298,11 +351,15 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Dauphiné-Ravioli",
+                    "description_de": "",
+                    "note_de": ""
                 }
             ],
             "title_en": "Vegetarian",
-            "title_es": "Vegetariano"
+            "title_es": "Vegetariano",
+            "title_de": "Vegetarier"
         },
         {
             "id": "salads",
@@ -320,7 +377,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Caesar-Salat",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-vly85gkl3",
@@ -329,12 +389,15 @@
                     "imageUrl": "https:\/\/images.unsplash.com\/photo-1512621776951-a57141f2eefd?w=400",
                     "description": "Chèvre chaud",
                     "note": "",
-                    "name_en": "Shepherd&amp;amp;#039;s Salad",
+                    "name_en": "Shepherd&amp;amp;amp;amp;amp;#039;s Salad",
                     "name_es": "Ensalada del pastor",
                     "description_en": "Hot goat",
                     "description_es": "cabra caliente",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Hirtensalat",
+                    "description_de": "Heiße Ziege",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-1zf60o32x",
@@ -348,11 +411,15 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Farfalle-Salat",
+                    "description_de": "",
+                    "note_de": ""
                 }
             ],
             "title_en": "Salads",
-            "title_es": "Ensaladas"
+            "title_es": "Ensaladas",
+            "title_de": "Salate"
         },
         {
             "id": "tartares",
@@ -370,7 +437,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Traditionelles Tatar",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-9z7a0jgk0",
@@ -384,7 +454,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Italienischer Tatar",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-2s8ga7dor",
@@ -398,11 +471,15 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Thailändisches Tatar",
+                    "description_de": "",
+                    "note_de": ""
                 }
             ],
             "title_en": "Tartars",
-            "title_es": "tártaros"
+            "title_es": "tártaros",
+            "title_de": "Tataren"
         },
         {
             "id": "fish",
@@ -420,7 +497,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Frische Bar",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-xr7jp2hve",
@@ -434,7 +514,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Dorade-Tartar",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-e6agt5cvx",
@@ -448,11 +531,15 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Lachssteak",
+                    "description_de": "",
+                    "note_de": ""
                 }
             ],
             "title_en": "Pisces",
-            "title_es": "Piscis"
+            "title_es": "Piscis",
+            "title_de": "Fische"
         },
         {
             "id": "desserts",
@@ -470,7 +557,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Tiramisu",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-hfmwyjq9z",
@@ -484,7 +574,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Verlorene Brioche",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-dglzhobbz",
@@ -498,7 +591,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Käsekuchen",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-51f1l84yh",
@@ -512,7 +608,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Schokoladenkuchen",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-twakkwz6b",
@@ -526,7 +625,10 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Gourmet-Kaffee",
+                    "description_de": "",
+                    "note_de": ""
                 },
                 {
                     "id": "item-1766238269788-p7gtiut85",
@@ -540,11 +642,15 @@
                     "description_en": "",
                     "description_es": "",
                     "note_en": "",
-                    "note_es": ""
+                    "note_es": "",
+                    "name_de": "Gourmet-Champagner",
+                    "description_de": "",
+                    "note_de": ""
                 }
             ],
             "title_en": "Desserts",
-            "title_es": "Postres"
+            "title_es": "Postres",
+            "title_de": "Desserts"
         }
     ],
     "services": {
@@ -556,7 +662,8 @@
                 "icon": "fa-solid fa-umbrella-beach",
                 "active": "1",
                 "name_en": "Terrace",
-                "name_es": "Terraza"
+                "name_es": "Terraza",
+                "name_de": "Terrasse"
             },
             {
                 "id": "service-ac",
@@ -564,7 +671,8 @@
                 "icon": "fa-solid fa-snowflake",
                 "active": "1",
                 "name_en": "Air conditioning",
-                "name_es": "Aire acondicionado"
+                "name_es": "Aire acondicionado",
+                "name_de": "Klimaanlage"
             },
             {
                 "id": "service-takeaway",
@@ -572,7 +680,8 @@
                 "icon": "fa-solid fa-bag-shopping",
                 "active": "1",
                 "name_en": "Take away",
-                "name_es": "Llevar"
+                "name_es": "Llevar",
+                "name_de": "Wegbringen"
             },
             {
                 "id": "service-wifi",
@@ -580,7 +689,8 @@
                 "icon": "fa-solid fa-wifi",
                 "active": "1",
                 "name_en": "Wi-Fi",
-                "name_es": "wifi"
+                "name_es": "wifi",
+                "name_de": "W-lan"
             },
             {
                 "id": "service-pets",
@@ -588,7 +698,8 @@
                 "icon": "fa-solid fa-paw",
                 "active": "1",
                 "name_en": "Pets allowed",
-                "name_es": "Se admiten mascotas"
+                "name_es": "Se admiten mascotas",
+                "name_de": "Haustiere erlaubt"
             },
             {
                 "id": "service-accessible",
@@ -596,7 +707,8 @@
                 "icon": "fa-solid fa-wheelchair",
                 "active": "1",
                 "name_en": "Accessible for disabled people",
-                "name_es": "Accesible para personas discapacitadas."
+                "name_es": "Accesible para personas discapacitadas.",
+                "name_de": "Für Behinderte zugänglich"
             },
             {
                 "id": "service-parking",
@@ -604,7 +716,8 @@
                 "icon": "fa-solid fa-car",
                 "active": "",
                 "name_en": "Parking",
-                "name_es": "Aparcamiento"
+                "name_es": "Aparcamiento",
+                "name_de": "Parken"
             },
             {
                 "id": "service-vegetarian",
@@ -612,11 +725,13 @@
                 "icon": "fa-solid fa-carrot",
                 "active": "",
                 "name_en": "Vegetarian Options",
-                "name_es": "Opciones vegetarianas"
+                "name_es": "Opciones vegetarianas",
+                "name_de": "Vegetarische Optionen"
             }
         ],
-        "title_en": "Services & Equipment",
-        "title_es": "Servicios y Equipo"
+        "title_en": "Services &amp; Equipment",
+        "title_es": "Servicios y Equipo",
+        "title_de": "Dienstleistungen &amp; Ausrüstung"
     },
     "hours": {
         "monday": {
@@ -661,5 +776,69 @@
             "mobile": "+33 6 61 42 54 22"
         },
         "email": "contactlegamindepoissy@gmail.com"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Protection des données",
+            "content": "<h3>1. Informations Générales<\/h3><p>Ce site Web est opéré par <strong>NICAR<\/strong>, situé à l'adresse suivante :<\/p><ul><li><strong>Adresse :<\/strong> 18 RUE DU 8 MAI 1945, (En face de la Mairie, Place de la République), 78300 POISSY, France.<\/li><li><strong>Contact :<\/strong> contactlegamindepoissy@gmail.com<\/li><\/ul><p>Pour toute question concernant la protection de vos données, vous pouvez nous contacter directement aux coordonnées ci-dessus.<\/p><h3>2. Traitement des Données à Caractère Personnel<\/h3><p>Lors de l'utilisation de notre site, certaines données sont collectées automatiquement depuis votre appareil (ordinateur, mobile, tablette) :<\/p><ul><li><strong>Données collectées :<\/strong> Adresse IP, date et heure de connexion, type de navigateur, système d'exploitation et pages consultées.<\/li><li><strong>Finalité :<\/strong> Assurer la sécurité des données, optimiser notre portée et améliorer l'expérience utilisateur sur notre site.<\/li><li><strong>Base légale :<\/strong> Ce traitement est effectué en vertu de l'<strong>Art. 6, paragr. 1, phrase 1, lettre f) du RGPD<\/strong>.<\/li><\/ul><h3>3. Utilisation des Cookies<\/h3><p>Nous utilisons des \"cookies\" pour rendre nos services plus attractifs et permettre certaines fonctionnalités techniques.<\/p><ul><li><strong>Qu'est-ce qu'un cookie ?<\/strong> Un petit fichier texte enregistré sur votre appareil.<\/li><li><strong>Durée de conservation :<\/strong> * <em>Cookies de session :<\/em> Supprimés dès la fermeture de votre navigateur.<\/li><li class=\"ql-indent-1\"><em>Cookies persistants :<\/em> Restent sur votre appareil pour nous permettre de reconnaître votre navigateur lors de votre prochaine visite.<\/li><\/ul><h3>4. Vos Droits<\/h3><p>Conformément au <strong>RGPD<\/strong>, vous disposez de droits spécifiques concernant vos données personnelles :<\/p><ul><li>Droit à l'<strong>information<\/strong> et à l'accès.<\/li><li>Droit de <strong>rectification<\/strong> des données erronées.<\/li><li>Droit à la <strong>suppression<\/strong> (droit à l'oubli).<\/li><li>Droit à la <strong>limitation<\/strong> du traitement.<\/li><li>Droit à la <strong>portabilité<\/strong> des données.<\/li><\/ul><p>Vous pouvez exercer ces droits à tout moment en nous contactant par e-mail ou par courrier.<\/p><p><strong>Version :<\/strong> Mai 2018 \/ AG<\/p>"
+        },
+        "terms": {
+            "title": "Mentions légales",
+            "content": "<h3><strong>Identité de l'Établissement<\/strong><\/h3><ul><li><strong>Nom de l'établissement :<\/strong> Le Gamin de Poissy<\/li><li><strong>Nom et forme juridique :<\/strong> NICAR<\/li><\/ul><h3><strong>Responsabilité<\/strong><\/h3><ul><li><strong>Responsable de la publication :<\/strong> Nicolas Boutigny<\/li><\/ul><h3><strong>Coordonnées<\/strong><\/h3><ul><li><strong>Adresse :<\/strong> 18 RUE DU 8 MAI 1945, 78300 POISSY, FRANCE<\/li><li><strong>Téléphone :<\/strong> <a href=\"https:\/\/www.google.com\/search?q=tel:%2B33661425422\" rel=\"noopener noreferrer\" target=\"_blank\">+33 6 61 42 54 22<\/a><\/li><li><strong>Email :<\/strong> <a href=\"mailto:contactlegamindepoissy@gmail.com\" rel=\"noopener noreferrer\" target=\"_blank\">contactlegamindepoissy@gmail.com<\/a><\/li><\/ul><p><br><\/p>"
+        },
+        "cookies": {
+            "title": "Options de confidentialité",
+            "content": "<p>Nous utilisons des cookies pour rendre nos services aussi attrayants que possible et proposer des fonctionnalités spécifiques. Il s'agit de petits fichiers texte qui sont stockés sur votre ordinateur ou votre appareil.<\/p><p><br><\/p><h3>🛡️ Cookies nécessaires<\/h3><p>Ces cookies sont <strong>indispensables<\/strong> au bon fonctionnement de notre site Web.<\/p><ul><li><strong>Usage :<\/strong> Fonctions de sécurité, d'assistance et fonctionnalités de base.<\/li><li><strong>Conservation :<\/strong> * <em>Cookies de session :<\/em> Supprimés à la fin de votre navigation.<\/li><li class=\"ql-indent-1\"><em>Cookies persistants :<\/em> Stockés sur votre appareil pour reconnaître votre navigateur lors de votre prochaine visite.<\/li><\/ul><h3>📊 Cookies statistiques<\/h3><p>Afin de mieux comprendre les besoins de nos clients, nous collectons des données à des fins d'analyse.<\/p><ul><li><strong>Usage :<\/strong> Étude des comportements de navigation (clics) pour optimiser nos services, notre ergonomie et la qualité de notre contenu.<\/li><\/ul><h3>📢 Cookies marketing<\/h3><p>Nous autorisons des sociétés tierces à placer des cookies sur nos pages.<\/p><ul><li><strong>Usage :<\/strong> Les informations recueillies permettent de diffuser des publicités personnalisées sur les réseaux sociaux ou d'autres plateformes marketing.<\/li><\/ul><blockquote>Pour plus de détails sur le traitement de vos informations, nous vous invitons à consulter notre <a href=\"https:\/\/www.google.com\/search?q=%23\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>Avis de protection des données<\/strong><\/a>.<\/blockquote><p><br><\/p>"
+        }
+    },
+    "translations": {
+        "fr": {
+            "nav.home": "Accueil",
+            "nav.about": "À propos",
+            "nav.menu": "Menu",
+            "nav.hours": "Horaires",
+            "nav.contact": "Contact",
+            "nav.reserve": "Réserver",
+            "hero.title": "Le Gamin de Poissy",
+            "hero.subtitle": "Cuisine française généreuse et authentique",
+            "hero.viewMenu": "Voir le menu",
+            "hero.reserve": "Réserver une table",
+            "hero.scroll": "Défiler",
+            "features.terrace": "Terrasse",
+            "features.ac": "Climatisation",
+            "features.takeaway": "À emporter",
+            "features.wifi": "Wi-Fi",
+            "features.pets": "Animaux acceptés",
+            "features.accessible": "Accessible PMR",
+            "menu.title": "Notre Menu",
+            "menu.specials": "Formules &amp; Menus",
+            "menu.starters": "Entrées",
+            "menu.mains": "Plats",
+            "menu.salads": "Salades",
+            "menu.tartares": "Tartares",
+            "menu.fish": "Poissons",
+            "menu.desserts": "Desserts",
+            "hours.title": "Horaires d&#039;ouverture",
+            "hours.monday": "Lundi",
+            "hours.tuesday": "Mardi",
+            "hours.wednesday": "Mercredi",
+            "hours.thursday": "Jeudi",
+            "hours.friday": "Vendredi",
+            "hours.saturday": "Samedi",
+            "hours.sunday": "Dimanche",
+            "hours.closed": "Fermé",
+            "contact.title": "Nous contacter",
+            "contact.address": "Adresse",
+            "contact.phone": "Téléphone",
+            "contact.email": "Email",
+            "contact.call": "Appeler maintenant",
+            "contact.reserve": "Réserver une table",
+            "footer.links": "Liens utiles",
+            "footer.legal": "Informations légales",
+            "footer.privacy": "Protection des données",
+            "footer.terms": "Mentions légales",
+            "footer.cookies": "Options de confidentialité",
+            "modal.title": "Réserver une table"
+        }
     }
 }
