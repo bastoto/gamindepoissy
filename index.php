@@ -104,6 +104,11 @@
             padding-left: 0.5rem;
             border-left: 3px solid #d4af37;
         }
+        /* Highlight current day in hours section */
+        .hours__row.current-day {
+            background: rgba(212, 175, 55, 0.15);
+            border-left: 3px solid #d4af37;
+        }
     </style>
 
     <!-- Favicon -->
