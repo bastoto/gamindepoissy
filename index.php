@@ -537,18 +537,20 @@
             <h2 class="text-center mb-16 text-accent font-heading text-4xl md:text-5xl relative fade-in after:content-[''] after:block after:w-20 after:h-1 after:bg-accent after:mx-auto after:mt-4" data-i18n="contact.title">Nous contacter</h2>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
                 <div class="flex flex-col gap-8 fade-in">
-                    <div class="flex gap-4 p-8 bg-zinc-800 rounded-lg">
-                        <svg class="w-8 h-8 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        </svg>
-                        <div>
-                            <h3 class="text-accent text-lg mb-2 font-semibold" data-i18n="contact.address">Adresse</h3>
-                            <p class="text-zinc-300 mb-1">18 Rue du 8 Mai 1945</p>
-                            <p class="text-zinc-300 mb-1">En face de la Mairie, Place de la République</p>
-                            <p class="text-zinc-300">78300 POISSY, France</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=18+Rue+du+8+Mai+1945,+78300+Poissy,+France" target="_blank" rel="noopener noreferrer" class="block">
+                        <div class="flex gap-4 p-8 bg-zinc-800 rounded-lg hover:bg-zinc-700 transition-colors cursor-pointer">
+                            <svg class="w-8 h-8 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <div>
+                                <h3 class="text-accent text-lg mb-2 font-semibold" data-i18n="contact.address">Adresse</h3>
+                                <p class="text-zinc-300 mb-1">18 Rue du 8 Mai 1945</p>
+                                <p class="text-zinc-300 mb-1">En face de la Mairie, Place de la République</p>
+                                <p class="text-zinc-300">78300 POISSY, France</p>
+                            </div>
                         </div>
-                    </div>
+                    </a>
 
                     <div class="flex gap-4 p-8 bg-zinc-800 rounded-lg">
                         <svg class="w-8 h-8 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
