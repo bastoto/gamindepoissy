@@ -249,7 +249,8 @@
                                         showStatus('Configuration enregistrée avec succès !', 'success');
                                         input.value = '';
                                         setTimeout(() => {
-                                            window.location.href = 'index.php';
+                                            // Force reload with timestamp to bypass potential caching
+                                            window.location.href = 'index.php?t=' + new Date().getTime();
                                         }, 1500);
                                     } else {
                                         showStatus(data.message || 'Erreur lors de l\'enregistrement', 'error');

@@ -160,6 +160,10 @@ switch ($action) {
                          "?>";
 
         if (file_put_contents('google-config.php', $configContent)) {
+            // Invalidate opcache to ensure immediate effect
+            if (function_exists('opcache_invalidate')) {
+                opcache_invalidate('google-config.php', true);
+            }
             echo json_encode(['success' => true, 'message' => 'Configuration saved successfully']);
         } else {
             http_response_code(500);
