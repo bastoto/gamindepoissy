@@ -24,9 +24,9 @@
         rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <link rel="stylesheet" href="css/reservation-modal.css">
+    <link rel="stylesheet" href="css/style.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="css/animations.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="css/reservation-modal.css?v=<?php echo time(); ?>">
 
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="images/images.jpg">
@@ -564,10 +564,10 @@
     </div>
 
     <!-- Scripts -->
-    <script src="js/content-loader.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/reservation.js"></script>
+    <script src="js/content-loader.js?v=<?php echo time(); ?>"></script>
+    <script src="js/main.js?v=<?php echo time(); ?>"></script>
+    <script src="js/i18n.js?v=<?php echo time(); ?>"></script>
+    <script src="js/reservation.js?v=<?php echo time(); ?>"></script>
     
     <!-- Discreet Admin Access -->
     <script>
