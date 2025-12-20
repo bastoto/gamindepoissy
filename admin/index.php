@@ -348,6 +348,23 @@ require_once 'auth.php';
                                 <input type="url" id="contact-google-maps" placeholder="https://www.google.com/maps/search/?api=1&query=..." class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 <p class="text-xs text-zinc-500 mt-1">The link used when clicking on the address card</p>
                             </div>
+                            <div class="mt-6">
+                                <label class="block text-sm font-medium text-zinc-300 mb-2">Map Preview</label>
+                                <a id="map-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="block">
+                                    <div id="map-preview-container" class="w-full h-64 bg-zinc-800 border border-zinc-700 rounded-lg overflow-hidden cursor-pointer hover:border-primary-500 transition-colors">
+                                        <iframe id="map-preview-iframe" 
+                                            src="" 
+                                            width="100%" 
+                                            height="100%" 
+                                            style="border:0; pointer-events:none;" 
+                                            allowfullscreen="" 
+                                            loading="lazy" 
+                                            referrerpolicy="no-referrer-when-downgrade">
+                                        </iframe>
+                                    </div>
+                                </a>
+                                <p class="text-xs text-zinc-500 mt-1">Click on the map to open in Google Maps</p>
+                            </div>
                         </section>
 
                         <!-- Save Button (Bottom) -->

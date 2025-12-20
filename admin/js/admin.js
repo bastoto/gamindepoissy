@@ -223,6 +223,38 @@ function populateForm() {
     document.getElementById('contact-phone-mobile').value = contentData.contact.phone.mobile;
     document.getElementById('contact-email').value = contentData.contact.email;
     document.getElementById('contact-google-maps').value = contentData.contact.address.googleMapsUrl || '';
+
+    // Update map preview
+    updateMapPreview();
+}
+
+// Update map preview based on address fields
+function updateMapPreview() {
+    const street = document.getElementById('contact-street').value;
+    const city = document.getElementById('contact-city').value;
+    const country = document.getElementById('contact-country').value;
+    const googleMapsUrl = document.getElementById('contact-google-maps').value;
+
+    // Build address query for embed
+    const address = `${street}, ${city}, ${country}`.trim().replace(/,\s*,/g, ',');
+    const encodedAddress = encodeURIComponent(address);
+
+    // Create Google Maps embed URL
+    const embedUrl = `https://www.google.com/maps?q=${encodedAddress}&output=embed`;
+
+    // Update iframe
+    const iframe = document.getElementById('map-preview-iframe');
+    if (iframe) {
+        iframe.src = embedUrl;
+    }
+
+    // Update link
+    const link = document.getElementById('map-preview-link');
+    if (link && googleMapsUrl) {
+        link.href = googleMapsUrl;
+    } else if (link) {
+        link.href = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+    }
 }
 
 // Render menu items
