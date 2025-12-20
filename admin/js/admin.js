@@ -254,7 +254,7 @@ function createMenuItemElement(category, item, index) {
         }
                 </div>
             </div>
-            <div class="flex-1 grid grid-cols-3 gap-3">
+            <div class="flex-1 grid grid-cols-4 gap-3">
                 <div>
                     <label class="block text-xs font-medium text-zinc-400 mb-1">Name *</label>
                     <input type="text" placeholder="e.g., Steak Frites" value="${item.name}" data-field="name"
