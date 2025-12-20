@@ -34,6 +34,14 @@ async function loadDynamicContent() {
 
         console.log('All menu categories rendered successfully');
 
+        // Set dynamic Google Maps URL for address card
+        if (content.contact && content.contact.address && content.contact.address.googleMapsUrl) {
+            const addressLink = document.querySelector('a[href*="google.com/maps"]');
+            if (addressLink) {
+                addressLink.href = content.contact.address.googleMapsUrl;
+            }
+        }
+
         // Make menu items visible (trigger fade-in animation)
         setTimeout(() => {
             const menuItems = document.querySelectorAll('.menu__item.fade-in');

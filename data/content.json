@@ -317,7 +317,8 @@
             "street": "18 Rue du 8 Mai 1945",
             "additional": "En face de la Mairie, Place de la République",
             "city": "78300 POISSY",
-            "country": "France"
+            "country": "France",
+            "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=18+Rue+du+8+Mai+1945,+78300+Poissy,+France"
         },
         "phone": {
             "main": "+33 1 39 19 59 03",

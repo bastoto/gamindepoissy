@@ -222,6 +222,7 @@ function populateForm() {
     document.getElementById('contact-phone-main').value = contentData.contact.phone.main;
     document.getElementById('contact-phone-mobile').value = contentData.contact.phone.mobile;
     document.getElementById('contact-email').value = contentData.contact.email;
+    document.getElementById('contact-google-maps').value = contentData.contact.address.googleMapsUrl || '';
 }
 
 // Render menu items
@@ -474,7 +475,8 @@ async function saveAllChanges() {
                     street: document.getElementById('contact-street').value,
                     additional: document.getElementById('contact-additional').value,
                     city: document.getElementById('contact-city').value,
-                    country: document.getElementById('contact-country').value
+                    country: document.getElementById('contact-country').value,
+                    googleMapsUrl: document.getElementById('contact-google-maps').value
                 },
                 phone: {
                     main: document.getElementById('contact-phone-main').value,

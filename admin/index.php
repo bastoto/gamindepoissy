@@ -343,6 +343,11 @@ require_once 'auth.php';
                                 <label class="block text-sm font-medium text-zinc-300 mb-2">Email</label>
                                 <input type="email" id="contact-email" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                             </div>
+                            <div class="mt-4">
+                                <label class="block text-sm font-medium text-zinc-300 mb-2">Google Maps URL</label>
+                                <input type="url" id="contact-google-maps" placeholder="https://www.google.com/maps/search/?api=1&query=..." class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                                <p class="text-xs text-zinc-500 mt-1">The link used when clicking on the address card</p>
+                            </div>
                         </section>
 
                         <!-- Save Button (Bottom) -->
