@@ -2,9 +2,20 @@
 // DYNAMIC CONTENT LOADER
 // ===================================
 
+// Global content cache
+window.menuContent = null;
+
 document.addEventListener('DOMContentLoaded', async () => {
     console.log('DOM loaded, starting content loader...');
     await loadDynamicContent();
+
+    // Listen for language changes
+    window.addEventListener('languageChanged', (e) => {
+        console.log('Language changed to:', e.detail.language);
+        if (window.menuContent) {
+            renderAllCategories(window.menuContent);
+        }
+    });
 });
 
 async function loadDynamicContent() {
@@ -19,42 +30,65 @@ async function loadDynamicContent() {
         }
 
         const content = await response.json();
+        window.menuContent = content; // Cache it
         console.log('Content loaded successfully:', content);
 
-        // Render menu items with images
-        renderMenuCategory('specials', content.menu.specials);
-        renderMenuCategory('starters', content.menu.starters);
-        renderMenuCategory('mains-viandes', content.menu.mains.viandes);
-        renderMenuCategory('mains-burgers', content.menu.mains.burgers);
-        renderMenuCategory('mains-vegetarien', content.menu.mains.vegetarien);
-        renderMenuCategory('salads', content.menu.salads);
-        renderMenuCategory('tartares', content.menu.tartares);
-        renderMenuCategory('fish', content.menu.fish);
-        renderMenuCategory('desserts', content.menu.desserts);
-
-        console.log('All menu categories rendered successfully');
+        renderAllCategories(content);
 
         // Set dynamic Google Maps URL for address card
         if (content.contact && content.contact.address && content.contact.address.googleMapsUrl) {
             const addressLink = document.querySelector('a[href*="google.com/maps"]');
             if (addressLink) {
-                addressLink.href = content.contact.address.googleMapsUrl;
+                // Decode entities just in case
+                const url = content.contact.address.googleMapsUrl.replace(/&amp;/g, '&');
+                addressLink.href = url;
             }
         }
 
-        // Make menu items visible (trigger fade-in animation)
-        setTimeout(() => {
-            const menuItems = document.querySelectorAll('.menu__item.fade-in');
-            menuItems.forEach(item => {
-                item.classList.add('visible');
-            });
-            console.log(`Made ${menuItems.length} menu items visible`);
-        }, 100);
-
     } catch (error) {
         console.error('Failed to load dynamic content:', error);
-        alert('Error loading menu: ' + error.message + '. Please refresh the page.');
+        // Silent fail or minimal alert
     }
+}
+
+function renderAllCategories(content) {
+    // Render menu items with images
+    renderMenuCategory('specials', content.menu.specials);
+    renderMenuCategory('starters', content.menu.starters);
+    renderMenuCategory('mains-viandes', content.menu.mains.viandes);
+    renderMenuCategory('mains-burgers', content.menu.mains.burgers);
+    renderMenuCategory('mains-vegetarien', content.menu.mains.vegetarien);
+    renderMenuCategory('salads', content.menu.salads);
+    renderMenuCategory('tartares', content.menu.tartares);
+    renderMenuCategory('fish', content.menu.fish);
+    renderMenuCategory('desserts', content.menu.desserts);
+
+    console.log('All menu categories rendered successfully');
+
+    // Make menu items visible (trigger fade-in animation)
+    setTimeout(() => {
+        const menuItems = document.querySelectorAll('.menu__item.fade-in');
+        menuItems.forEach(item => {
+            item.classList.add('visible');
+        });
+    }, 100);
+}
+
+// Helper to get translated content
+function getLocalizedContent(item, field) {
+    const lang = window.currentLanguage || 'fr'; // Defined in i18n.js
+
+    // Debug log removed
+
+
+    if (lang === 'en') {
+        const fieldEn = field + '_en';
+        if (item[fieldEn] && item[fieldEn].trim() !== '') {
+            return item[fieldEn];
+        }
+    }
+
+    return item[field] || '';
 }
 
 function renderMenuCategory(categoryId, items) {
@@ -77,7 +111,7 @@ function renderMenuCategory(categoryId, items) {
     container = categoryMap[categoryId];
 
     if (!container) {
-        console.warn(`Container not found for category: ${categoryId}`);
+        // console.warn(`Container not found for category: ${categoryId}`);
         return;
     }
 
@@ -93,19 +127,19 @@ function renderMenuCategory(categoryId, items) {
 
 function createMenuItem(item) {
     const div = document.createElement('div');
+    const name = getLocalizedContent(item, 'name');
+    const price = item.price;
+    const imageUrl = item.imageUrl || '';
 
-    // Base classes - relative positioning for overlay, cursor pointer for clickable
+    // Base classes
     div.className = 'menu__item relative rounded-lg overflow-hidden border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent fade-in cursor-pointer';
 
     if (item.highlight) {
         div.className = 'menu__item relative rounded-lg overflow-hidden border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] fade-in cursor-pointer';
     }
 
-    // Store item data for lightbox
-    div.dataset.name = item.name;
-    div.dataset.price = item.price;
-    div.dataset.imageUrl = item.imageUrl || '';
-    div.dataset.description = item.description || '';
+    // Store original item data for lightbox (helper will be called inside lightbox)
+    div.itemData = item;
 
     // Add click handler for lightbox
     div.addEventListener('click', () => openMenuLightbox(item));
@@ -114,19 +148,19 @@ function createMenuItem(item) {
     let html = '';
 
     // Full-bleed background image or placeholder
-    if (item.imageUrl && item.imageUrl.trim() !== '') {
-        html += `<img src="${item.imageUrl}" alt="${item.name}" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">`;
+    if (imageUrl && imageUrl.trim() !== '') {
+        html += `<img src="${imageUrl}" alt="${name}" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">`;
     }
 
-    // Dark gradient overlay for readability
+    // Dark gradient overlay
     html += '<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>';
 
     // Label box at bottom with title and price
     html += '<div class="absolute bottom-0 left-0 right-0 p-3 bg-zinc-900/90 backdrop-blur-sm">';
     html += '<div class="flex justify-between items-center gap-2">';
-    html += `<h4 class="font-accent text-accent text-lg font-semibold truncate">${item.name}</h4>`;
+    html += `<h4 class="font-accent text-accent text-lg font-semibold truncate">${name}</h4>`;
 
-    const formattedPrice = item.price.toString().replace('.', ',');
+    const formattedPrice = price.toString().replace('.', ',');
     html += `<span class="text-accent font-bold text-lg whitespace-nowrap">${formattedPrice}€</span>`;
     html += '</div>';
     html += '</div>';
@@ -137,6 +171,10 @@ function createMenuItem(item) {
 
 // Lightbox functions for menu item preview
 function openMenuLightbox(item) {
+    const name = getLocalizedContent(item, 'name');
+    const description = getLocalizedContent(item, 'description');
+    const note = getLocalizedContent(item, 'note');
+
     // Create lightbox if it doesn't exist
     let lightbox = document.getElementById('menu-lightbox');
     if (!lightbox) {
@@ -156,7 +194,8 @@ function openMenuLightbox(item) {
                         <h3 id="lightbox-name" class="font-heading text-accent text-2xl font-bold"></h3>
                         <span id="lightbox-price" class="text-accent font-bold text-2xl"></span>
                     </div>
-                    <p id="lightbox-description" class="text-zinc-300 text-base"></p>
+                    <p id="lightbox-description" class="text-zinc-300 text-base mb-2"></p>
+                    <p id="lightbox-note" class="text-zinc-500 text-sm italic"></p>
                 </div>
             </div>
         `;
@@ -174,10 +213,17 @@ function openMenuLightbox(item) {
     }
 
     // Populate lightbox content
-    document.getElementById('lightbox-image').src = item.imageUrl || '';
-    document.getElementById('lightbox-name').textContent = item.name;
+    const imgParam = item.imageUrl || '';
+    document.getElementById('lightbox-image').src = imgParam;
+    document.getElementById('lightbox-image').style.display = imgParam ? 'block' : 'none';
+
+    document.getElementById('lightbox-name').textContent = name;
     document.getElementById('lightbox-price').textContent = item.price.toString().replace('.', ',') + '€';
-    document.getElementById('lightbox-description').textContent = item.description || '';
+    document.getElementById('lightbox-description').textContent = description;
+
+    // Note field (added if exists)
+    const noteEl = document.getElementById('lightbox-note');
+    if (noteEl) noteEl.textContent = note;
 
     // Show lightbox
     lightbox.classList.remove('opacity-0', 'pointer-events-none');

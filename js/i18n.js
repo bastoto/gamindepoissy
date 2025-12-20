@@ -176,12 +176,13 @@ function initI18n() {
     } else if (savedLang && translations[savedLang]) {
         currentLanguage = savedLang;
     } else {
-        // Try to detect browser language
         const browserLang = navigator.language.split('-')[0];
         if (translations[browserLang]) {
             currentLanguage = browserLang;
         }
     }
+
+    window.currentLanguage = currentLanguage; // Expose globally
 
     // Set language selector
     const languageSelect = document.getElementById('language-select');
@@ -201,6 +202,7 @@ function changeLanguage(lang) {
     if (!translations[lang]) return;
 
     currentLanguage = lang;
+    window.currentLanguage = lang; // Expose globally
 
     // Update URL
     const url = new URL(window.location);
@@ -212,6 +214,9 @@ function changeLanguage(lang) {
 
     // Update content
     updateContent(lang);
+
+    // Dispatch event for other scripts (like content-loader.js)
+    window.dispatchEvent(new CustomEvent('languageChanged', { detail: { language: lang } }));
 }
 
 // Update all translatable content

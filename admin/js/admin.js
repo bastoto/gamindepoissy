@@ -33,9 +33,11 @@ async function checkAuth() {
 // Show specific screen
 function showScreen(screenId) {
     document.querySelectorAll('.screen').forEach(screen => {
-        screen.style.display = 'none';
+        screen.classList.add('hidden');
+        screen.style.removeProperty('display'); // Clear any inline styles
     });
-    document.getElementById(screenId).style.display = 'block';
+    const target = document.getElementById(screenId);
+    target.classList.remove('hidden');
 }
 
 // Current auth mode (for Google callback)
@@ -72,9 +74,40 @@ function setupEventListeners() {
 
                 // Smooth scroll to section
                 targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                // Close sidebar on mobile
+                closeSidebar();
             }
         });
     });
+
+    // Mobile Sidebar Toggles
+    document.getElementById('sidebar-toggle')?.addEventListener('click', openSidebar);
+    document.getElementById('sidebar-close')?.addEventListener('click', closeSidebar);
+    document.getElementById('sidebar-overlay')?.addEventListener('click', closeSidebar);
+}
+
+// Open sidebar
+function openSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    if (sidebar && overlay) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+        // Small delay to allow display:block to apply before opacity transition
+        setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+    }
+}
+
+// Close sidebar
+function closeSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    if (sidebar && overlay) {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('opacity-0');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+    }
 }
 
 // Handle Google Sign-In button click
@@ -301,22 +334,23 @@ function createMenuItemElement(category, item, index) {
     const imageInputId = `img-input-${category}-${index}-${Date.now()}`;
 
     div.innerHTML = `
-        <div class="flex gap-4 mb-3">
-            <div class="flex-shrink-0 flex flex-col items-center gap-2">
+        <div class="flex flex-col sm:flex-row gap-4 mb-3">
+            <div class="flex-shrink-0 flex sm:flex-col items-center gap-3 sm:gap-2">
                 <div class="drag-handle cursor-grab active:cursor-grabbing p-2 bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-all" title="Drag to reorder">
                     <svg class="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
                     </svg>
                 </div>
-                <label class="block text-xs font-medium text-zinc-400 mb-1">Image</label>
-                <div id="${imagePreviewId}" class="w-24 h-24 bg-zinc-900 border border-zinc-700 rounded-lg overflow-hidden flex items-center justify-center">
+                <div class="text-xs font-medium text-zinc-400 sm:hidden">Image</div>
+                <div id="${imagePreviewId}" class="w-16 h-16 sm:w-24 sm:h-24 bg-zinc-900 border border-zinc-700 rounded-lg overflow-hidden flex items-center justify-center">
                     ${item.imageUrl ?
             `<img src="${item.imageUrl.startsWith('http') ? item.imageUrl : '../' + item.imageUrl}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-zinc-600 text-xs\\'>No image</span>'">` :
             '<span class="text-zinc-600 text-xs">No image</span>'
         }
                 </div>
+                <label class="hidden sm:block text-xs font-medium text-zinc-400 mb-1">Image</label>
             </div>
-            <div class="flex-1 grid grid-cols-4 gap-3">
+            <div class="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div>
                     <label class="block text-xs font-medium text-zinc-400 mb-1">Name *</label>
                     <input type="text" placeholder="e.g., Steak Frites" value="${item.name}" data-field="name"
@@ -347,7 +381,7 @@ function createMenuItemElement(category, item, index) {
                 </div>
             </div>
         </div>
-        <div class="grid grid-cols-2 gap-3 mb-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
             <div>
                 <label class="block text-xs font-medium text-zinc-400 mb-1">Description</label>
                 <input type="text" placeholder="e.g., Served with seasonal vegetables" value="${item.description || ''}" data-field="description"
@@ -360,7 +394,7 @@ function createMenuItemElement(category, item, index) {
             </div>
         </div>
         <button onclick="removeMenuItem('${category}', ${index})" 
-                class="bg-red-500 hover:bg-red-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm flex items-center gap-2">
+                class="bg-red-500 hover:bg-red-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm flex items-center gap-2 w-full justify-center sm:w-auto">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
             </svg>
@@ -551,10 +585,12 @@ async function saveAllChanges() {
             showToast('✅ Changes saved successfully!');
             contentData = updatedData;
         } else {
-            showError('Failed to save changes');
+            console.error('Save failed:', result);
+            showError('Failed to save changes: ' + (result.message || 'Unknown error'));
         }
     } catch (error) {
-        showError('Failed to save changes');
+        console.error('Save error:', error);
+        showError('Failed to save changes. Check console for details.');
     } finally {
         showLoading(false);
     }

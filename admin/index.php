@@ -188,16 +188,26 @@ require_once 'oauth-config.php';
         </div>
 
         <!-- Dashboard Screen -->
-        <div id="dashboard-screen" class="screen hidden flex min-h-screen">
+        <div id="dashboard-screen" class="screen hidden flex min-h-screen relative">
+            
+            <!-- Mobile Sidebar Overlay -->
+            <div id="sidebar-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden md:hidden transition-opacity opacity-0"></div>
+
             <!-- Sidebar -->
-            <aside class="w-60 bg-zinc-900 border-r border-zinc-800 fixed left-0 top-0 bottom-0 overflow-y-auto flex flex-col">
-                <div class="p-6 border-b border-zinc-800">
+            <aside id="sidebar" class="w-64 bg-zinc-900 border-r border-zinc-800 fixed left-0 top-0 bottom-0 overflow-y-auto flex flex-col z-50 transition-transform duration-300 transform -translate-x-full md:translate-x-0 font-medium">
+                <div class="p-6 border-b border-zinc-800 flex justify-between items-center">
                     <div class="text-base font-bold flex items-center gap-2">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                         </svg>
                         Admin Panel
                     </div>
+                    <!-- Close button (Mobile only) -->
+                    <button id="sidebar-close" class="md:hidden text-zinc-400 hover:text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
                 </div>
                 <nav class="p-3 flex-1">
                     <a href="#about" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
@@ -236,20 +246,28 @@ require_once 'oauth-config.php';
             </aside>
 
             <!-- Main Content -->
-            <div class="ml-60 flex-1 flex flex-col min-h-screen">
-                <header class="bg-zinc-900 border-b border-zinc-800 px-8 py-4 sticky top-0 z-50">
-                    <div class="flex justify-between items-center max-w-6xl">
-                        <h1 class="text-lg font-semibold">Dashboard</h1>
+            <div class="md:ml-64 flex-1 flex flex-col min-h-screen transition-all duration-300 w-full">
+                <header class="bg-zinc-900 border-b border-zinc-800 px-4 md:px-8 py-4 sticky top-0 z-40 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                         <!-- Hamburger Menu -->
+                        <button id="sidebar-toggle" class="md:hidden text-zinc-400 hover:text-white p-1 rounded-lg hover:bg-zinc-800">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                            </svg>
+                        </button>
+                        <h1 class="text-lg font-semibold truncate">Dashboard</h1>
+                    </div>
+
                         <button id="save-all-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-4 py-2 rounded-lg transition-all text-sm hover:-translate-y-0.5 flex items-center gap-2">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
                             </svg>
-                            Save All Changes
+                            <span class="hidden sm:inline">Save All Changes</span>
                         </button>
-                    </div>
+                    <!-- End Header Flex -->
                 </header>
 
-                <main class="p-8 flex-1 bg-zinc-950">
+                <main class="p-4 md:p-8 flex-1 bg-zinc-950">
                     <div class="max-w-6xl">
                         
                         <!-- About Section -->

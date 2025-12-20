@@ -651,9 +651,9 @@
     </div>
 
     <!-- Scripts -->
+    <script src="js/i18n.js?v=<?php echo time(); ?>"></script>
     <script src="js/content-loader.js?v=<?php echo time(); ?>"></script>
     <script src="js/main.js?v=<?php echo time(); ?>"></script>
-    <script src="js/i18n.js?v=<?php echo time(); ?>"></script>
     <script src="js/reservation.js?v=<?php echo time(); ?>"></script>
     
     <!-- Discreet Admin Access -->

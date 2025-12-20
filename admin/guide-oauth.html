@@ -183,30 +183,8 @@
                 </div>
             </div>
 
-            <!-- Step 6bis: API Key -->
-            <div class="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
-                <div class="flex items-start gap-4 mb-4">
-                    <div class="step-number text-indigo-400 border-indigo-500/30 bg-indigo-500/10">6b</div>
-                    <div>
-                        <h2 class="text-xl font-semibold mb-2">Créer une Clé API (Pour la traduction)</h2>
-                        <p class="text-zinc-400 mb-4">
-                            Dans le même projet, cliquez sur <strong>"+ Créer des identifiants"</strong> et sélectionnez
-                            <strong>"Clé API"</strong>.
-                            Copiez cette clé (commence par <code>AIzaSy...</code>).
-                        </p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <img src="img/google_api_key_helper.png" alt="Création de Clé API"
-                                class="rounded-lg border border-zinc-700 w-full shadow-lg">
-                            <img src="img/google_api_key_helper_2.png" alt="Restriction Clé API"
-                                class="rounded-lg border border-zinc-700 w-full shadow-lg">
-                        </div>
-                        <p class="text-xs text-zinc-500 mt-2">
-                            <em>Recommandé : Restreindre la clé à l'API "Google Cloud Translation" pour la
-                                sécurité.</em>
-                        </p>
-                    </div>
-                </div>
-            </div>
+            <!-- Step 6bis: API Key (Removed) -->
+            <!-- Formerly contained instructions for Google Cloud Translation API Key -->
 
             <!-- Step 7 -->
             <div class="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
@@ -229,18 +207,8 @@
                                     class="w-full bg-zinc-900 border border-zinc-600 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
                             </div>
 
-                            <label class="block text-sm font-medium text-zinc-300 mb-2">
-                                Votre Clé API Google Cloud
-                                <span class="text-xs text-zinc-500 block font-normal">Requise pour la traduction
-                                    automatique (API "Cloud Translation")
-                                    <a href="https://console.cloud.google.com/apis/credentials" target="_blank"
-                                        class="text-indigo-400 hover:text-indigo-300 underline ml-1">Créer une clé
-                                        ici</a>
-                                </span>
-                            </label>
                             <div class="flex gap-3">
-                                <input type="text" id="google-api-key" placeholder="AIzaSy..."
-                                    class="flex-1 bg-zinc-900 border border-zinc-600 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                                <!-- input removed -->
                                 <button onclick="saveClientId()" id="save-btn"
                                     class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-lg transition-all flex-shrink-0 flex items-center gap-2">
                                     <span>Enregistrer</span>
@@ -256,12 +224,12 @@
                         <script>
                             async function saveClientId() {
                                 const clientIdInput = document.getElementById('google-client-id');
-                                const apiKeyInput = document.getElementById('google-api-key');
+                                // const apiKeyInput = document.getElementById('google-api-key'); // Removed
                                 const btn = document.getElementById('save-btn');
                                 const status = document.getElementById('save-status');
 
                                 const clientId = clientIdInput.value.trim();
-                                const apiKey = apiKeyInput.value.trim();
+                                const apiKey = ''; // No longer used
 
                                 if (!clientId) {
                                     showStatus('Veuillez entrer un ID client', 'error');
@@ -270,11 +238,6 @@
 
                                 if (!clientId.includes('.apps.googleusercontent.com')) {
                                     showStatus('Format invalide. L\'ID doit se terminer par .apps.googleusercontent.com', 'error');
-                                    return;
-                                }
-
-                                if (!apiKey) {
-                                    showStatus('Veuillez entrer une Clé API Google Cloud', 'error');
                                     return;
                                 }
 
@@ -295,7 +258,7 @@
                                     if (data.success) {
                                         showStatus('Configuration enregistrée avec succès !', 'success');
                                         clientIdInput.value = '';
-                                        apiKeyInput.value = '';
+                                        // apiKeyInput.value = '';
                                         setTimeout(() => {
                                             // Force reload with timestamp to bypass potential caching
                                             window.location.href = 'index.php?t=' + new Date().getTime();
