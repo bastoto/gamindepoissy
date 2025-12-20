@@ -87,11 +87,11 @@ function createMenuItem(item) {
     const div = document.createElement('div');
 
     // Base Tailwind classes for menu items
-    div.className = 'menu__item bg-zinc-800 p-6 rounded-lg border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent fade-in';
+    div.className = 'menu__item bg-zinc-800 p-3 rounded-lg border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent fade-in';
 
     // Add highlight styling if needed
     if (item.highlight) {
-        div.className = 'menu__item menu__item--highlight bg-gradient-to-br from-zinc-800 to-accent/10 p-6 rounded-lg border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] fade-in';
+        div.className = 'menu__item menu__item--highlight bg-gradient-to-br from-zinc-800 to-accent/10 p-3 rounded-lg border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] fade-in';
     }
 
     // Build HTML
@@ -99,26 +99,26 @@ function createMenuItem(item) {
 
     // Add image if URL exists (with Tailwind styling)
     if (item.imageUrl && item.imageUrl.trim() !== '') {
-        html += `<img src="${item.imageUrl}" alt="${item.name}" class="w-full h-48 object-cover rounded-lg mb-4" onerror="this.style.display='none'">`;
+        html += `<img src="${item.imageUrl}" alt="${item.name}" class="w-full h-24 object-cover rounded-md mb-2" onerror="this.style.display='none'">`;
     }
 
     // Add header (name and price) with Tailwind classes
-    html += '<div class="flex flex-col gap-2 mb-4">';
-    html += `<h4 class="font-accent text-white text-xl font-semibold">${item.name}</h4>`;
+    html += '<div class="flex justify-between items-start gap-2 mb-1">';
+    html += `<h4 class="font-accent text-white text-sm font-semibold flex-1">${item.name}</h4>`;
 
     // Format price with comma (replace . with ,)
     const formattedPrice = item.price.toString().replace('.', ',');
-    html += `<span class="text-accent font-bold text-lg">${formattedPrice}€</span>`;
+    html += `<span class="text-accent font-bold text-sm whitespace-nowrap">${formattedPrice}€</span>`;
     html += '</div>';
 
     // Add description if exists
     if (item.description && item.description.trim() !== '') {
-        html += `<p class="text-zinc-300 text-sm mb-3 leading-relaxed">${item.description}</p>`;
+        html += `<p class="text-zinc-400 text-xs leading-tight mb-1">${item.description}</p>`;
     }
 
     // Add note if exists
     if (item.note && item.note.trim() !== '') {
-        html += `<span class="inline-block text-xs text-accent italic mt-2 px-3 py-1 bg-accent/15 rounded">${item.note}</span>`;
+        html += `<span class="inline-block text-xs text-accent italic px-2 py-0.5 bg-accent/10 rounded">${item.note}</span>`;
     }
 
     div.innerHTML = html;
