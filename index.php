@@ -24,7 +24,6 @@
         rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="css/animations.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="css/reservation-modal.css?v=<?php echo time(); ?>">
 
