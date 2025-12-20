@@ -563,15 +563,17 @@
                         </div>
                     </div>
 
-                    <div class="flex gap-4 p-8 bg-zinc-800 rounded-lg">
-                        <svg class="w-8 h-8 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                        </svg>
-                        <div>
-                            <h3 class="text-accent text-lg mb-2 font-semibold" data-i18n="contact.email">Email</h3>
-                            <p><a href="mailto:contactlegamindepoissy@gmail.com" class="text-zinc-300 hover:text-accent transition-colors">contactlegamindepoissy@gmail.com</a></p>
+                    <a href="mailto:contactlegamindepoissy@gmail.com" class="block">
+                        <div class="flex gap-4 p-8 bg-zinc-800 rounded-lg hover:bg-zinc-700 transition-colors cursor-pointer">
+                            <svg class="w-8 h-8 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <div>
+                                <h3 class="text-accent text-lg mb-2 font-semibold" data-i18n="contact.email">Email</h3>
+                                <p class="text-zinc-300">contactlegamindepoissy@gmail.com</p>
+                            </div>
                         </div>
-                    </div>
+                    </a>
 
                     <div class="flex gap-4 flex-wrap">
                         <a href="tel:+33139195903" class="bg-accent text-zinc-900 px-8 py-4 rounded-lg font-semibold uppercase text-sm tracking-wide hover:bg-accent-hover transition-all duration-300 hover:-translate-y-1" data-i18n="contact.call">Appeler maintenant</a>
