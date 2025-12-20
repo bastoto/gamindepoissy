@@ -46,8 +46,9 @@ function setupEventListeners() {
     // Login form
     document.getElementById('login-form').addEventListener('submit', handleLogin);
 
-    // Logout buttons
-    document.getElementById('logout-btn').addEventListener('click', handleLogout);
+    // Logout buttons (use optional chaining since logout-btn doesn't exist in new design)
+    document.getElementById('logout-btn')?.addEventListener('click', handleLogout);
+    document.getElementById('logout-btn-sidebar')?.addEventListener('click', handleLogout);
 
     // Save buttons
     document.getElementById('save-all-btn').addEventListener('click', saveAllChanges);
