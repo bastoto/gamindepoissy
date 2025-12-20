@@ -65,6 +65,15 @@
         .menu__item {
             aspect-ratio: 1 / 1;
             background-color: #27272a;
+            position: relative;
+        }
+        .menu__item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         .menu__category {
             margin-bottom: 3rem;
