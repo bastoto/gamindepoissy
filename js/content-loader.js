@@ -34,6 +34,15 @@ async function loadDynamicContent() {
 
         console.log('All menu categories rendered successfully');
 
+        // Make menu items visible (trigger fade-in animation)
+        setTimeout(() => {
+            const menuItems = document.querySelectorAll('.menu__item.fade-in');
+            menuItems.forEach(item => {
+                item.classList.add('visible');
+            });
+            console.log(`Made ${menuItems.length} menu items visible`);
+        }, 100);
+
     } catch (error) {
         console.error('Failed to load dynamic content:', error);
         alert('Error loading menu: ' + error.message + '. Please refresh the page.');
