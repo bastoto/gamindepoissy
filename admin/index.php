@@ -26,6 +26,7 @@ require_once 'oauth-config.php';
         }
     </script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
@@ -210,11 +211,23 @@ require_once 'oauth-config.php';
                     </button>
                 </div>
                 <nav class="p-3 flex-1">
+                    <a href="#languages" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                        </svg>
+                        Languages
+                    </a>
                     <a href="#about" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                         About Section
+                    </a>
+                    <a href="#services" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                        Services & Équipements
                     </a>
                     <a href="#menu" class="sidebar-nav-item active flex items-center gap-3 px-4 py-2.5 text-sm font-medium bg-zinc-800 text-primary-500 rounded-lg transition-all cursor-pointer mb-1">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -270,6 +283,48 @@ require_once 'oauth-config.php';
                 <main class="p-4 md:p-8 flex-1 bg-zinc-950">
                     <div class="max-w-6xl">
                         
+                        <!-- Languages Section -->
+                        <section id="languages" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
+                            <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                                </svg>
+                                Languages
+                            </h2>
+                            <div class="bg-blue-500/10 border border-blue-500/20 text-blue-200 p-4 rounded-lg mb-6 text-sm flex items-start gap-3">
+                                <svg class="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <p>Saving changes on this admin page, automatically translate the text into the following activated languages, and make these languages available on the website</p>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                <div class="flex items-center gap-3 p-3 bg-zinc-800 rounded-lg border border-zinc-700">
+                                    <input type="checkbox" id="lang-fr" value="fr" checked disabled class="w-4 h-4 text-emerald-500 rounded focus:ring-emerald-500 bg-zinc-700 border-zinc-600 cursor-not-allowed">
+                                    <label for="lang-fr" class="text-sm font-medium text-white cursor-not-allowed">Français (Default)</label>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-zinc-800 rounded-lg border border-zinc-700">
+                                    <input type="checkbox" id="lang-en" value="en" class="w-4 h-4 text-emerald-500 rounded focus:ring-emerald-500 bg-zinc-700 border-zinc-600 cursor-pointer">
+                                    <label for="lang-en" class="text-sm font-medium text-white cursor-pointer">English</label>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-zinc-800 rounded-lg border border-zinc-700">
+                                    <input type="checkbox" id="lang-es" value="es" class="w-4 h-4 text-emerald-500 rounded focus:ring-emerald-500 bg-zinc-700 border-zinc-600 cursor-pointer">
+                                    <label for="lang-es" class="text-sm font-medium text-white cursor-pointer">Español</label>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-zinc-800 rounded-lg border border-zinc-700">
+                                    <input type="checkbox" id="lang-de" value="de" class="w-4 h-4 text-emerald-500 rounded focus:ring-emerald-500 bg-zinc-700 border-zinc-600 cursor-pointer">
+                                    <label for="lang-de" class="text-sm font-medium text-white cursor-pointer">Deutsch</label>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-zinc-800 rounded-lg border border-zinc-700">
+                                    <input type="checkbox" id="lang-it" value="it" class="w-4 h-4 text-emerald-500 rounded focus:ring-emerald-500 bg-zinc-700 border-zinc-600 cursor-pointer">
+                                    <label for="lang-it" class="text-sm font-medium text-white cursor-pointer">Italiano</label>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-zinc-800 rounded-lg border border-zinc-700">
+                                    <input type="checkbox" id="lang-pt" value="pt" class="w-4 h-4 text-emerald-500 rounded focus:ring-emerald-500 bg-zinc-700 border-zinc-600 cursor-pointer">
+                                    <label for="lang-pt" class="text-sm font-medium text-white cursor-pointer">Português</label>
+                                </div>
+                            </div>
+                        </section>
+
                         <!-- About Section -->
                         <section id="about" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
                             <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800 flex items-center gap-2">
@@ -292,112 +347,34 @@ require_once 'oauth-config.php';
                             </div>
                         </section>
 
+                        <!-- Services Section -->
+                        <section id="services" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
+                            <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                                </svg>
+                                Services & Équipements
+                            </h2>
+                            <p class="text-zinc-400 mb-6 text-sm">Gérez les services affichés sur la page d'accueil. Vous pouvez activer/désactiver des services et changer leurs noms (la traduction se fera automatiquement).</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid">
+                                <!-- Services loaded dynamically -->
+                            </div>
+                        </section>
+
                         <!-- Menu Sections -->
                         <section id="menu" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
                             <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800 flex items-center gap-2">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                 </svg>
-                                Menu Management
+                                Gestion du Menu
                             </h2>
+                            <p class="text-zinc-400 text-sm mb-6">Gérez les sections et les plats de votre carte. Vous pouvez ajouter, modifier ou supprimer des sections et des plats.</p>
                             
-                            <!-- Specials -->
-                            <div class="mb-6 p-6 bg-zinc-950 rounded-lg border border-zinc-800">
-                                <div class="flex items-center justify-between mb-4">
-                                    <h3 class="text-base font-semibold">Formules & Menus</h3>
-                                    <button onclick="addMenuItem('specials')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm">
-                                        + Add Item
-                                    </button>
-                                </div>
-                                <div id="menu-specials" class="space-y-3"></div>
-                            </div>
-
-                            <!-- Starters -->
-                            <div class="mb-6 p-6 bg-zinc-950 rounded-lg border border-zinc-800">
-                                <div class="flex items-center justify-between mb-4">
-                                    <h3 class="text-base font-semibold">Entrées</h3>
-                                    <button onclick="addMenuItem('starters')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm">
-                                        + Add Item
-                                    </button>
-                                </div>
-                                <div id="menu-starters" class="space-y-3"></div>
-                            </div>
-
-                            <!-- Mains - Viandes -->
-                            <div class="mb-6 p-6 bg-zinc-950 rounded-lg border border-zinc-800">
-                                <div class="flex items-center justify-between mb-4">
-                                    <h3 class="text-base font-semibold">Plats - Viandes</h3>
-                                    <button onclick="addMenuItem('mains-viandes')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm">
-                                        + Add Item
-                                    </button>
-                                </div>
-                                <div id="menu-mains-viandes" class="space-y-3"></div>
-                            </div>
-
-                            <!-- Mains - Burgers -->
-                            <div class="mb-6 p-6 bg-zinc-950 rounded-lg border border-zinc-800">
-                                <div class="flex items-center justify-between mb-4">
-                                    <h3 class="text-base font-semibold">Plats - Burgers</h3>
-                                    <button onclick="addMenuItem('mains-burgers')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm">
-                                        + Add Item
-                                    </button>
-                                </div>
-                                <div id="menu-mains-burgers" class="space-y-3"></div>
-                            </div>
-
-                            <!-- Mains - Végétarien -->
-                            <div class="mb-6 p-6 bg-zinc-950 rounded-lg border border-zinc-800">
-                                <div class="flex items-center justify-between mb-4">
-                                    <h3 class="text-base font-semibold">Plats - Végétarien</h3>
-                                    <button onclick="addMenuItem('mains-vegetarien')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm">
-                                        + Add Item
-                                    </button>
-                                </div>
-                                <div id="menu-mains-vegetarien" class="space-y-3"></div>
-                            </div>
-
-                            <!-- Salads -->
-                            <div class="mb-6 p-6 bg-zinc-950 rounded-lg border border-zinc-800">
-                                <div class="flex items-center justify-between mb-4">
-                                    <h3 class="text-base font-semibold">Salades</h3>
-                                    <button onclick="addMenuItem('salads')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm">
-                                        + Add Item
-                                    </button>
-                                </div>
-                                <div id="menu-salads" class="space-y-3"></div>
-                            </div>
-
-                            <!-- Tartares -->
-                            <div class="mb-6 p-6 bg-zinc-950 rounded-lg border border-zinc-800">
-                                <div class="flex items-center justify-between mb-4">
-                                    <h3 class="text-base font-semibold">Tartares</h3>
-                                    <button onclick="addMenuItem('tartares')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm">
-                                        + Add Item
-                                    </button>
-                                </div>
-                                <div id="menu-tartares" class="space-y-3"></div>
-                            </div>
-
-                            <!-- Fish -->
-                            <div class="mb-6 p-6 bg-zinc-950 rounded-lg border border-zinc-800">
-                                <div class="flex items-center justify-between mb-4">
-                                    <h3 class="text-base font-semibold">Poissons</h3>
-                                    <button onclick="addMenuItem('fish')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm">
-                                        + Add Item
-                                    </button>
-                                </div>
-                                <div id="menu-fish" class="space-y-3"></div>
-                            </div>
-
-                            <!-- Desserts -->
-                            <div class="mb-6 p-6 bg-zinc-950 rounded-lg border border-zinc-800">
-                                <div class="flex items-center justify-between mb-4">
-                                    <h3 class="text-base font-semibold">Desserts</h3>
-                                    <button onclick="addMenuItem('desserts')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm">
-                                        + Add Item
-                                    </button>
-                                </div>
-                                <div id="menu-desserts" class="space-y-3"></div>
+                            <!-- Dynamic Menu Editor Container -->
+                            <div id="menu-editor-container">
+                                <!-- Loaded via JavaScript -->
                             </div>
                         </section>
 

@@ -2,7 +2,7 @@
 // MAIN JAVASCRIPT
 // ===================================
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // Initialize all features
     initMobileMenu();
     initSmoothScroll();
@@ -18,27 +18,40 @@ function initMobileMenu() {
     const navToggle = document.getElementById('nav-toggle');
     const navMenu = document.getElementById('nav-menu');
     const navLinks = document.querySelectorAll('.nav__link');
-    
+
     if (navToggle) {
         navToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
+            // Toggle visibility for Tailwind (hidden class)
+            if (navMenu.classList.contains('hidden')) {
+                navMenu.classList.remove('hidden');
+                navMenu.classList.add('flex');
+            } else {
+                navMenu.classList.add('hidden');
+                navMenu.classList.remove('flex');
+            }
             navToggle.classList.toggle('active');
         });
     }
-    
+
     // Close menu when clicking on a link
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
-            navMenu.classList.remove('active');
-            navToggle.classList.remove('active');
+            if (window.innerWidth < 768) { // Only on mobile
+                navMenu.classList.add('hidden');
+                navMenu.classList.remove('flex');
+                navToggle.classList.remove('active');
+            }
         });
     });
-    
+
     // Close menu when clicking outside
     document.addEventListener('click', (e) => {
-        if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
-            navMenu.classList.remove('active');
-            navToggle.classList.remove('active');
+        if (window.innerWidth < 768) { // Only on mobile
+            if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+                navMenu.classList.add('hidden');
+                navMenu.classList.remove('flex');
+                navToggle.classList.remove('active');
+            }
         }
     });
 }
@@ -48,21 +61,21 @@ function initMobileMenu() {
 // ===================================
 function initSmoothScroll() {
     const links = document.querySelectorAll('a[href^="#"]');
-    
+
     links.forEach(link => {
-        link.addEventListener('click', function(e) {
+        link.addEventListener('click', function (e) {
             e.preventDefault();
-            
+
             const targetId = this.getAttribute('href');
             if (targetId === '#') return;
-            
+
             const targetSection = document.querySelector(targetId);
-            
+
             if (targetSection) {
                 const headerOffset = 80;
                 const elementPosition = targetSection.getBoundingClientRect().top;
                 const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                
+
                 window.scrollTo({
                     top: offsetPosition,
                     behavior: 'smooth'
@@ -80,7 +93,7 @@ function initScrollAnimations() {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
     };
-    
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -88,11 +101,11 @@ function initScrollAnimations() {
             }
         });
     }, observerOptions);
-    
+
     // Observe all fade-in elements
     const fadeElements = document.querySelectorAll('.fade-in');
     fadeElements.forEach(el => observer.observe(el));
-    
+
     // Observe menu items for stagger effect
     const menuItems = document.querySelectorAll('.menu__item');
     menuItems.forEach(el => observer.observe(el));
@@ -107,7 +120,7 @@ function initOpeningHours() {
     const currentHour = now.getHours();
     const currentMinute = now.getMinutes();
     const currentTime = currentHour * 60 + currentMinute;
-    
+
     // Highlight current day
     const dayRows = document.querySelectorAll('.hours__row');
     dayRows.forEach(row => {
@@ -116,12 +129,12 @@ function initOpeningHours() {
             row.classList.add('current-day');
         }
     });
-    
+
     // Determine if restaurant is open
     const statusText = document.getElementById('status-text');
     if (statusText) {
         let isOpen = false;
-        
+
         // Opening hours logic
         const schedule = {
             0: { open: 10 * 60, close: 16 * 60 }, // Sunday: 10:00 - 16:00
@@ -132,13 +145,13 @@ function initOpeningHours() {
             5: { open: 9 * 60, close: 24 * 60 }, // Friday: 09:00 - 00:00
             6: { open: 9 * 60, close: 24 * 60 }  // Saturday: 09:00 - 00:00
         };
-        
+
         const todaySchedule = schedule[currentDay];
-        
+
         if (todaySchedule && currentTime >= todaySchedule.open && currentTime <= todaySchedule.close) {
             isOpen = true;
         }
-        
+
         if (isOpen) {
             statusText.textContent = '🟢 Actuellement ouvert';
             statusText.classList.add('open');
@@ -157,10 +170,10 @@ function initOpeningHours() {
 function initHeaderScroll() {
     const header = document.getElementById('header');
     let lastScroll = 0;
-    
+
     window.addEventListener('scroll', () => {
         const currentScroll = window.pageYOffset;
-        
+
         // Add background when scrolled
         if (currentScroll > 100) {
             header.style.background = 'rgba(26, 26, 26, 0.98)';
@@ -169,14 +182,14 @@ function initHeaderScroll() {
             header.style.background = 'rgba(26, 26, 26, 0.95)';
             header.style.boxShadow = 'none';
         }
-        
+
         // Hide header on scroll down, show on scroll up
         if (currentScroll > lastScroll && currentScroll > 500) {
             header.classList.add('hidden');
         } else {
             header.classList.remove('hidden');
         }
-        
+
         lastScroll = currentScroll;
     });
 }
@@ -199,10 +212,10 @@ function isInViewport(element) {
 // Debounce function for performance
 function debounce(func, wait = 20, immediate = true) {
     let timeout;
-    return function() {
+    return function () {
         const context = this;
         const args = arguments;
-        const later = function() {
+        const later = function () {
             timeout = null;
             if (!immediate) func.apply(context, args);
         };

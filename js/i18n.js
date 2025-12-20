@@ -158,7 +158,78 @@ const translations = {
 
         // Modal
         "modal.title": "Book a table"
-    }
+    },
+
+    es: {
+        // Navigation
+        "nav.home": "Inicio",
+        "nav.about": "Sobre nosotros",
+        "nav.menu": "Menú",
+        "nav.hours": "Horarios",
+        "nav.contact": "Contacto",
+        "nav.reserve": "Reservar",
+
+        // Hero
+        "hero.title": "Le Gamin de Poissy",
+        "hero.subtitle": "Cocina francesa generosa y auténtica",
+        "hero.viewMenu": "Ver menú",
+        "hero.reserve": "Reservar mesa",
+        "hero.scroll": "Desplazar",
+
+        // About
+        "about.title": "Sobre nosotros",
+        "about.description": "Le Gamin de Poissy es mucho más que un restaurante: es un lugar de vida donde se combinan delicias, convivencia y autenticidad. Ubicado en el corazón de Poissy, nuestro establecimiento le invita a compartir un momento cálido en torno a una generosa cocina francesa, casera e inspirada en los sabores locales.",
+        "about.description2": "Ya sea para un almuerzo con compañeros, una cena en familia o una velada con amigos, nos esforzamos en recibirle como si estuviera en casa. En un ambiente elegante y relajado, cada plato cuenta una historia: la de productos frescos cuidadosamente seleccionados y recetas preparadas con pasión.",
+
+        // Features
+        "features.terrace": "Terraza",
+        "features.ac": "Aire acondicionado",
+        "features.takeaway": "Para llevar",
+        "features.wifi": "Wi-Fi",
+        "features.pets": "Mascotas bienvenidas",
+        "features.accessible": "Accesible para sillas de ruedas",
+
+        // Menu
+        "menu.title": "Nuestro Menú",
+        "menu.specials": "Ofertas y Menús",
+        "menu.starters": "Entrantes",
+        "menu.mains": "Platos principales",
+        "menu.salads": "Ensaladas",
+        "menu.tartares": "Tartares",
+        "menu.fish": "Pescados",
+        "menu.desserts": "Postres",
+
+        // Hours
+        "hours.title": "Horarios de apertura",
+        "hours.monday": "Lunes",
+        "hours.tuesday": "Martes",
+        "hours.wednesday": "Miércoles",
+        "hours.thursday": "Jueves",
+        "hours.friday": "Viernes",
+        "hours.saturday": "Sábado",
+        "hours.sunday": "Domingo",
+        "hours.closed": "Cerrado",
+
+        // Contact
+        "contact.title": "Contáctenos",
+        "contact.address": "Dirección",
+        "contact.phone": "Teléfono",
+        "contact.email": "Email",
+        "contact.call": "Llamar ahora",
+        "contact.reserve": "Reservar mesa",
+
+        // Footer
+        "footer.links": "Enlaces útiles",
+        "footer.legal": "Información legal",
+        "footer.privacy": "Política de privacidad",
+        "footer.terms": "Aviso legal",
+
+        // Modal
+        "modal.title": "Reservar mesa"
+    },
+    de: { /* German */ },
+    it: { /* Italian */ },
+    pt: { /* Portuguese */ }
 };
 
 // Current language
@@ -252,4 +323,33 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initI18n);
 } else {
     initI18n();
+}
+
+// Get localized content from a data object
+// Looks for property_lang (e.g., name_en) or falls back to base property (e.g., name)
+function getLocalizedContent(obj, property) {
+    if (!obj) return '';
+
+    const lang = window.currentLanguage || 'fr';
+
+    // Try language-specific property first (e.g., name_en, title_es)
+    const localizedKey = `${property}_${lang}`;
+    if (obj[localizedKey] && obj[localizedKey].trim() !== '') {
+        return decodeHtmlEntities(obj[localizedKey]);
+    }
+
+    // Fall back to base property (e.g., name, title)
+    if (obj[property]) {
+        return decodeHtmlEntities(obj[property]);
+    }
+
+    return '';
+}
+
+// Helper to decode HTML entities
+function decodeHtmlEntities(str) {
+    if (!str || typeof str !== 'string') return str;
+    const txt = document.createElement('textarea');
+    txt.innerHTML = str;
+    return txt.value;
 }

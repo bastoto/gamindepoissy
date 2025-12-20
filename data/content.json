@@ -1,286 +1,622 @@
 {
+    "settings": {
+        "languages": [
+            "fr",
+            "en",
+            "es"
+        ]
+    },
     "about": {
         "title": "À propos de nous",
-        "description": "Le Gamin de Poissy est bien plus qu&amp;amp;amp;amp;amp;#039;un restaurant : c&amp;amp;amp;amp;amp;#039;est un lieu de vie où se mêlent gourmandise, convivialité et authenticité. Niché au cœur de Poissy, notre établissement vous invite à partager un moment chaleureux autour d&amp;amp;amp;amp;amp;#039;une cuisine française généreuse, faite maison et inspirée des saveurs du terroir.",
-        "description2": "Que ce soit pour un déjeuner entre collègues, un dîner en famille ou une soirée entre amis, nous mettons un point d&amp;amp;amp;amp;amp;#039;honneur à vous accueillir comme à la maison. Dans une ambiance à la fois élégante et décontractée, chaque plat raconte une histoire : celle des produits frais soigneusement sélectionnés et des recettes préparées avec passion."
+        "description": "Le Gamin de Poissy est bien plus qu&#039;un restaurant : c&#039;est un lieu de vie où se mêlent gourmandise, convivialité et authenticité. Niché au cœur de Poissy, notre établissement vous invite à partager un moment chaleureux autour d&#039;une cuisine française généreuse, faite maison et inspirée des saveurs du terroir.",
+        "description2": "Que ce soit pour un déjeuner entre collègues, un dîner en famille ou une soirée entre amis, nous mettons un point d&#039;honneur à vous accueillir comme à la maison. Dans une ambiance à la fois élégante et décontractée, chaque plat raconte une histoire : celle des produits frais soigneusement sélectionnés et des recettes préparées avec passion.",
+        "title_en": "About Us",
+        "title_es": "Sobre nosotros",
+        "description_en": "Le Gamin de Poissy is much more than a restaurant: it is a place of life where deliciousness, conviviality and authenticity combine. Nestled in the heart of Poissy, our establishment invites you to share a warm moment around generous French cuisine, homemade and inspired by local flavors.",
+        "description_es": "Le Gamin de Poissy es mucho más que un restaurante: es un lugar de vida donde se combinan delicias, convivencia y autenticidad. Ubicado en el corazón de Poissy, nuestro establecimiento le invita a compartir un momento cálido en torno a una generosa cocina francesa, casera e inspirada en los sabores locales.",
+        "description2_en": "Whether for a lunch with colleagues, a dinner with family or an evening with friends, we make a point of welcoming you as if you were at home. In an atmosphere that is both elegant and relaxed, each dish tells a story: that of carefully selected fresh products and recipes prepared with passion.",
+        "description2_es": "Ya sea para un almuerzo con compañeros, una cena en familia o una velada con amigos, nos esforzamos en recibirle como si estuviera en casa. En un ambiente elegante y relajado, cada plato cuenta una historia: la de productos frescos cuidadosamente seleccionados y recetas preparadas con pasión."
     },
-    "menu": {
-        "specials": [
-            {
-                "id": "item-1766232273895-cfwjg2xlu",
-                "name": "Menu Enfant",
-                "price": "12.00",
-                "imageUrl": "images/menu/menu_enfant.png",
-                "description": "Jus de fruit + Plat au choix + Glace artisanale",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-k51hgugta",
-                "name": "Happy Hour",
-                "price": "5.50",
-                "imageUrl": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400",
-                "description": "Bière Sirius ou Cocktail",
-                "note": "Mar-Ven, 16h-19h"
-            },
-            {
-                "id": "item-1766232273895-eqou9vlj0",
-                "name": "Formule du Gamin",
-                "price": "19.50",
-                "imageUrl": "images/menu/formule_restaurant.png",
-                "description": "Plat formule + Tarte du jour + Café bio",
-                "note": "Mar-Ven, 12h-14h"
-            }
-        ],
-        "starters": [
-            {
-                "id": "item-1766232273895-bl8pu468a",
-                "name": "Œufs Mimosa Bio",
-                "price": "6.80",
-                "imageUrl": "images/menu/oeufs_mimosa.png",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-tq1kp23cr",
-                "name": "Falafels Maison",
-                "price": "8.50",
-                "imageUrl": "images/menu/falafels_maison.png",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-9dmdgoxrq",
-                "name": "Briques de Chèvre",
-                "price": "9.50",
-                "imageUrl": "images/menu/briques_de_chevre.png",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-wkte14pnb",
-                "name": "Accras de Morue",
-                "price": "9.50",
-                "imageUrl": "images/menu/accras_de_morue.png",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-jg5agmc0h",
-                "name": "Planche de Charcuterie",
-                "price": "12.00",
-                "imageUrl": "images/menu/planche_charcuterie.png",
-                "description": "",
-                "note": ""
-            }
-        ],
-        "mains": {
-            "viandes": [
+    "menu": [
+        {
+            "id": "specials",
+            "title": "Nos Spéciaux",
+            "items": [
                 {
-                    "id": "item-1766232273895-mrnw327vr",
+                    "id": "item-1766238269788-em2j22805",
+                    "name": "Menu Enfant",
+                    "price": "12.00",
+                    "imageUrl": "images\/menu\/menu_enfant.png",
+                    "description": "Jus de fruit + Plat au choix + Glace artisanale",
+                    "note": "",
+                    "name_en": "Children&amp;amp;#039;s Menu",
+                    "name_es": "Menú Infantil",
+                    "description_en": "Fruit juice + Dish of your choice + Homemade ice cream",
+                    "description_es": "Jugo de frutas + Plato a elegir + Helado casero",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-ddddwlqz8",
+                    "name": "Happy Hour",
+                    "price": "5.50",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1514362545857-3bc16c4c7d1b?w=400",
+                    "description": "Bière Sirius ou Cocktail",
+                    "note": "Mar-Ven, 16h-19h",
+                    "name_en": "Happy hour",
+                    "name_es": "hora feliz",
+                    "description_en": "Sirius Beer or Cocktail",
+                    "description_es": "Cerveza o cóctel Sirius",
+                    "note_en": "Tue-Fri, 4 p.m.-7 p.m.",
+                    "note_es": "Martes a viernes, de 16 a 19 horas."
+                },
+                {
+                    "id": "item-1766238269788-jbm14ud02",
+                    "name": "Formule du Gamin",
+                    "price": "19.50",
+                    "imageUrl": "images\/menu\/formule_restaurant.png",
+                    "description": "Plat formule + Tarte du jour + Café bio",
+                    "note": "Mar-Ven, 12h-14h",
+                    "name_en": "Kid&amp;amp;#039;s Formula",
+                    "name_es": "Fórmula para niños",
+                    "description_en": "Formula dish + Pie of the day + Organic coffee",
+                    "description_es": "Plato fórmula + Tarta del día + Café orgánico",
+                    "note_en": "Tue-Fri, 12 p.m.-2 p.m.",
+                    "note_es": "Martes a viernes, de 12 a 14 horas."
+                }
+            ],
+            "title_en": "Our Specials",
+            "title_es": "Nuestras ofertas especiales"
+        },
+        {
+            "id": "starters",
+            "title": "Entrées",
+            "items": [
+                {
+                    "id": "item-1766238269788-i13bnwnwz",
+                    "name": "Œufs Mimosa Bio",
+                    "price": "6.80",
+                    "imageUrl": "images\/menu\/oeufs_mimosa.png",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Organic Mimosa Eggs",
+                    "name_es": "Huevos De Mimosa Orgánicos",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-45y6lnvd0",
+                    "name": "Falafels Maison",
+                    "price": "8.50",
+                    "imageUrl": "images\/menu\/falafels_maison.png",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Homemade Falafels",
+                    "name_es": "Falafels caseros",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-r2y6zg62z",
+                    "name": "Briques de Chèvre",
+                    "price": "9.50",
+                    "imageUrl": "images\/menu\/briques_de_chevre.png",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Goat Bricks",
+                    "name_es": "Ladrillos de cabra",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-dux317orm",
+                    "name": "Accras de Morue",
+                    "price": "9.50",
+                    "imageUrl": "images\/menu\/accras_de_morue.png",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Cod accras",
+                    "name_es": "Bacalao Accras",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-qqvshu9e4",
+                    "name": "Planche de Charcuterie",
+                    "price": "12.00",
+                    "imageUrl": "images\/menu\/planche_charcuterie.png",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Charcuterie board",
+                    "name_es": "tabla de embutidos",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766245264332-c99r1gl60",
+                    "name": "new meal",
+                    "price": "18.15",
+                    "description": "",
+                    "imageUrl": "images\/menu\/menu_6946c395be144_1766245269.jpg",
+                    "note": ""
+                }
+            ],
+            "title_en": "Starters",
+            "title_es": "Entrantes"
+        },
+        {
+            "id": "mains-viandes",
+            "title": "Viandes",
+            "items": [
+                {
+                    "id": "item-1766238269788-uw0n2nb3u",
                     "name": "Confit de Canard",
                     "price": "19.50",
-                    "imageUrl": "images/menu/confit_de_canard.png",
+                    "imageUrl": "images\/menu\/confit_de_canard.png",
                     "description": "",
-                    "note": ""
+                    "note": "",
+                    "name_en": "Duck Confit",
+                    "name_es": "Confit de pato",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
                 },
                 {
-                    "id": "item-1766232273895-6adiayt3m",
+                    "id": "item-1766238269788-tsakjlnwg",
                     "name": "Magret de Canard",
                     "price": "19.50",
-                    "imageUrl": "images/menu/magret_de_canard.png",
+                    "imageUrl": "images\/menu\/magret_de_canard.png",
                     "description": "",
-                    "note": ""
+                    "note": "",
+                    "name_en": "Duck breast",
+                    "name_es": "pechuga de pato",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
                 },
                 {
-                    "id": "item-1766232273895-jb4a2tc5w",
+                    "id": "item-1766238269788-g3l6w9zb4",
                     "name": "Andouillette",
                     "price": "17.50",
-                    "imageUrl": "images/menu/andouillette.png",
+                    "imageUrl": "images\/menu\/andouillette.png",
                     "description": "",
-                    "note": ""
+                    "note": "",
+                    "name_en": "Andouillette",
+                    "name_es": "Andouillette",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
                 },
                 {
-                    "id": "item-1766232273895-40lvx7ggf",
+                    "id": "item-1766238269788-xic6017td",
                     "name": "Faux-Filet",
                     "price": "19.50",
-                    "imageUrl": "images/menu/faux_filet.png",
+                    "imageUrl": "images\/menu\/faux_filet.png",
                     "description": "",
-                    "note": ""
+                    "note": "",
+                    "name_en": "Ribeye",
+                    "name_es": "chuletón",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
                 }
             ],
-            "burgers": [
+            "title_en": "Meats",
+            "title_es": "carnes"
+        },
+        {
+            "id": "mains-burgers",
+            "title": "Burgers",
+            "items": [
                 {
-                    "id": "item-1766232273895-rmxnx1q5c",
+                    "id": "item-1766238269788-dozc7bb6x",
                     "name": "Buns Classique",
                     "price": "17.50",
-                    "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1568901346375-23c9450c58cd?w=400",
                     "description": "",
-                    "note": ""
+                    "note": "",
+                    "name_en": "Classic Buns",
+                    "name_es": "Bollos Clásicos",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
                 },
                 {
-                    "id": "item-1766232273895-nakx1nbwu",
+                    "id": "item-1766238269788-c84fpl81f",
                     "name": "Burger BBQ",
                     "price": "18.50",
-                    "imageUrl": "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1553979459-d2229ba7433b?w=400",
                     "description": "",
-                    "note": ""
+                    "note": "",
+                    "name_en": "BBQ Burger",
+                    "name_es": "hamburguesa barbacoa",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
                 },
                 {
-                    "id": "item-1766232273895-c69tvo268",
+                    "id": "item-1766238269788-puw1t4lkb",
                     "name": "Burger Poulet",
                     "price": "17.50",
-                    "imageUrl": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=400",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1606755962773-d324e0a13086?w=400",
                     "description": "",
-                    "note": ""
+                    "note": "",
+                    "name_en": "Chicken Burger",
+                    "name_es": "hamburguesa de pollo",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
                 }
             ],
-            "vegetarien": [
+            "title_en": "Burgers",
+            "title_es": "hamburguesas"
+        },
+        {
+            "id": "mains-vegetarien",
+            "title": "Végétarien",
+            "items": [
                 {
-                    "id": "item-1766232273895-8vy318yk8",
+                    "id": "item-1766238269788-hgj2gnecg",
                     "name": "Lasagnes Veggie",
                     "price": "17.50",
-                    "imageUrl": "images/menu/lasagnes_veggie.png",
+                    "imageUrl": "images\/menu\/lasagnes_veggie.png",
                     "description": "",
-                    "note": ""
+                    "note": "",
+                    "name_en": "Veggie Lasagna",
+                    "name_es": "Lasaña Vegetal",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
                 },
                 {
-                    "id": "item-1766232273895-sn7jvib6h",
+                    "id": "item-1766238269788-ylayy1wqh",
                     "name": "Ravioles du Dauphiné",
                     "price": "17.50",
-                    "imageUrl": "images/menu/ravioles_dauphine.png",
+                    "imageUrl": "images\/menu\/ravioles_dauphine.png",
                     "description": "",
-                    "note": ""
+                    "note": "",
+                    "name_en": "Dauphiné ravioli",
+                    "name_es": "Ravioles delfinados",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
                 }
-            ]
+            ],
+            "title_en": "Vegetarian",
+            "title_es": "Vegetariano"
         },
-        "salads": [
+        {
+            "id": "salads",
+            "title": "Salades",
+            "items": [
+                {
+                    "id": "item-1766238269788-ysxhjj7de",
+                    "name": "Salade César",
+                    "price": "16.50",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1546793665-c74683f339c1?w=400",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Caesar salad",
+                    "name_es": "ensalada Cesar",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-vly85gkl3",
+                    "name": "Salade du Berger",
+                    "price": "17.50",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1512621776951-a57141f2eefd?w=400",
+                    "description": "Chèvre chaud",
+                    "note": "",
+                    "name_en": "Shepherd&amp;amp;#039;s Salad",
+                    "name_es": "Ensalada del pastor",
+                    "description_en": "Hot goat",
+                    "description_es": "cabra caliente",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-1zf60o32x",
+                    "name": "Salade Farfalle",
+                    "price": "18.00",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1505253716362-afaea1d3d1af?w=400",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Farfalle Salad",
+                    "name_es": "Ensalada Farfalle",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                }
+            ],
+            "title_en": "Salads",
+            "title_es": "Ensaladas"
+        },
+        {
+            "id": "tartares",
+            "title": "Tartares",
+            "items": [
+                {
+                    "id": "item-1766238269788-ihan60rr4",
+                    "name": "Tartare Traditionnel",
+                    "price": "18.50",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1544025162-d76694265947?w=400",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Traditional Tartare",
+                    "name_es": "Tartar Tradicional",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-9z7a0jgk0",
+                    "name": "Tartare Italien",
+                    "price": "19.50",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1529042410759-befb1204b468?w=400",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Italian Tartar",
+                    "name_es": "Tartar italiano",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-2s8ga7dor",
+                    "name": "Tartare Thaï",
+                    "price": "19.50",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1432139555190-58524dae6a55?w=400",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Thai tartare",
+                    "name_es": "tartar tailandés",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                }
+            ],
+            "title_en": "Tartars",
+            "title_es": "tártaros"
+        },
+        {
+            "id": "fish",
+            "title": "Poissons",
+            "items": [
+                {
+                    "id": "item-1766238269788-2dbekboyq",
+                    "name": "Bar Frais",
+                    "price": "22.50",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1519708227418-c8fd9a32b7a2?w=400",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Fresh Bar",
+                    "name_es": "barra fresca",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-xr7jp2hve",
+                    "name": "Tartare de Daurade",
+                    "price": "21.00",
+                    "imageUrl": "images\/menu\/tartare_daurade.png",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Sea bream tartare",
+                    "name_es": "Tartar de dorada",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-e6agt5cvx",
+                    "name": "Pavé de Saumon",
+                    "price": "21.00",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1467003909585-2f8a72700288?w=400",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Salmon steak",
+                    "name_es": "filete de salmón",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                }
+            ],
+            "title_en": "Pisces",
+            "title_es": "Piscis"
+        },
+        {
+            "id": "desserts",
+            "title": "Desserts",
+            "items": [
+                {
+                    "id": "item-1766238269788-qxtm1u5rm",
+                    "name": "Tiramisu",
+                    "price": "9.00",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1571877227200-a0d98ea607e9?w=400",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Tiramisu",
+                    "name_es": "Tiramisú",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-hfmwyjq9z",
+                    "name": "Brioche Perdue",
+                    "price": "9.00",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1484723091739-30a097e8f929?w=400",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Lost Brioche",
+                    "name_es": "Brioche perdido",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-dglzhobbz",
+                    "name": "Cheesecake",
+                    "price": "9.00",
+                    "imageUrl": "images\/menu\/cheesecake.png",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Cheesecake",
+                    "name_es": "Tarta de queso",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-51f1l84yh",
+                    "name": "Moelleux au Chocolat",
+                    "price": "9.00",
+                    "imageUrl": "images\/menu\/moelleux_chocolat.png",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Chocolate Cake",
+                    "name_es": "Pastel de chocolate",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-twakkwz6b",
+                    "name": "Café Gourmand",
+                    "price": "11.00",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1511920170033-f8396924c348?w=400",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Gourmet Coffee",
+                    "name_es": "Café Gourmet",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                },
+                {
+                    "id": "item-1766238269788-p7gtiut85",
+                    "name": "Champagne Gourmand",
+                    "price": "16.00",
+                    "imageUrl": "https:\/\/images.unsplash.com\/photo-1470337458703-46ad1756a187?w=400",
+                    "description": "",
+                    "note": "",
+                    "name_en": "Gourmet Champagne",
+                    "name_es": "Champán gourmet",
+                    "description_en": "",
+                    "description_es": "",
+                    "note_en": "",
+                    "note_es": ""
+                }
+            ],
+            "title_en": "Desserts",
+            "title_es": "Postres"
+        }
+    ],
+    "services": {
+        "title": "Services &amp;amp;amp; Équipements",
+        "items": [
             {
-                "id": "item-1766232273895-w76j0reuj",
-                "name": "Salade César",
-                "price": "16.50",
-                "imageUrl": "https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400",
-                "description": "",
-                "note": ""
+                "id": "service-terrace",
+                "name": "Terrasse",
+                "icon": "fa-solid fa-umbrella-beach",
+                "active": "1",
+                "name_en": "Terrace",
+                "name_es": "Terraza"
             },
             {
-                "id": "item-1766232273895-s6kaspgbm",
-                "name": "Salade du Berger",
-                "price": "17.50",
-                "imageUrl": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400",
-                "description": "Chèvre chaud",
-                "note": ""
+                "id": "service-ac",
+                "name": "Climatisation",
+                "icon": "fa-solid fa-snowflake",
+                "active": "1",
+                "name_en": "Air conditioning",
+                "name_es": "Aire acondicionado"
             },
             {
-                "id": "item-1766232273895-dwxuwenz3",
-                "name": "Salade Farfalle",
-                "price": "18.00",
-                "imageUrl": "https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=400",
-                "description": "",
-                "note": ""
+                "id": "service-takeaway",
+                "name": "À emporter",
+                "icon": "fa-solid fa-bag-shopping",
+                "active": "1",
+                "name_en": "Take away",
+                "name_es": "Llevar"
+            },
+            {
+                "id": "service-wifi",
+                "name": "Wi-Fi",
+                "icon": "fa-solid fa-wifi",
+                "active": "1",
+                "name_en": "Wi-Fi",
+                "name_es": "wifi"
+            },
+            {
+                "id": "service-pets",
+                "name": "Animaux acceptés",
+                "icon": "fa-solid fa-paw",
+                "active": "1",
+                "name_en": "Pets allowed",
+                "name_es": "Se admiten mascotas"
+            },
+            {
+                "id": "service-accessible",
+                "name": "Accessible PMR",
+                "icon": "fa-solid fa-wheelchair",
+                "active": "1",
+                "name_en": "Accessible for disabled people",
+                "name_es": "Accesible para personas discapacitadas."
+            },
+            {
+                "id": "service-parking",
+                "name": "Parking",
+                "icon": "fa-solid fa-car",
+                "active": "",
+                "name_en": "Parking",
+                "name_es": "Aparcamiento"
+            },
+            {
+                "id": "service-vegetarian",
+                "name": "Options Végétariennes",
+                "icon": "fa-solid fa-carrot",
+                "active": "",
+                "name_en": "Vegetarian Options",
+                "name_es": "Opciones vegetarianas"
             }
         ],
-        "tartares": [
-            {
-                "id": "item-1766232273895-dkknipumn",
-                "name": "Tartare Traditionnel",
-                "price": "18.50",
-                "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?w=400",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-0am5x15lz",
-                "name": "Tartare Italien",
-                "price": "19.50",
-                "imageUrl": "https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-y6yng2zpt",
-                "name": "Tartare Thaï",
-                "price": "19.50",
-                "imageUrl": "https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=400",
-                "description": "",
-                "note": ""
-            }
-        ],
-        "fish": [
-            {
-                "id": "item-1766232273895-vfpbh981a",
-                "name": "Bar Frais",
-                "price": "22.50",
-                "imageUrl": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-ioq1o514l",
-                "name": "Tartare de Daurade",
-                "price": "21.00",
-                "imageUrl": "images/menu/tartare_daurade.png",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-oktnric07",
-                "name": "Pavé de Saumon",
-                "price": "21.00",
-                "imageUrl": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400",
-                "description": "",
-                "note": ""
-            }
-        ],
-        "desserts": [
-            {
-                "id": "item-1766232273895-v3w7z44rk",
-                "name": "Tiramisu",
-                "price": "9.00",
-                "imageUrl": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-ksutsscaa",
-                "name": "Brioche Perdue",
-                "price": "9.00",
-                "imageUrl": "https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-9vhm8hoec",
-                "name": "Cheesecake",
-                "price": "9.00",
-                "imageUrl": "images/menu/cheesecake.png",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-2s933h3p8",
-                "name": "Moelleux au Chocolat",
-                "price": "9.00",
-                "imageUrl": "images/menu/moelleux_chocolat.png",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-o59jmm4g0",
-                "name": "Café Gourmand",
-                "price": "11.00",
-                "imageUrl": "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400",
-                "description": "",
-                "note": ""
-            },
-            {
-                "id": "item-1766232273895-tahr9ibx8",
-                "name": "Champagne Gourmand",
-                "price": "16.00",
-                "imageUrl": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=400",
-                "description": "",
-                "note": ""
-            }
-        ]
+        "title_en": "Services & Equipment",
+        "title_es": "Servicios y Equipo"
     },
     "hours": {
         "monday": {
@@ -318,7 +654,7 @@
             "additional": "En face de la Mairie, Place de la République",
             "city": "78300 POISSY",
             "country": "France",
-            "googleMapsUrl": "https://www.google.com/maps/search/?api=1&amp;amp;amp;amp;query=18+Rue+du+8+Mai+1945,+78300+Poissy,+France"
+            "googleMapsUrl": "https:\/\/www.google.com\/maps\/search\/?api=1&amp;query=18+Rue+du+8+Mai+1945,+78300+Poissy,+France"
         },
         "phone": {
             "main": "+33 1 39 19 59 03",

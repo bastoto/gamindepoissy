@@ -4,8 +4,8 @@
  * Handles image uploads for menu items
  */
 
-// Start session and check authentication
-session_start();
+// Include config to use same session settings
+require_once 'config.php';
 
 // Check if user is logged in
 if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {

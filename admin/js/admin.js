@@ -238,48 +238,407 @@ async function loadContent() {
             contentData = result.data;
             populateForm();
         } else {
-            showError('Failed to load content');
+            showError('API Error: ' + (result.message || 'Unknown error'));
         }
     } catch (error) {
-        showError('Failed to load content');
+        console.error('Load content error:', error);
+        showError('Failed to load content: ' + error.message);
     } finally {
         showLoading(false);
     }
 }
 
+// Helper to decode HTML entities
+function decodeHtml(html) {
+    if (!html) return '';
+    const txt = document.createElement("textarea");
+    txt.innerHTML = html;
+    return txt.value;
+}
+
 // Populate form with content
 function populateForm() {
-    // About section
-    document.getElementById('about-title').value = contentData.about.title;
-    document.getElementById('about-desc1').value = contentData.about.description;
-    document.getElementById('about-desc2').value = contentData.about.description2;
+    // Languages
+    if (contentData.settings && contentData.settings.languages) {
+        // Reset first
+        document.querySelectorAll('input[id^="lang-"]').forEach(cb => {
+            if (cb.value !== 'fr') cb.checked = false; // Keep FR checked
+        });
 
-    // Menu sections
-    renderMenuItems('specials', contentData.menu.specials);
-    renderMenuItems('starters', contentData.menu.starters);
-    renderMenuItems('mains-viandes', contentData.menu.mains.viandes);
-    renderMenuItems('mains-burgers', contentData.menu.mains.burgers);
-    renderMenuItems('mains-vegetarien', contentData.menu.mains.vegetarien);
-    renderMenuItems('salads', contentData.menu.salads);
-    renderMenuItems('tartares', contentData.menu.tartares);
-    renderMenuItems('fish', contentData.menu.fish);
-    renderMenuItems('desserts', contentData.menu.desserts);
+        contentData.settings.languages.forEach(lang => {
+            const cb = document.getElementById('lang-' + lang);
+            if (cb) cb.checked = true;
+        });
+    }
+
+    // About section
+    document.getElementById('about-title').value = decodeHtml(contentData.about.title);
+    document.getElementById('about-desc1').value = decodeHtml(contentData.about.description);
+    document.getElementById('about-desc2').value = decodeHtml(contentData.about.description2);
+
+    // Menu sections - Dynamic
+    renderMenuSections();
 
     // Hours
     renderHours();
 
     // Contact
-    document.getElementById('contact-street').value = contentData.contact.address.street;
-    document.getElementById('contact-additional').value = contentData.contact.address.additional;
-    document.getElementById('contact-city').value = contentData.contact.address.city;
-    document.getElementById('contact-country').value = contentData.contact.address.country;
-    document.getElementById('contact-phone-main').value = contentData.contact.phone.main;
-    document.getElementById('contact-phone-mobile').value = contentData.contact.phone.mobile;
-    document.getElementById('contact-email').value = contentData.contact.email;
-    document.getElementById('contact-google-maps').value = contentData.contact.address.googleMapsUrl || '';
+    document.getElementById('contact-street').value = decodeHtml(contentData.contact.address.street);
+    document.getElementById('contact-additional').value = decodeHtml(contentData.contact.address.additional);
+    document.getElementById('contact-city').value = decodeHtml(contentData.contact.address.city);
+    document.getElementById('contact-country').value = decodeHtml(contentData.contact.address.country);
+    document.getElementById('contact-phone-main').value = decodeHtml(contentData.contact.phone.main);
+    document.getElementById('contact-phone-mobile').value = decodeHtml(contentData.contact.phone.mobile);
+    document.getElementById('contact-email').value = decodeHtml(contentData.contact.email);
+    document.getElementById('contact-google-maps').value = decodeHtml(contentData.contact.address.googleMapsUrl || '');
+
+    // Services
+    // Support both array (legacy/fallback) and object (new)
+    if (Array.isArray(contentData.services)) {
+        // Migration on the fly if needed, or just guard
+        renderServices(contentData.services);
+    } else if (contentData.services && contentData.services.items) {
+        renderServices(contentData.services.items);
+    }
 
     // Update map preview
     updateMapPreview();
+}
+
+// ===================================
+// DYNAMIC MENU MANAGEMENT
+// ===================================
+
+function renderMenuSections() {
+    const container = document.getElementById('menu-editor-container');
+    if (!container) {
+        console.warn('menu-editor-container not found');
+        return;
+    }
+
+    container.innerHTML = '';
+
+    // Add "Add Section" button at the top
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'w-full py-4 mb-8 bg-zinc-900 border-2 border-dashed border-zinc-800 rounded-xl text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all flex items-center justify-center gap-2 group';
+    addBtn.onclick = addMenuSection;
+    addBtn.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-zinc-800 group-hover:bg-emerald-500/20 flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-plus text-sm"></i>
+        </div>
+        <span class="font-medium">Ajouter une nouvelle section</span>
+    `;
+    container.appendChild(addBtn);
+
+    if (Array.isArray(contentData.menu)) {
+        contentData.menu.forEach((section, index) => {
+            renderMenuSection(container, section, index);
+        });
+    }
+}
+
+function renderMenuSection(container, section, sectionIndex) {
+    const sectionEl = document.createElement('div');
+    sectionEl.className = 'bg-zinc-900 rounded-xl p-6 border border-zinc-800 mb-8 relative group';
+    sectionEl.dataset.sectionIndex = sectionIndex;
+
+    // Header with Title Input and Remove Button
+    const header = document.createElement('div');
+    header.className = 'flex items-center justify-between gap-4 mb-6 border-b border-zinc-800 pb-4';
+
+    header.innerHTML = `
+        <div class="flex-1 flex gap-4 items-center">
+            <div class="w-10 h-10 rounded-lg bg-zinc-800 flex items-center justify-center text-zinc-500 font-bold border border-zinc-700">
+                ${sectionIndex + 1}
+            </div>
+            <div class="flex-1">
+                <label class="block text-xs text-zinc-500 mb-1 uppercase tracking-wider">Titre de la section</label>
+                <input type="text" 
+                    value="${decodeHtml(section.title || '')}" 
+                    onchange="updateSectionTitle(${sectionIndex}, this.value)"
+                    class="w-full bg-transparent border-0 text-xl font-heading text-accent p-0 focus:ring-0 placeholder-zinc-700" 
+                    placeholder="Nom de la section (ex: Entrées)">
+            </div>
+        </div>
+        <button type="button" onclick="removeMenuSection(${sectionIndex})" 
+            class="w-8 h-8 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100" 
+            title="Supprimer la section">
+            <i class="fa-solid fa-trash-can text-sm"></i>
+        </button>
+    `;
+
+    // Items Container
+    const itemsContainer = document.createElement('div');
+    itemsContainer.className = 'space-y-4';
+    itemsContainer.id = `menu-section-${sectionIndex}-items`;
+
+    // Render items within this section
+    renderItemsForSection(itemsContainer, section.items, sectionIndex);
+
+    // Add Item Button
+    const addItemBtn = document.createElement('button');
+    addItemBtn.type = 'button';
+    addItemBtn.className = 'w-full py-3 mt-4 bg-zinc-950 border border-zinc-800 rounded-lg text-zinc-400 text-sm hover:text-emerald-400 hover:border-emerald-500/30 transition-all flex items-center justify-center gap-2';
+    addItemBtn.onclick = () => addMenuItemToSection(sectionIndex);
+    addItemBtn.innerHTML = `
+        <i class="fa-solid fa-plus text-xs"></i>
+        <span>Ajouter un plat</span>
+    `;
+
+    sectionEl.appendChild(header);
+    sectionEl.appendChild(itemsContainer);
+    sectionEl.appendChild(addItemBtn);
+    container.appendChild(sectionEl);
+}
+
+function updateSectionTitle(index, newTitle) {
+    if (contentData.menu && contentData.menu[index]) {
+        contentData.menu[index].title = newTitle;
+    }
+}
+
+function addMenuSection() {
+    if (!contentData.menu) contentData.menu = [];
+    contentData.menu.push({
+        id: `section-${Date.now()}`,
+        title: "Nouvelle Section",
+        items: []
+    });
+    renderMenuSections();
+}
+
+function removeMenuSection(index) {
+    if (confirm('Êtes-vous sûr de vouloir supprimer cette section et tous ses plats ?')) {
+        contentData.menu.splice(index, 1);
+        renderMenuSections();
+    }
+}
+
+function renderItemsForSection(container, items, sectionIndex) {
+    container.innerHTML = '';
+    if (!items || items.length === 0) return;
+
+    items.forEach((item, itemIndex) => {
+        const itemEl = createMenuItemElement(item, sectionIndex, itemIndex);
+        container.appendChild(itemEl);
+    });
+}
+
+function addMenuItemToSection(sectionIndex) {
+    if (!contentData.menu[sectionIndex].items) contentData.menu[sectionIndex].items = [];
+
+    contentData.menu[sectionIndex].items.push({
+        id: `item-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+        name: "",
+        price: "",
+        description: "",
+        imageUrl: "",
+        note: ""
+    });
+
+    const container = document.getElementById(`menu-section-${sectionIndex}-items`);
+    if (container) {
+        renderItemsForSection(container, contentData.menu[sectionIndex].items, sectionIndex);
+    } else {
+        renderMenuSections();
+    }
+}
+
+function removeMenuItemFromSection(sectionIndex, itemIndex) {
+    if (confirm('Supprimer ce plat ?')) {
+        contentData.menu[sectionIndex].items.splice(itemIndex, 1);
+        const container = document.getElementById(`menu-section-${sectionIndex}-items`);
+        if (container) {
+            renderItemsForSection(container, contentData.menu[sectionIndex].items, sectionIndex);
+        } else {
+            renderMenuSections();
+        }
+    }
+}
+
+function createMenuItemElement(item, sectionIndex, itemIndex) {
+    const div = document.createElement('div');
+    div.className = 'bg-zinc-950 p-4 rounded-lg border border-zinc-800 hover:border-zinc-700 transition-colors';
+
+    // Helper to get display URL (add ../ for relative paths since we're in /admin/)
+    const getDisplayUrl = (url) => {
+        if (!url) return 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj48cmVjdCB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiMzMzMiLz48L3N2Zz4=';
+        if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) return url;
+        return '../' + url;
+    };
+
+    const displayImageUrl = getDisplayUrl(item.imageUrl);
+    const imageInputId = `img-${sectionIndex}-${itemIndex}-${Date.now()}`;
+    const fileInputId = `file-${sectionIndex}-${itemIndex}-${Date.now()}`;
+
+    // Only show external URLs in the "external URL" field - local paths are hidden (managed by upload)
+    const isExternalUrl = (url) => url && (url.startsWith('http://') || url.startsWith('https://'));
+    const externalUrlValue = isExternalUrl(item.imageUrl) ? item.imageUrl : '';
+
+    div.innerHTML = `
+        <!-- Mobile: vertical layout, Desktop: horizontal -->
+        <div class="flex flex-col md:flex-row gap-4">
+            <!-- Image & Upload - centered on mobile -->
+            <div class="flex md:block gap-4 items-start">
+                <div class="w-20 h-20 md:w-24 md:h-24 rounded-lg bg-zinc-900 overflow-hidden border border-zinc-700 flex-shrink-0" id="preview-${imageInputId}">
+                    <img src="${displayImageUrl}" 
+                         class="w-full h-full object-cover ${!item.imageUrl ? 'opacity-30' : ''}"
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj48cmVjdCB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiMzMzMiLz48L3N2Zz4='">
+                </div>
+                <div class="flex flex-col gap-2 mt-2">
+                    <label for="${fileInputId}" class="flex items-center justify-center gap-1.5 px-3 py-2 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg cursor-pointer transition-colors">
+                        <i class="fa-solid fa-upload text-xs text-zinc-400"></i>
+                        <span class="text-xs text-zinc-300">Upload</span>
+                    </label>
+                    <button type="button" onclick="removeMenuItemFromSection(${sectionIndex}, ${itemIndex})" 
+                            class="flex md:hidden items-center justify-center gap-1.5 px-3 py-2 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white border border-red-500/30 rounded-lg transition-all">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                        <span class="text-xs">Supprimer</span>
+                    </button>
+                </div>
+                <input type="file" id="${fileInputId}" accept="image/*" class="hidden" 
+                       onchange="handleImageUpload(this, ${sectionIndex}, ${itemIndex}, '${imageInputId}')">
+            </div>
+
+            <!-- Content Fields - full width -->
+            <div class="flex-1 space-y-3">
+                <!-- Name and Price side by side -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="flex-1">
+                        <label class="block text-xs text-zinc-500 mb-1">Nom du plat</label>
+                        <input type="text" value="${decodeHtml(item.name || '')}"
+                               onchange="updateMenuItemProperty(${sectionIndex}, ${itemIndex}, 'name', this.value)"
+                               class="w-full px-3 py-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder-zinc-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors text-base"
+                               placeholder="Ex: Confit de Canard">
+                    </div>
+                    <div class="w-full sm:w-28">
+                        <label class="block text-xs text-zinc-500 mb-1">Prix (€)</label>
+                        <input type="text" value="${item.price || ''}"
+                               onchange="updateMenuItemProperty(${sectionIndex}, ${itemIndex}, 'price', this.value)"
+                               class="w-full px-3 py-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-accent font-bold sm:text-right placeholder-zinc-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors text-base"
+                               placeholder="19.50">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-zinc-500 mb-1">Description</label>
+                    <input type="text" value="${decodeHtml(item.description || '')}"
+                           onchange="updateMenuItemProperty(${sectionIndex}, ${itemIndex}, 'description', this.value)"
+                           class="w-full px-3 py-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-zinc-300 placeholder-zinc-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors text-base"
+                           placeholder="Description du plat...">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-zinc-500 mb-1">URL externe de l'image (optionnel)</label>
+                    <input type="text" id="${imageInputId}" value="${decodeHtml(externalUrlValue)}"
+                           oninput="updateExternalImageUrl(${sectionIndex}, ${itemIndex}, this.value, '${imageInputId}')"
+                           class="w-full px-3 py-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-zinc-400 placeholder-zinc-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors text-sm font-mono"
+                           placeholder="https://example.com/image.jpg">
+                </div>
+            </div>
+
+            <!-- Delete Button - desktop only (mobile button is next to upload) -->
+            <div class="hidden md:flex flex-shrink-0">
+                <button type="button" onclick="removeMenuItemFromSection(${sectionIndex}, ${itemIndex})" 
+                        class="w-8 h-8 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white flex items-center justify-center transition-all"
+                        title="Supprimer ce plat">
+                    <i class="fa-solid fa-trash-can text-sm"></i>
+                </button>
+            </div>
+        </div>
+    `;
+
+    return div;
+}
+
+// Handle image upload
+async function handleImageUpload(input, sectionIndex, itemIndex, imageInputId) {
+    const file = input.files[0];
+    if (!file) return;
+
+    const previewContainer = document.getElementById('preview-' + imageInputId);
+    if (previewContainer) {
+        previewContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-zinc-400 text-xs">Uploading...</div>';
+    }
+
+    try {
+        const formData = new FormData();
+        formData.append('image', file);
+
+        const response = await fetch('upload.php', {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            // Update the data
+            updateMenuItemProperty(sectionIndex, itemIndex, 'imageUrl', result.imageUrl);
+            // Update the URL input
+            const urlInput = document.getElementById(imageInputId);
+            if (urlInput) urlInput.value = result.imageUrl;
+            // Update preview
+            if (previewContainer) {
+                previewContainer.innerHTML = `<img src="../${result.imageUrl}" class="w-full h-full object-cover">`;
+            }
+            showToast('Image uploadée avec succès!');
+        } else {
+            showError('Erreur: ' + (result.error || 'Upload failed'));
+            // Re-render section to fix preview
+            renderMenuSections();
+        }
+    } catch (error) {
+        console.error('Upload error:', error);
+        showError('Erreur lors de l\'upload: ' + error.message);
+        renderMenuSections();
+    }
+
+    input.value = '';
+}
+
+// Update image preview when URL changes
+function updateImagePreview(imageInputId) {
+    const urlInput = document.getElementById(imageInputId);
+    const previewContainer = document.getElementById('preview-' + imageInputId);
+    if (!urlInput || !previewContainer) return;
+
+    const url = urlInput.value;
+    let displayUrl = url;
+    if (url && !url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('data:')) {
+        displayUrl = '../' + url;
+    }
+
+    if (url) {
+        previewContainer.innerHTML = `<img src="${displayUrl}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex items-center justify-center text-red-400 text-xs\\'>Invalid</div>'">`;
+    }
+}
+
+// Update menu item property in contentData
+function updateMenuItemProperty(sectionIndex, itemIndex, property, value) {
+    if (contentData.menu[sectionIndex] && contentData.menu[sectionIndex].items[itemIndex]) {
+        contentData.menu[sectionIndex].items[itemIndex][property] = value;
+    }
+}
+
+// Update external image URL - preserves local paths if field is cleared
+function updateExternalImageUrl(sectionIndex, itemIndex, newValue, imageInputId) {
+    if (!contentData.menu[sectionIndex] || !contentData.menu[sectionIndex].items[itemIndex]) return;
+
+    const currentUrl = contentData.menu[sectionIndex].items[itemIndex].imageUrl || '';
+    const isCurrentLocal = currentUrl && !currentUrl.startsWith('http://') && !currentUrl.startsWith('https://');
+
+    // If new value is empty and we have a local path, keep the local path
+    if (!newValue.trim() && isCurrentLocal) {
+        // Don't update - preserve local path
+        updateImagePreview(imageInputId);
+        return;
+    }
+
+    // Otherwise update with the new external URL (or empty if no local backup)
+    contentData.menu[sectionIndex].items[itemIndex].imageUrl = newValue;
+    updateImagePreview(imageInputId);
 }
 
 // Update map preview based on address fields
@@ -311,209 +670,11 @@ function updateMapPreview() {
     }
 }
 
-// Render menu items
-function renderMenuItems(category, items) {
-    const container = document.getElementById(`menu-${category}`);
-    container.innerHTML = '';
-
-    items.forEach((item, index) => {
-        const itemEl = createMenuItemElement(category, item, index);
-        container.appendChild(itemEl);
-    });
-}
-
-// Create menu item element
-function createMenuItemElement(category, item, index) {
-    const div = document.createElement('div');
-    div.className = 'bg-zinc-800 p-4 rounded-lg border border-zinc-700 hover:border-zinc-600 transition-all menu-item-draggable';
-    div.draggable = true;
-    div.dataset.category = category;
-    div.dataset.index = index;
-
-    const imagePreviewId = `preview-${category}-${index}-${Date.now()}`;
-    const imageInputId = `img-input-${category}-${index}-${Date.now()}`;
-
-    div.innerHTML = `
-        <div class="flex flex-col sm:flex-row gap-4 mb-3">
-            <div class="flex-shrink-0 flex sm:flex-col items-center gap-3 sm:gap-2">
-                <div class="drag-handle cursor-grab active:cursor-grabbing p-2 bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-all" title="Drag to reorder">
-                    <svg class="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
-                    </svg>
-                </div>
-                <div class="text-xs font-medium text-zinc-400 sm:hidden">Image</div>
-                <div id="${imagePreviewId}" class="w-16 h-16 sm:w-24 sm:h-24 bg-zinc-900 border border-zinc-700 rounded-lg overflow-hidden flex items-center justify-center">
-                    ${item.imageUrl ?
-            `<img src="${item.imageUrl.startsWith('http') ? item.imageUrl : '../' + item.imageUrl}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-zinc-600 text-xs\\'>No image</span>'">` :
-            '<span class="text-zinc-600 text-xs">No image</span>'
-        }
-                </div>
-                <label class="hidden sm:block text-xs font-medium text-zinc-400 mb-1">Image</label>
-            </div>
-            <div class="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div>
-                    <label class="block text-xs font-medium text-zinc-400 mb-1">Name *</label>
-                    <input type="text" placeholder="e.g., Steak Frites" value="${item.name}" data-field="name"
-                           class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-zinc-400 mb-1">Price (€) *</label>
-                    <input type="text" placeholder="e.g., 19.50" value="${item.price}" data-field="price"
-                           class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-zinc-400 mb-1">Image URL</label>
-                    <input type="text" id="${imageInputId}" placeholder="https://..." value="${item.imageUrl || ''}" data-field="imageUrl"
-                           class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-zinc-400 mb-1">Or Upload</label>
-                    <div class="flex gap-2">
-                        <input type="file" id="file-${imageInputId}" accept="image/*" class="hidden">
-                        <button type="button" onclick="document.getElementById('file-${imageInputId}').click()" 
-                                class="flex-1 px-3 py-2 bg-zinc-700 hover:bg-zinc-600 border border-zinc-600 rounded-lg text-white text-sm transition-all flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                            </svg>
-                            Upload
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
-            <div>
-                <label class="block text-xs font-medium text-zinc-400 mb-1">Description</label>
-                <input type="text" placeholder="e.g., Served with seasonal vegetables" value="${item.description || ''}" data-field="description"
-                       class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
-            </div>
-            <div>
-                <label class="block text-xs font-medium text-zinc-400 mb-1">Note</label>
-                <input type="text" placeholder="e.g., Chef's special" value="${item.note || ''}" data-field="note"
-                       class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
-            </div>
-        </div>
-        <button onclick="removeMenuItem('${category}', ${index})" 
-                class="bg-red-500 hover:bg-red-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm flex items-center gap-2 w-full justify-center sm:w-auto">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-            </svg>
-            Remove
-        </button>
-    `;
-
-    // Add event listener for image URL input after element is added to DOM
-    setTimeout(() => {
-        const imageInput = document.getElementById(imageInputId);
-        const imagePreview = document.getElementById(imagePreviewId);
-        const fileInput = document.getElementById(`file-${imageInputId}`);
-
-        if (imageInput && imagePreview) {
-            imageInput.addEventListener('input', (e) => {
-                const url = e.target.value.trim();
-                if (url) {
-                    const displayUrl = url.startsWith('http') ? url : '../' + url;
-                    imagePreview.innerHTML = `<img src="${displayUrl}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-zinc-600 text-xs\\'>Invalid URL</span>'">`;
-                } else {
-                    imagePreview.innerHTML = '<span class="text-zinc-600 text-xs">No image</span>';
-                }
-            });
-        }
-
-        // File upload handler
-        if (fileInput && imageInput && imagePreview) {
-            fileInput.addEventListener('change', async (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-
-                // Show loading state
-                imagePreview.innerHTML = '<span class="text-zinc-400 text-xs">Uploading...</span>';
-
-                try {
-                    const formData = new FormData();
-                    formData.append('image', file);
-
-                    const response = await fetch('upload.php', {
-                        method: 'POST',
-                        body: formData
-                    });
-
-                    const result = await response.json();
-
-                    if (result.success) {
-                        // Update URL input with new image path
-                        imageInput.value = result.imageUrl;
-                        // Update preview
-                        imagePreview.innerHTML = `<img src="../${result.imageUrl}" alt="Preview" class="w-full h-full object-cover">`;
-                        showToast('Image uploaded successfully!');
-                    } else {
-                        imagePreview.innerHTML = '<span class="text-red-400 text-xs">Upload failed</span>';
-                        customAlert('Upload failed: ' + result.error);
-                    }
-                } catch (error) {
-                    console.error('Upload error:', error);
-                    imagePreview.innerHTML = '<span class="text-red-400 text-xs">Upload error</span>';
-                    customAlert('Upload failed: ' + error.message);
-                }
-
-                // Reset file input
-                fileInput.value = '';
-            });
-        }
-    }, 0);
-
-    return div;
-}
-
-// Add menu item
-window.addMenuItem = function (category) {
-    const newItem = {
-        id: 'new-' + Date.now(),
-        name: '',
-        price: '',
-        description: '',
-        imageUrl: '',
-        note: ''
-    };
-
-    const path = getMenuPath(category);
-    const items = getNestedValue(contentData.menu, path);
-    items.push(newItem);
-
-    renderMenuItems(category, items);
-};
-
-// Remove menu item
-window.removeMenuItem = async function (category, index) {
-    if (!await customConfirm('Remove Item', 'Are you sure you want to remove this item?')) return;
-
-    const path = getMenuPath(category);
-    const items = getNestedValue(contentData.menu, path);
-    items.splice(index, 1);
-
-    renderMenuItems(category, items);
-};
-
-// Get menu path
-function getMenuPath(category) {
-    const paths = {
-        'specials': 'specials',
-        'starters': 'starters',
-        'mains-viandes': 'mains.viandes',
-        'mains-burgers': 'mains.burgers',
-        'mains-vegetarien': 'mains.vegetarien',
-        'salads': 'salads',
-        'tartares': 'tartares',
-        'fish': 'fish',
-        'desserts': 'desserts'
-    };
-    return paths[category];
-}
-
-// Get nested value
-function getNestedValue(obj, path) {
-    return path.split('.').reduce((current, prop) => current[prop], obj);
-}
+// NOTE: Old renderMenuItems, createMenuItemElement, addMenuItem, removeMenuItem, 
+// getMenuPath, getNestedValue functions have been removed.
+// The dynamic menu system now uses: renderMenuSections, renderMenuSection, 
+// renderItemsForSection, createMenuItemElement (new), addMenuSection, removeMenuSection,
+// addMenuItemToSection, removeMenuItemFromSection, updateMenuItemProperty, updateSectionTitle
 
 // Render hours
 function renderHours() {
@@ -549,13 +710,22 @@ async function saveAllChanges() {
 
     try {
         // Collect all data
+        const languages = [];
+        document.querySelectorAll('input[id^="lang-"]:checked').forEach(cb => {
+            languages.push(cb.value);
+        });
+
         const updatedData = {
+            settings: {
+                languages: languages
+            },
             about: {
                 title: document.getElementById('about-title').value,
                 description: document.getElementById('about-desc1').value,
                 description2: document.getElementById('about-desc2').value
             },
             menu: collectMenuData(),
+            services: collectServicesData(),
             hours: collectHoursData(),
             contact: {
                 address: {
@@ -598,41 +768,9 @@ async function saveAllChanges() {
 
 // Collect menu data
 function collectMenuData() {
-    const categories = ['specials', 'starters', 'mains-viandes', 'mains-burgers', 'mains-vegetarien', 'salads', 'tartares', 'fish', 'desserts'];
-    const menuData = {
-        specials: [],
-        starters: [],
-        mains: { viandes: [], burgers: [], vegetarien: [] },
-        salads: [],
-        tartares: [],
-        fish: [],
-        desserts: []
-    };
-
-    categories.forEach(category => {
-        const container = document.getElementById(`menu-${category}`);
-        const items = [];
-
-        container.querySelectorAll('.bg-zinc-800').forEach(itemEl => {
-            const item = {
-                id: 'item-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9),
-                name: itemEl.querySelector('[data-field="name"]')?.value || '',
-                price: itemEl.querySelector('[data-field="price"]')?.value || '',
-                imageUrl: itemEl.querySelector('[data-field="imageUrl"]')?.value || '',
-                description: itemEl.querySelector('[data-field="description"]')?.value || '',
-                note: itemEl.querySelector('[data-field="note"]')?.value || ''
-            };
-            items.push(item);
-        });
-
-        // Set to correct path
-        if (category === 'mains-viandes') menuData.mains.viandes = items;
-        else if (category === 'mains-burgers') menuData.mains.burgers = items;
-        else if (category === 'mains-vegetarien') menuData.mains.vegetarien = items;
-        else menuData[category] = items;
-    });
-
-    return menuData;
+    // We update contentData.menu directly in the editor, so we just return it
+    // Ensure we don't save nulls
+    return contentData.menu || [];
 }
 
 // Collect hours data
@@ -942,3 +1080,80 @@ function reorderMenuItems(category, fromIndex, toIndex) {
 
 // Initialize drag and drop when DOM is ready
 document.addEventListener('DOMContentLoaded', initDragAndDrop);
+
+// Render Services
+function renderServices(items) { // Accepted optional items argument
+    const container = document.getElementById('services-grid');
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    // Determine valid services list
+    let servicesList = [];
+    if (items && Array.isArray(items)) {
+        servicesList = items;
+    } else if (Array.isArray(contentData.services)) {
+        servicesList = contentData.services;
+    } else if (contentData.services && Array.isArray(contentData.services.items)) {
+        servicesList = contentData.services.items;
+    }
+
+    if (!servicesList) servicesList = [];
+
+    servicesList.forEach((service, index) => {
+        const isActive = service.active && service.active != "0"; // Handle string/bool
+        const div = document.createElement('div');
+
+        // Active visual state
+        const activeClasses = isActive
+            ? 'border-emerald-500 bg-emerald-500/10 shadow-[0_0_15px_rgba(16,185,129,0.1)]'
+            : 'border-zinc-700 bg-zinc-900 opacity-60 hover:opacity-100 hover:border-zinc-500 hover:bg-zinc-800';
+
+        div.className = `p-4 rounded-lg border flex flex-col gap-3 transition-all cursor-pointer select-none ${activeClasses}`;
+        div.onclick = (e) => {
+            // Prevent triggering if clicking something interactive
+            if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') return;
+
+            const newStatus = !isActive;
+            updateServiceState(index, newStatus);
+        };
+
+        div.innerHTML = `
+            <div class="flex flex-col items-center justify-center gap-3 h-full pointer-events-none">
+                <div class="w-12 h-12 rounded-lg flex items-center justify-center ${isActive ? 'text-emerald-400 bg-emerald-500/20' : 'text-zinc-400 bg-zinc-800'} transition-colors">
+                    <i class="${service.icon} text-2xl"></i>
+                </div>
+                
+                <div class="text-center w-full">
+                     <input type="text" value="${decodeHtml(service.name)}" 
+                           readonly
+                           class="w-full px-0 py-0 bg-transparent border-none text-white text-sm font-medium focus:ring-0 cursor-pointer text-center"
+                           placeholder="Nom du service">
+                </div>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+// Helper to update state and re-render
+function updateServiceState(index, isActive) {
+    let servicesList = [];
+    if (Array.isArray(contentData.services)) {
+        servicesList = contentData.services;
+    } else if (contentData.services && Array.isArray(contentData.services.items)) {
+        servicesList = contentData.services.items;
+    }
+
+    if (servicesList && servicesList[index]) {
+        servicesList[index].active = isActive ? "1" : ""; // Store as string "1" or empty for consistency with JSON
+        renderServices(servicesList);
+    }
+}
+
+// Collect Services Data
+function collectServicesData() {
+    // Services are updated live in contentData via updateServiceState
+    // We just return the current state
+    return contentData.services;
+}

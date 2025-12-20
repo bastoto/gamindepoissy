@@ -21,7 +21,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&family=Cormorant+Garamond:wght@400;600&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&family=Cormorant+Garamond:wght@400;600&display=swap"
         rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/animations.css?v=<?php echo time(); ?>">
@@ -124,8 +129,8 @@
                 <span class="font-heading text-xl text-accent">Le Gamin de Poissy</span>
             </div>
 
-            <div class="nav__menu flex items-center gap-8" id="nav-menu">
-                <ul class="nav__list flex list-none gap-8">
+            <div class="nav__menu hidden md:flex flex-col md:flex-row items-center gap-6 md:gap-8 absolute md:static top-full left-0 w-full md:w-auto bg-zinc-900 md:bg-transparent border-b border-zinc-800 md:border-none p-6 md:p-0 shadow-2xl md:shadow-none transition-all duration-300 origin-top" id="nav-menu">
+                <ul class="nav__list flex flex-col md:flex-row list-none gap-6 md:gap-8 text-center w-full md:w-auto">
                     <li class="nav__item">
                         <a href="#home" class="nav__link text-white font-medium py-2 relative hover:text-accent transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.home">Accueil</a>
                     </li>
@@ -143,20 +148,20 @@
                     </li>
                 </ul>
 
-                <div class="nav__actions flex items-center gap-4">
-                    <select class="language-select bg-zinc-800 text-white border border-zinc-700 px-4 py-2 rounded cursor-pointer text-sm" id="language-select">
+                <div class="nav__actions flex flex-col md:flex-row items-center gap-4 w-full md:w-auto mt-4 md:mt-0">
+                    <select class="language-select bg-zinc-800 text-white border border-zinc-700 px-4 py-2 rounded cursor-pointer text-sm w-full md:w-auto" id="language-select">
                         <option value="fr">🇫🇷 FR</option>
                         <option value="en">🇬🇧 EN</option>
                     </select>
-                    <button class="btn btn-primary bg-accent text-zinc-900 px-6 py-2 rounded-lg font-semibold uppercase text-sm tracking-wide hover:bg-accent-hover transition-all duration-300 hover:-translate-y-0.5 reservation-btn" data-i18n="nav.reserve">Réserver</button>
+                    <button class="btn btn-primary bg-accent text-zinc-900 px-6 py-2 rounded-lg font-semibold uppercase text-sm tracking-wide hover:bg-accent-hover transition-all duration-300 hover:-translate-y-0.5 reservation-btn w-full md:w-auto" data-i18n="nav.reserve">Réserver</button>
                 </div>
             </div>
 
-            <div class="nav__toggle hidden flex-col gap-1.5 cursor-pointer" id="nav-toggle">
-                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <button class="nav__toggle flex md:hidden flex-col gap-1.5 cursor-pointer p-2 text-accent hover:bg-zinc-800 rounded-lg transition-colors" id="nav-toggle" aria-label="Toggle menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
-            </div>
+            </button>
         </nav>
     </header>
 
@@ -203,44 +208,8 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mt-8 fade-in">
-                    <div class="text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2">
-                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-                        </svg>
-                        <h3 class="text-base text-white font-medium" data-i18n="features.terrace">Terrasse</h3>
-                    </div>
-                    <div class="text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2">
-                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v8m-4-4h8"/>
-                        </svg>
-                        <h3 class="text-base text-white font-medium" data-i18n="features.ac">Climatisation</h3>
-                    </div>
-                    <div class="text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2">
-                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-                        </svg>
-                        <h3 class="text-base text-white font-medium" data-i18n="features.takeaway">À emporter</h3>
-                    </div>
-                    <div class="text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2">
-                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
-                        </svg>
-                        <h3 class="text-base text-white font-medium" data-i18n="features.wifi">Wi-Fi</h3>
-                    </div>
-                    <div class="text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2">
-                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        <h3 class="text-base text-white font-medium" data-i18n="features.pets">Animaux acceptés</h3>
-                    </div>
-                    <div class="text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2">
-                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
-                        </svg>
-                        <h3 class="text-base text-white font-medium" data-i18n="features.accessible">Accessible PMR</h3>
-                    </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mt-8 fade-in" id="features-grid">
+                    <!-- Dynamic services loaded by JS -->
                 </div>
             </div>
         </div>
@@ -249,243 +218,8 @@
     <!-- Menu Section -->
     <section class="py-24 bg-zinc-900" id="menu">
         <div class="max-w-7xl mx-auto px-8">
-            <h2 class="text-center mb-16 text-accent font-heading text-4xl md:text-5xl relative fade-in after:content-[''] after:block after:w-20 after:h-1 after:bg-accent after:mx-auto after:mt-4" data-i18n="menu.title">Notre Menu</h2>
-
-            <!-- Special Offers -->
-            <div class="menu__category fade-in mb-16">
-                <h3 class="menu__category-title text-accent text-2xl md:text-3xl font-heading mb-8 text-center" data-i18n="menu.specials">Formules & Menus</h3>
-                <div class="menu__grid">
-                    <!-- Items loaded dynamically by content-loader.js -->
-                </div>
-            </div>
-
-            <!-- Starters -->
-            <div class="menu__category fade-in">
-                <h3 class="menu__category-title" data-i18n="menu.starters">Entrées</h3>
-                <div class="menu__grid">
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Œufs Mimosa Bio</h4>
-                            <span class="menu__item-price">6,80€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Falafels Maison</h4>
-                            <span class="menu__item-price">8,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Briques de Chèvre</h4>
-                            <span class="menu__item-price">9,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Accras de Morue</h4>
-                            <span class="menu__item-price">9,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Planche de Charcuterie</h4>
-                            <span class="menu__item-price">12,00€</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Main Courses -->
-            <div class="menu__category fade-in">
-                <h3 class="menu__category-title" data-i18n="menu.mains">Plats</h3>
-
-                <h4 class="menu__subcategory">Viandes</h4>
-                <div class="menu__grid">
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Confit de Canard</h4>
-                            <span class="menu__item-price">19,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Magret de Canard</h4>
-                            <span class="menu__item-price">19,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Andouillette</h4>
-                            <span class="menu__item-price">17,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Faux-Filet</h4>
-                            <span class="menu__item-price">19,50€</span>
-                        </div>
-                    </div>
-                </div>
-
-                <h4 class="menu__subcategory">Burgers</h4>
-                <div class="menu__grid">
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Buns Classique</h4>
-                            <span class="menu__item-price">17,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Burger BBQ</h4>
-                            <span class="menu__item-price">18,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Burger Poulet</h4>
-                            <span class="menu__item-price">17,50€</span>
-                        </div>
-                    </div>
-                </div>
-
-                <h4 class="menu__subcategory">Végétarien</h4>
-                <div class="menu__grid">
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Lasagnes Veggie</h4>
-                            <span class="menu__item-price">17,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Ravioles du Dauphiné</h4>
-                            <span class="menu__item-price">17,50€</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Salads -->
-            <div class="menu__category fade-in">
-                <h3 class="menu__category-title" data-i18n="menu.salads">Salades</h3>
-                <div class="menu__grid">
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Salade César</h4>
-                            <span class="menu__item-price">16,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Salade du Berger</h4>
-                            <span class="menu__item-price">17,50€</span>
-                        </div>
-                        <p class="menu__item-description">Chèvre chaud</p>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Salade Farfalle</h4>
-                            <span class="menu__item-price">18,00€</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tartares -->
-            <div class="menu__category fade-in">
-                <h3 class="menu__category-title" data-i18n="menu.tartares">Tartares</h3>
-                <p class="menu__category-subtitle">Coupés au couteau</p>
-                <div class="menu__grid">
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Tartare Traditionnel</h4>
-                            <span class="menu__item-price">18,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Tartare Italien</h4>
-                            <span class="menu__item-price">19,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Tartare Thaï</h4>
-                            <span class="menu__item-price">19,50€</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Fish -->
-            <div class="menu__category fade-in">
-                <h3 class="menu__category-title" data-i18n="menu.fish">Poissons</h3>
-                <div class="menu__grid">
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Bar Frais</h4>
-                            <span class="menu__item-price">22,50€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Tartare de Daurade</h4>
-                            <span class="menu__item-price">21,00€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Pavé de Saumon</h4>
-                            <span class="menu__item-price">21,00€</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Desserts -->
-            <div class="menu__category fade-in">
-                <h3 class="menu__category-title" data-i18n="menu.desserts">Desserts</h3>
-                <div class="menu__grid">
-                    <div class="menu__item menu__item--highlight">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Tiramisu "Légendaire"</h4>
-                            <span class="menu__item-price">9,00€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Brioche Perdue</h4>
-                            <span class="menu__item-price">9,00€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Cheesecake</h4>
-                            <span class="menu__item-price">9,00€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Moelleux au Chocolat</h4>
-                            <span class="menu__item-price">9,00€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Café Gourmand</h4>
-                            <span class="menu__item-price">11,00€</span>
-                        </div>
-                    </div>
-                    <div class="menu__item">
-                        <div class="menu__item-header">
-                            <h4 class="menu__item-name">Champagne Gourmand</h4>
-                            <span class="menu__item-price">16,00€</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <h2 class="text-center mb-16 text-accent font-heading text-4xl md:text-5xl relative fade-in after:content-[''] after:block after:w-20 after:h-1 after:bg-accent after:mx-auto after:mt-4" data-i18n="menu.title">Notre Carte</h2>
+            <!-- Menu categories are loaded dynamically by content-loader.js -->
         </div>
     </section>
 
@@ -649,6 +383,42 @@
             </div>
         </div>
     </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full bg-zinc-900 border-t border-zinc-800 z-50 pb-safe">
+        <ul class="flex justify-around items-center p-2">
+            <li>
+                <a href="#home" class="flex flex-col items-center gap-1 p-2 text-zinc-400 hover:text-accent transition-colors">
+                    <i class="fa-solid fa-house text-xl"></i>
+                    <span class="text-[10px]" data-i18n="nav.home">Accueil</span>
+                </a>
+            </li>
+            <li>
+                <a href="#about" class="flex flex-col items-center gap-1 p-2 text-zinc-400 hover:text-accent transition-colors">
+                    <i class="fa-solid fa-circle-info text-xl"></i>
+                    <span class="text-[10px]" data-i18n="nav.about">A propos</span>
+                </a>
+            </li>
+            <li>
+                <a href="#menu" class="flex flex-col items-center gap-1 p-2 text-zinc-400 hover:text-accent transition-colors">
+                    <i class="fa-solid fa-utensils text-xl"></i>
+                    <span class="text-[10px]" data-i18n="nav.menu">Menu</span>
+                </a>
+            </li>
+            <li>
+                <a href="#hours" class="flex flex-col items-center gap-1 p-2 text-zinc-400 hover:text-accent transition-colors">
+                    <i class="fa-solid fa-clock text-xl"></i>
+                    <span class="text-[10px]" data-i18n="nav.hours">Horaires</span>
+                </a>
+            </li>
+            <li>
+                <a href="#contact" class="flex flex-col items-center gap-1 p-2 text-zinc-400 hover:text-accent transition-colors">
+                    <i class="fa-solid fa-envelope text-xl"></i>
+                    <span class="text-[10px]" data-i18n="nav.contact">Contact</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
 
     <!-- Scripts -->
     <script src="js/i18n.js?v=<?php echo time(); ?>"></script>

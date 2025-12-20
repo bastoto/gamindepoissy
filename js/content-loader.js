@@ -13,7 +13,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.addEventListener('languageChanged', (e) => {
         console.log('Language changed to:', e.detail.language);
         if (window.menuContent) {
+            // Re-render menu with new language
             renderAllCategories(window.menuContent);
+
+            // Re-render services with new language
+            if (window.menuContent.services && window.menuContent.services.items) {
+                renderServices(window.menuContent.services.items);
+            }
+
+            // Re-render about section
+            if (window.menuContent.about) {
+                const aboutTitle = document.getElementById('about-title');
+                const aboutDesc1 = document.getElementById('about-description');
+                const aboutDesc2 = document.getElementById('about-description-2');
+
+                if (aboutTitle) aboutTitle.textContent = getLocalizedContent(window.menuContent.about, 'title');
+                if (aboutDesc1) aboutDesc1.innerHTML = getLocalizedContent(window.menuContent.about, 'description');
+                if (aboutDesc2) aboutDesc2.innerHTML = getLocalizedContent(window.menuContent.about, 'description2');
+            }
         }
     });
 });
@@ -46,6 +63,19 @@ async function loadDynamicContent() {
             if (aboutDesc2) aboutDesc2.innerHTML = getLocalizedContent(content.about, 'description2');
         }
 
+        // Update Language Selector
+        if (content.settings && content.settings.languages) {
+            updateLanguageSelector(content.settings.languages);
+        }
+
+        // Render Services
+        if (content.services && content.services.items) {
+            renderServices(content.services.items);
+            // Optionally update title if element exists
+            // const serviceTitle = document.getElementById('services-title');
+            // if (serviceTitle) serviceTitle.textContent = getLocalizedContent(content.services, 'title');
+        }
+
         // Set dynamic Google Maps URL for address card
         if (content.contact && content.contact.address && content.contact.address.googleMapsUrl) {
             const addressLink = document.querySelector('a[href*="google.com/maps"]');
@@ -62,17 +92,26 @@ async function loadDynamicContent() {
     }
 }
 
+// Update renderAllCategories to use dynamic structure
 function renderAllCategories(content) {
-    // Render menu items with images
-    renderMenuCategory('specials', content.menu.specials);
-    renderMenuCategory('starters', content.menu.starters);
-    renderMenuCategory('mains-viandes', content.menu.mains.viandes);
-    renderMenuCategory('mains-burgers', content.menu.mains.burgers);
-    renderMenuCategory('mains-vegetarien', content.menu.mains.vegetarien);
-    renderMenuCategory('salads', content.menu.salads);
-    renderMenuCategory('tartares', content.menu.tartares);
-    renderMenuCategory('fish', content.menu.fish);
-    renderMenuCategory('desserts', content.menu.desserts);
+    const parentContainer = document.querySelector('#menu .max-w-7xl');
+    if (!parentContainer) {
+        console.error('Menu container not found');
+        return;
+    }
+
+    // Clear existing menu categories (keep the title)
+    // We assume the first child is the H2 title, we remove everything after it
+    const title = parentContainer.querySelector('h2');
+    parentContainer.innerHTML = '';
+    if (title) parentContainer.appendChild(title);
+
+    // Render dynamic menu sections
+    if (Array.isArray(content.menu)) {
+        content.menu.forEach(section => {
+            renderDynamicMenuSection(parentContainer, section);
+        });
+    }
 
     console.log('All menu categories rendered successfully');
 
@@ -85,56 +124,38 @@ function renderAllCategories(content) {
     }, 100);
 }
 
-// Helper to get translated content
-function getLocalizedContent(item, field) {
-    const lang = window.currentLanguage || 'fr'; // Defined in i18n.js
+function renderDynamicMenuSection(parentContainer, section) {
+    // Create Section Container
+    const sectionDiv = document.createElement('div');
+    sectionDiv.className = 'menu__category mb-12';
 
-    // Debug log removed
+    // Section Title
+    const title = document.createElement('h3');
+    title.className = 'menu__category-title text-accent font-heading text-3xl font-bold text-center mb-8 relative inline-block w-full';
+    title.style.fontFamily = "'Playfair Display', serif"; // Ensure font
 
+    // Get translated title
+    title.textContent = getLocalizedContent(section, 'title');
 
-    if (lang === 'en') {
-        const fieldEn = field + '_en';
-        if (item[fieldEn] && item[fieldEn].trim() !== '') {
-            return item[fieldEn];
-        }
+    // Grid Container
+    const grid = document.createElement('div');
+    grid.className = 'menu__grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6';
+
+    // Render Items
+    if (section.items && section.items.length > 0) {
+        section.items.forEach(item => {
+            const itemEl = createMenuItem(item);
+            grid.appendChild(itemEl);
+        });
     }
 
-    return item[field] || '';
+    sectionDiv.appendChild(title);
+    sectionDiv.appendChild(grid);
+    parentContainer.appendChild(sectionDiv);
 }
 
-function renderMenuCategory(categoryId, items) {
-    // Find the container for this category
-    let container;
+// NOTE: renderMenuCategory is deprecated/removed in favor of renderDynamicMenuSection
 
-    // Map category IDs to their containers in the HTML
-    const categoryMap = {
-        'specials': document.querySelector('.menu__category:nth-of-type(1) .menu__grid'),
-        'starters': document.querySelector('.menu__category:nth-of-type(2) .menu__grid'),
-        'mains-viandes': document.querySelector('.menu__category:nth-of-type(3) .menu__grid:nth-of-type(1)'),
-        'mains-burgers': document.querySelector('.menu__category:nth-of-type(3) .menu__grid:nth-of-type(2)'),
-        'mains-vegetarien': document.querySelector('.menu__category:nth-of-type(3) .menu__grid:nth-of-type(3)'),
-        'salads': document.querySelector('.menu__category:nth-of-type(4) .menu__grid'),
-        'tartares': document.querySelector('.menu__category:nth-of-type(5) .menu__grid'),
-        'fish': document.querySelector('.menu__category:nth-of-type(6) .menu__grid'),
-        'desserts': document.querySelector('.menu__category:nth-of-type(7) .menu__grid')
-    };
-
-    container = categoryMap[categoryId];
-
-    if (!container) {
-        // console.warn(`Container not found for category: ${categoryId}`);
-        return;
-    }
-
-    // Clear existing items
-    container.innerHTML = '';
-
-    // Render each item
-    items.forEach(item => {
-        const itemEl = createMenuItem(item);
-        container.appendChild(itemEl);
-    });
-}
 
 function createMenuItem(item) {
     const div = document.createElement('div');
@@ -142,11 +163,11 @@ function createMenuItem(item) {
     const price = item.price;
     const imageUrl = item.imageUrl || '';
 
-    // Base classes
-    div.className = 'menu__item relative rounded-lg overflow-hidden border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent fade-in cursor-pointer';
+    // Base classes with aspect-ratio for proper height
+    div.className = 'menu__item relative rounded-lg overflow-hidden border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent fade-in cursor-pointer aspect-[4/3] bg-zinc-800';
 
     if (item.highlight) {
-        div.className = 'menu__item relative rounded-lg overflow-hidden border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] fade-in cursor-pointer';
+        div.className = 'menu__item relative rounded-lg overflow-hidden border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] fade-in cursor-pointer aspect-[4/3] bg-zinc-800';
     }
 
     // Store original item data for lightbox (helper will be called inside lightbox)
@@ -179,6 +200,59 @@ function createMenuItem(item) {
     div.innerHTML = html;
     return div;
 }
+
+// Update language selector options
+function updateLanguageSelector(languages) {
+    const selector = document.getElementById('language-select');
+    if (!selector || !languages) return;
+
+    const flags = {
+        'fr': '🇫🇷 FR',
+        'en': '🇬🇧 EN',
+        'es': '🇪🇸 ES',
+        'de': '🇩🇪 DE',
+        'it': '🇮🇹 IT',
+        'pt': '🇵🇹 PT'
+    };
+
+    let html = '';
+    languages.forEach(lang => {
+        const label = flags[lang] || lang.toUpperCase();
+        html += `<option value="${lang}">${label}</option>`;
+    });
+
+    selector.innerHTML = html;
+
+    // Restore current selection
+    if (window.currentLanguage) {
+        selector.value = window.currentLanguage;
+    }
+}
+
+// Render services grid
+function renderServices(services) {
+    const container = document.getElementById('features-grid');
+    if (!container || !services) return;
+
+    container.innerHTML = '';
+
+    services.forEach(service => {
+        if (!service.active) return;
+
+        const name = getLocalizedContent(service, 'name');
+
+        const div = document.createElement('div');
+        div.className = 'text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2';
+        div.innerHTML = `
+            <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center text-accent">
+                <i class="${service.icon} text-4xl"></i>
+            </div>
+            <h3 class="text-base text-white font-medium">${name}</h3>
+        `;
+        container.appendChild(div);
+    });
+}
+
 
 // Lightbox functions for menu item preview
 function openMenuLightbox(item) {
