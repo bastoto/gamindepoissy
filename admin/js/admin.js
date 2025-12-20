@@ -245,6 +245,7 @@ function createMenuItemElement(category, item, index) {
     div.innerHTML = `
         <div class="flex gap-4 mb-3">
             <div class="flex-shrink-0">
+                <label class="block text-xs font-medium text-zinc-400 mb-1">Image</label>
                 <div id="${imagePreviewId}" class="w-24 h-24 bg-zinc-900 border border-zinc-700 rounded-lg overflow-hidden flex items-center justify-center">
                     ${item.imageUrl ?
             `<img src="${item.imageUrl}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-zinc-600 text-xs\\'>No image</span>'">` :
@@ -253,19 +254,34 @@ function createMenuItemElement(category, item, index) {
                 </div>
             </div>
             <div class="flex-1 grid grid-cols-3 gap-3">
-                <input type="text" placeholder="Name" value="${item.name}" data-field="name"
-                       class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
-                <input type="text" placeholder="Price (€)" value="${item.price}" data-field="price"
-                       class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
-                <input type="text" id="${imageInputId}" placeholder="Image URL (optional)" value="${item.imageUrl || ''}" data-field="imageUrl"
-                       class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1">Name *</label>
+                    <input type="text" placeholder="e.g., Steak Frites" value="${item.name}" data-field="name"
+                           class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1">Price (€) *</label>
+                    <input type="text" placeholder="e.g., 19.50" value="${item.price}" data-field="price"
+                           class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1">Image URL</label>
+                    <input type="text" id="${imageInputId}" placeholder="https://..." value="${item.imageUrl || ''}" data-field="imageUrl"
+                           class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                </div>
             </div>
         </div>
         <div class="grid grid-cols-2 gap-3 mb-3">
-            <input type="text" placeholder="Description (optional)" value="${item.description || ''}" data-field="description"
-                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
-            <input type="text" placeholder="Note (optional)" value="${item.note || ''}" data-field="note"
-                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+            <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1">Description</label>
+                <input type="text" placeholder="e.g., Served with seasonal vegetables" value="${item.description || ''}" data-field="description"
+                       class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1">Note</label>
+                <input type="text" placeholder="e.g., Chef's special" value="${item.note || ''}" data-field="note"
+                       class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+            </div>
         </div>
         <button onclick="removeMenuItem('${category}', ${index})" 
                 class="bg-red-500 hover:bg-red-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm">
