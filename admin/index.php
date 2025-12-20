@@ -36,7 +36,7 @@ require_once 'auth.php';
     <div id="app">
         <!-- Setup Screen -->
         <div id="setup-screen" class="screen hidden">
-            <div class="min-h-screen flex items-center justify-center p-8 bg-gradient-to-br from-purple-600 to-purple-900">
+            <div class="min-h-screen flex items-center justify-center p-8 bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950">
                 <div class="bg-zinc-900 p-8 rounded-2xl shadow-2xl max-w-md w-full border border-zinc-800">
                     <h1 class="text-2xl font-bold text-center mb-2 flex items-center justify-center gap-2">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -69,7 +69,7 @@ require_once 'auth.php';
 
         <!-- Login Screen -->
         <div id="login-screen" class="screen hidden">
-            <div class="min-h-screen flex items-center justify-center p-8 bg-gradient-to-br from-purple-600 to-purple-900">
+            <div class="min-h-screen flex items-center justify-center p-8 bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950">
                 <div class="bg-zinc-900 p-8 rounded-2xl shadow-2xl max-w-md w-full border border-zinc-800">
                     <h1 class="text-2xl font-bold text-center mb-2 flex items-center justify-center gap-2">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
