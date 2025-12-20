@@ -23,14 +23,14 @@ require_once 'auth.php';
                     <p>Create your admin password to get started</p>
                     <form id="setup-form">
                         <div class="form-group">
+                            <input type="password" id="setup-password" class="form-control" required minlength="8" 
+                                   placeholder=" ">
                             <label for="setup-password">Password</label>
-                            <input type="password" id="setup-password" required minlength="8" 
-                                   placeholder="Minimum 8 characters">
                         </div>
                         <div class="form-group">
+                            <input type="password" id="setup-confirm" class="form-control" required minlength="8" 
+                                   placeholder=" ">
                             <label for="setup-confirm">Confirm Password</label>
-                            <input type="password" id="setup-confirm" required minlength="8" 
-                                   placeholder="Re-enter password">
                         </div>
                         <div id="setup-error" class="error-message"></div>
                         <button type="submit" class="btn btn-primary">Create Admin Account</button>

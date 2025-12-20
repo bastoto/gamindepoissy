@@ -136,39 +136,66 @@ body {
    =================================== */
 
 .form-group {
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
 }
 
 .form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-    color: var(--admin-dark);
-    font-size: 0.875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 500;
+    color: var(--admin-dark-3);
+    font-size: 1rem;
+    transition: all var(--transition-base);
+    pointer-events: none;
+    background: white;
+    padding: 0 0.5rem;
 }
 
 .form-control {
     width: 100%;
-    padding: 0.875rem 1rem;
+    padding: 1rem 1.25rem;
     border: 2px solid var(--admin-border);
-    border-radius: 12px;
+    border-radius: 14px;
     font-size: 1rem;
     font-family: inherit;
     transition: all var(--transition-base);
     background: white;
+    position: relative;
 }
 
 .form-control:focus {
     outline: none;
     border-color: var(--admin-primary);
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
-    transform: translateY(-1px);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15), 0 8px 16px rgba(59, 130, 246, 0.1);
+    transform: translateY(-2px);
 }
 
-.form-control:hover {
+/* Floating label effect */
+.form-control:focus+label,
+.form-control:not(:placeholder-shown)+label {
+    top: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--admin-primary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.form-control:hover:not(:focus) {
     border-color: var(--admin-border-light);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Password input specific styling */
+input[type="password"].form-control {
+    letter-spacing: 0.2em;
+}
+
+input[type="password"].form-control::placeholder {
+    letter-spacing: normal;
 }
 
 textarea.form-control {
