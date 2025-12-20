@@ -59,8 +59,13 @@
     <style>
         .menu__grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 1rem;
+        }
+        .menu__item {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
         }
         .menu__category {
             margin-bottom: 3rem;
