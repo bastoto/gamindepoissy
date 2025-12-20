@@ -198,9 +198,19 @@
                         <div class="bg-zinc-800 p-6 rounded-lg border border-zinc-700">
                             <label class="block text-sm font-medium text-zinc-300 mb-2">Votre ID Client Google
                                 OAuth</label>
-                            <div class="flex gap-3">
+                            <div class="mb-4">
                                 <input type="text" id="google-client-id"
                                     placeholder="123456789-abcdef.apps.googleusercontent.com"
+                                    class="w-full bg-zinc-900 border border-zinc-600 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                            </div>
+
+                            <label class="block text-sm font-medium text-zinc-300 mb-2">
+                                Votre Clé API Google Cloud (Optionnel)
+                                <span class="text-xs text-zinc-500 block font-normal">Nécessaire pour la traduction
+                                    automatique (API "Cloud Translation")</span>
+                            </label>
+                            <div class="flex gap-3">
+                                <input type="text" id="google-api-key" placeholder="AIzaSy..."
                                     class="flex-1 bg-zinc-900 border border-zinc-600 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
                                 <button onclick="saveClientId()" id="save-btn"
                                     class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-lg transition-all flex-shrink-0 flex items-center gap-2">
@@ -216,10 +226,13 @@
 
                         <script>
                             async function saveClientId() {
-                                const input = document.getElementById('google-client-id');
+                                const clientIdInput = document.getElementById('google-client-id');
+                                const apiKeyInput = document.getElementById('google-api-key');
                                 const btn = document.getElementById('save-btn');
                                 const status = document.getElementById('save-status');
-                                const clientId = input.value.trim();
+
+                                const clientId = clientIdInput.value.trim();
+                                const apiKey = apiKeyInput.value.trim();
 
                                 if (!clientId) {
                                     showStatus('Veuillez entrer un ID client', 'error');
@@ -240,14 +253,15 @@
                                     const response = await fetch('api.php?action=saveGoogleConfig', {
                                         method: 'POST',
                                         headers: { 'Content-Type': 'application/json' },
-                                        body: JSON.stringify({ clientId })
+                                        body: JSON.stringify({ clientId, apiKey })
                                     });
 
                                     const data = await response.json();
 
                                     if (data.success) {
                                         showStatus('Configuration enregistrée avec succès !', 'success');
-                                        input.value = '';
+                                        clientIdInput.value = '';
+                                        apiKeyInput.value = '';
                                         setTimeout(() => {
                                             // Force reload with timestamp to bypass potential caching
                                             window.location.href = 'index.php?t=' + new Date().getTime();
