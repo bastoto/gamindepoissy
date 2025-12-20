@@ -457,15 +457,14 @@ function collectMenuData() {
         const container = document.getElementById(`menu-${category}`);
         const items = [];
 
-        container.querySelectorAll('.menu-item').forEach(itemEl => {
-            const fields = itemEl.querySelectorAll('.form-control');
+        container.querySelectorAll('.bg-zinc-800').forEach(itemEl => {
             const item = {
                 id: 'item-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9),
-                name: fields[0].value,
-                price: fields[1].value,
-                imageUrl: fields[2].value,
-                description: fields[3].value,
-                note: fields[4].value
+                name: itemEl.querySelector('[data-field="name"]')?.value || '',
+                price: itemEl.querySelector('[data-field="price"]')?.value || '',
+                imageUrl: itemEl.querySelector('[data-field="imageUrl"]')?.value || '',
+                description: itemEl.querySelector('[data-field="description"]')?.value || '',
+                note: itemEl.querySelector('[data-field="note"]')?.value || ''
             };
             items.push(item);
         });
