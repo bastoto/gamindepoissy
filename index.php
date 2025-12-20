@@ -28,11 +28,39 @@
     <link rel="stylesheet" href="css/animations.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="css/reservation-modal.css?v=<?php echo time(); ?>">
 
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        accent: {
+                            DEFAULT: '#d4af37',
+                            hover: '#f0c75e',
+                        },
+                        dark: {
+                            primary: '#1a1a1a',
+                            secondary: '#2a2a2a',
+                            tertiary: '#3a3a3a',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                        accent: ['Cormorant Garamond', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="images/images.jpg">
 </head>
 
-<body>
+<body class="dark">
     <!-- Navigation -->
     <header class="header" id="header">
         <nav class="nav container">
