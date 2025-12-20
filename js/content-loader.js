@@ -35,6 +35,17 @@ async function loadDynamicContent() {
 
         renderAllCategories(content);
 
+        // Populate About Section
+        if (content.about) {
+            const aboutTitle = document.getElementById('about-title');
+            const aboutDesc1 = document.getElementById('about-description');
+            const aboutDesc2 = document.getElementById('about-description-2');
+
+            if (aboutTitle) aboutTitle.textContent = getLocalizedContent(content.about, 'title');
+            if (aboutDesc1) aboutDesc1.innerHTML = getLocalizedContent(content.about, 'description');
+            if (aboutDesc2) aboutDesc2.innerHTML = getLocalizedContent(content.about, 'description2');
+        }
+
         // Set dynamic Google Maps URL for address card
         if (content.contact && content.contact.address && content.contact.address.googleMapsUrl) {
             const addressLink = document.querySelector('a[href*="google.com/maps"]');

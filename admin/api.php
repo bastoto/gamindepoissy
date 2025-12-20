@@ -233,7 +233,6 @@ function translateText($text, $targetLang = 'en', $sourceLang = 'fr') {
         }
     } catch (Exception $e) {
         // Silently fail or log to standard error log if needed
-        error_log("Translation Error: " . $e->getMessage());
     }
     
     return $text; // Fallback
@@ -256,27 +255,21 @@ function processAndTranslate(&$newData, $oldData) {
                         if (isset($item[$field])) {
                             $fieldEn = $field . '_en';
                             
-                            // Check checks:
-                            // 1. Did source change?
                             $hasChanged = !isset($oldItem[$field]) || $item[$field] !== $oldItem[$field];
-                            
-                            // 2. Does translation exist in OLD data?
                             $translationExists = isset($oldItem[$fieldEn]) && !empty($oldItem[$fieldEn]);
                             
-                            // LOGIC: Translate if source changed OR translation is missing
                             if (($hasChanged || !$translationExists) && !empty($item[$field])) {
                                 $item[$fieldEn] = translateText($item[$field]);
                             } elseif (empty($item[$field])) {
                                 $item[$fieldEn] = '';
                             } elseif (!$hasChanged && $translationExists) {
-                                // Keep existing translation from OLD data
                                 $item[$fieldEn] = $oldItem[$fieldEn];
                             }
                         }
                     }
                 }
             } else {
-                // Recursive call for nested associative arrays (like 'about', 'contact')
+                // Recursive call
                 $oldNested = isset($oldData[$key]) ? $oldData[$key] : [];
                 processAndTranslate($value, $oldNested);
             }
@@ -285,20 +278,14 @@ function processAndTranslate(&$newData, $oldData) {
         elseif (in_array($key, $translatableFields)) {
             $keyEn = $key . '_en';
             
-            // Check checks:
-            // 1. Did source change?
             $hasChanged = !isset($oldData[$key]) || $value !== $oldData[$key];
-            
-            // 2. Does translation exist in OLD data?
             $translationExists = isset($oldData[$keyEn]) && !empty($oldData[$keyEn]);
             
-            // LOGIC: Translate if source changed OR translation is missing
             if (($hasChanged || !$translationExists) && !empty($value)) {
                 $newData[$keyEn] = translateText($value);
             } elseif (empty($value)) {
                 $newData[$keyEn] = '';
             } elseif (!$hasChanged && $translationExists) {
-                 // Keep existing translation from OLD data
                 $newData[$keyEn] = $oldData[$keyEn];
             }
         }
