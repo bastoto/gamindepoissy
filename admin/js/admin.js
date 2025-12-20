@@ -64,13 +64,13 @@ async function handleSetup(e) {
 
     if (password !== confirm) {
         errorEl.textContent = 'Passwords do not match';
-        errorEl.classList.add('show');
+        errorEl.classList.remove('hidden');
         return;
     }
 
     if (password.length < 8) {
         errorEl.textContent = 'Password must be at least 8 characters';
-        errorEl.classList.add('show');
+        errorEl.classList.remove('hidden');
         return;
     }
 
@@ -90,11 +90,11 @@ async function handleSetup(e) {
             setTimeout(() => window.location.reload(), 1000);
         } else {
             errorEl.textContent = data.message;
-            errorEl.classList.add('show');
+            errorEl.classList.remove('hidden');
         }
     } catch (error) {
         errorEl.textContent = 'Setup failed. Please try again.';
-        errorEl.classList.add('show');
+        errorEl.classList.remove('hidden');
     } finally {
         showLoading(false);
     }
@@ -123,11 +123,11 @@ async function handleLogin(e) {
             setTimeout(() => window.location.reload(), 500);
         } else {
             errorEl.textContent = data.message;
-            errorEl.classList.add('show');
+            errorEl.classList.remove('hidden');
         }
     } catch (error) {
         errorEl.textContent = 'Login failed. Please try again.';
-        errorEl.classList.add('show');
+        errorEl.classList.remove('hidden');
     } finally {
         showLoading(false);
     }
@@ -215,18 +215,26 @@ function renderMenuItems(category, items) {
 // Create menu item element
 function createMenuItemElement(category, item, index) {
     const div = document.createElement('div');
-    div.className = 'menu-item';
+    div.className = 'bg-zinc-800 p-4 rounded-lg border border-zinc-700 hover:border-zinc-600 transition-all';
     div.innerHTML = `
-        <div class="menu-item-fields">
-            <input type="text" class="form-control" placeholder="Name" value="${item.name}" data-field="name">
-            <input type="text" class="form-control" placeholder="Price (€)" value="${item.price}" data-field="price">
-            <input type="text" class="form-control" placeholder="Image URL (optional)" value="${item.imageUrl || ''}" data-field="imageUrl">
-            <input type="text" class="form-control" placeholder="Description (optional)" value="${item.description || ''}" data-field="description">
-            <input type="text" class="form-control" placeholder="Note (optional)" value="${item.note || ''}" data-field="note">
+        <div class="grid grid-cols-3 gap-3 mb-3">
+            <input type="text" placeholder="Name" value="${item.name}" data-field="name"
+                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+            <input type="text" placeholder="Price (€)" value="${item.price}" data-field="price"
+                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+            <input type="text" placeholder="Image URL (optional)" value="${item.imageUrl || ''}" data-field="imageUrl"
+                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
         </div>
-        <div class="menu-item-actions" style="margin-top: 0.75rem;">
-            <button class="btn btn-small btn-danger" onclick="removeMenuItem('${category}', ${index})">🗑️ Remove</button>
+        <div class="grid grid-cols-2 gap-3 mb-3">
+            <input type="text" placeholder="Description (optional)" value="${item.description || ''}" data-field="description"
+                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+            <input type="text" placeholder="Note (optional)" value="${item.note || ''}" data-field="note"
+                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
         </div>
+        <button onclick="removeMenuItem('${category}', ${index})" 
+                class="bg-red-500 hover:bg-red-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm">
+            🗑️ Remove
+        </button>
     `;
     return div;
 }
@@ -292,11 +300,16 @@ function renderHours() {
     days.forEach((day, index) => {
         const dayData = contentData.hours[day];
         const div = document.createElement('div');
-        div.className = 'hours-row';
+        div.className = 'grid grid-cols-3 gap-4 items-center p-4 bg-zinc-800 rounded-lg border border-zinc-700';
         div.innerHTML = `
-            <strong>${dayNames[index]}</strong>
-            <input type="text" class="form-control" placeholder="e.g., 09:00 - 23:30" value="${dayData.hours}" data-day="${day}">
-            <label><input type="checkbox" ${dayData.open ? 'checked' : ''} data-day-open="${day}"> Open</label>
+            <strong class="text-sm font-semibold">${dayNames[index]}</strong>
+            <input type="text" placeholder="e.g., 09:00 - 23:30" value="${dayData.hours}" data-day="${day}"
+                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+            <label class="flex items-center gap-2 text-sm text-zinc-300">
+                <input type="checkbox" ${dayData.open ? 'checked' : ''} data-day-open="${day}"
+                       class="w-4 h-4 rounded border-zinc-700 bg-zinc-900 text-primary-500 focus:ring-2 focus:ring-primary-500">
+                Open
+            </label>
         `;
         container.appendChild(div);
     });
@@ -414,17 +427,22 @@ function collectHoursData() {
 
 // Show loading overlay
 function showLoading(show) {
-    document.getElementById('loading-overlay').style.display = show ? 'flex' : 'none';
+    const overlay = document.getElementById('loading-overlay');
+    if (show) {
+        overlay.classList.remove('hidden');
+    } else {
+        overlay.classList.add('hidden');
+    }
 }
 
 // Show toast message
 function showToast(message) {
     const toast = document.getElementById('success-message');
     toast.textContent = message;
-    toast.style.display = 'block';
+    toast.classList.remove('hidden');
 
     setTimeout(() => {
-        toast.style.display = 'none';
+        toast.classList.add('hidden');
     }, 3000);
 }
 
