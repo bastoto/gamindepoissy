@@ -238,26 +238,58 @@ function renderMenuItems(category, items) {
 function createMenuItemElement(category, item, index) {
     const div = document.createElement('div');
     div.className = 'bg-zinc-800 p-4 rounded-lg border border-zinc-700 hover:border-zinc-600 transition-all';
+
+    const imagePreviewId = `preview-${category}-${index}-${Date.now()}`;
+    const imageInputId = `img-input-${category}-${index}-${Date.now()}`;
+
     div.innerHTML = `
-        <div class="grid grid-cols-3 gap-3 mb-3">
-            <input type="text" placeholder="Name" value="${item.name}" data-field="name"
-                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
-            <input type="text" placeholder="Price (€)" value="${item.price}" data-field="price"
-                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
-            <input type="text" placeholder="Image URL (optional)" value="${item.imageUrl || ''}" data-field="imageUrl"
-                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+        <div class="flex gap-4 mb-3">
+            <div class="flex-shrink-0">
+                <div id="${imagePreviewId}" class="w-24 h-24 bg-zinc-900 border border-zinc-700 rounded-lg overflow-hidden flex items-center justify-center">
+                    ${item.imageUrl ?
+            `<img src="${item.imageUrl}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-zinc-600 text-xs\\'>No image</span>'">` :
+            '<span class="text-zinc-600 text-xs">No image</span>'
+        }
+                </div>
+            </div>
+            <div class="flex-1 grid grid-cols-3 gap-3">
+                <input type="text" placeholder="Name" value="${item.name}" data-field="name"
+                       class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                <input type="text" placeholder="Price (€)" value="${item.price}" data-field="price"
+                       class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                <input type="text" id="${imageInputId}" placeholder="Image URL (optional)" value="${item.imageUrl || ''}" data-field="imageUrl"
+                       class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+            </div>
         </div>
         <div class="grid grid-cols-2 gap-3 mb-3">
             <input type="text" placeholder="Description (optional)" value="${item.description || ''}" data-field="description"
-                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
             <input type="text" placeholder="Note (optional)" value="${item.note || ''}" data-field="note"
-                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                   class="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
         </div>
         <button onclick="removeMenuItem('${category}', ${index})" 
                 class="bg-red-500 hover:bg-red-600 text-white font-semibold px-3 py-1.5 rounded-lg transition-all text-sm">
             🗑️ Remove
         </button>
     `;
+
+    // Add event listener for image URL input after element is added to DOM
+    setTimeout(() => {
+        const imageInput = document.getElementById(imageInputId);
+        const imagePreview = document.getElementById(imagePreviewId);
+
+        if (imageInput && imagePreview) {
+            imageInput.addEventListener('input', (e) => {
+                const url = e.target.value.trim();
+                if (url) {
+                    imagePreview.innerHTML = `<img src="${url}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-zinc-600 text-xs\\'>Invalid URL</span>'">`;
+                } else {
+                    imagePreview.innerHTML = '<span class="text-zinc-600 text-xs">No image</span>';
+                }
+            });
+        }
+    }, 0);
+
     return div;
 }
 
