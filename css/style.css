@@ -343,7 +343,7 @@ p {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
         url('../images/hero-background.jpg') center/cover no-repeat;
     background-attachment: fixed;
     overflow: hidden;
@@ -391,13 +391,16 @@ p {
 .hero__title {
     color: var(--color-accent);
     margin-bottom: var(--space-sm);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.6);
 }
 
 .hero__subtitle {
     font-size: clamp(1.25rem, 2vw, 1.5rem);
-    color: var(--color-text-muted);
+    color: var(--color-text);
     margin-bottom: var(--space-lg);
     font-family: var(--font-accent);
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 0, 0, 0.7);
+    font-weight: 500;
 }
 
 .hero__buttons {
