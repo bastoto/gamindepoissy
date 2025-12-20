@@ -104,7 +104,7 @@ function createMenuItem(item) {
 
     // Add header (name and price) with Tailwind classes
     html += '<div class="flex justify-between items-start gap-2 mb-1">';
-    html += `<h4 class="font-accent text-accent text-base font-semibold flex-1">${item.name}</h4>`;
+    html += `<h4 class="font-accent text-accent text-xl font-semibold flex-1">${item.name}</h4>`;
 
     // Format price with comma (replace . with ,)
     const formattedPrice = item.price.toString().replace('.', ',');
