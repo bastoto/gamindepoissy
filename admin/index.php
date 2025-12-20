@@ -11,9 +11,26 @@ require_once 'auth.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin - Le Gamin de Poissy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="css/admin.css">
 </head>
-<body>
+<body class="dark bg-zinc-950 text-white">
     <div id="app">
         <!-- Setup Screen -->
         <div id="setup-screen" class="screen" style="display: none;">
