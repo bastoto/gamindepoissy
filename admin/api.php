@@ -238,7 +238,7 @@ function processAndTranslate(&$newData, $oldData) {
 
     case 'saveGoogleConfig':
         // Only allow saving if not already configured or if admin is logged in
-        require_once 'google-config.php';
+        require_once 'oauth-config.php';
         
         $currentClientId = defined('GOOGLE_CLIENT_ID') ? GOOGLE_CLIENT_ID : '';
         $currentApiKey = defined('GOOGLE_API_KEY') ? GOOGLE_API_KEY : '';
@@ -272,7 +272,7 @@ function processAndTranslate(&$newData, $oldData) {
             break;
         }
 
-        // Sanitized content for google-config.php
+        // Sanitized content for oauth-config.php
         $configContent = "<?php\n" .
                          "// ===================================\n" .
                          "// GOOGLE OAUTH CONFIGURATION\n" .
@@ -291,10 +291,10 @@ function processAndTranslate(&$newData, $oldData) {
                          "}\n" .
                          "?>";
 
-        if (file_put_contents('google-config.php', $configContent)) {
+        if (file_put_contents('oauth-config.php', $configContent)) {
             // Invalidate opcache to ensure immediate effect
             if (function_exists('opcache_invalidate')) {
-                opcache_invalidate('google-config.php', true);
+                opcache_invalidate('oauth-config.php', true);
             }
             echo json_encode(['success' => true, 'message' => 'Configuration saved successfully']);
         } else {

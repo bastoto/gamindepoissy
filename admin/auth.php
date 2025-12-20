@@ -4,7 +4,7 @@
 // ===================================
 
 require_once 'config.php';
-require_once 'google-config.php';
+require_once 'oauth-config.php';
 
 class Auth {
     

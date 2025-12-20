@@ -1,13 +1,13 @@
 <?php
 require_once 'auth.php';
-require_once 'google-config.php';
+require_once 'oauth-config.php';
 ?>
 <!DOCTYPE html>
 <html lang="fr" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Le Gamin de Poissy</title>
+    <title>Admin Panel</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -74,6 +74,17 @@ require_once 'google-config.php';
                     
                     <div id="setup-error" class="hidden text-red-400 text-sm mb-4 p-3 bg-red-500/10 border-l-4 border-red-500 rounded"></div>
                     
+                    <!-- DEBUG START -->
+                    <div style="background: black; color: yellow; padding: 20px; font-family: monospace; z-index: 9999; position: relative;">
+                    <strong>DEBUG DIAGNOSTIC:</strong><br>
+                    VALUE: "<?php echo defined('GOOGLE_CLIENT_ID') ? GOOGLE_CLIENT_ID : 'UNDEFINED'; ?>"<br>
+                    LENGTH: <?php echo defined('GOOGLE_CLIENT_ID') ? strlen(GOOGLE_CLIENT_ID) : 0; ?><br>
+                    EXPECTED: "YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com"<br>
+                    MATCH CHECK: <?php echo (defined('GOOGLE_CLIENT_ID') && GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com') ? 'MATCHES (Should return False)' : 'DOES NOT MATCH (Returns True)'; ?><br>
+                    FUNCTION RESULT: <?php var_dump(isGoogleOAuthConfigured()); ?>
+                    </div>
+                    <!-- DEBUG END -->
+                    
                     <?php if (isGoogleOAuthConfigured()): ?>
                     <!-- Google Sign-In Button -->
                     <button onclick="handleGoogleSignIn('register')" class="google-btn">
@@ -135,10 +146,11 @@ require_once 'google-config.php';
                         </svg>
                     </div>
                     <h1 class="text-2xl font-bold text-center mb-2">Admin Login</h1>
-                    <p class="text-center text-zinc-400 mb-8">Le Gamin de Poissy</p>
+                    <p class="text-center text-zinc-400 mb-8">Admin Panel</p>
                     
                     <div id="login-error" class="hidden text-red-400 text-sm mb-4 p-3 bg-red-500/10 border-l-4 border-red-500 rounded"></div>
                     
+                    <?php if (isGoogleOAuthConfigured()): ?>
                     <button onclick="handleGoogleSignIn('login')" class="google-btn">
                         <svg viewBox="0 0 24 24">
                             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -148,6 +160,19 @@ require_once 'google-config.php';
                         </svg>
                         Sign in with Google
                     </button>
+                    <?php else: ?>
+                    <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-4 mb-4">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <div>
+                                <h3 class="font-semibold text-amber-400 text-sm mb-1">Configuration requise</h3>
+                                <p class="text-zinc-400 text-xs">La configuration OAuth a été réinitialisée ou est invalide.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <?php endif; ?>
                     
                     <p class="text-center text-zinc-500 text-xs mt-6">
                         Only the registered admin account can access this panel.
@@ -173,7 +198,7 @@ require_once 'google-config.php';
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                         </svg>
-                        Le Gamin de Poissy
+                        Admin Panel
                     </div>
                 </div>
                 <nav class="p-3 flex-1">
