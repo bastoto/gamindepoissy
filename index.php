@@ -55,6 +55,33 @@
         }
     </script>
 
+    <!-- Custom styles for menu grid (applied to dynamic content) -->
+    <style>
+        .menu__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .menu__category {
+            margin-bottom: 3rem;
+        }
+        .menu__category-title {
+            color: #d4af37;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .menu__subcategory {
+            color: #d4af37;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            margin: 1.5rem 0 1rem;
+            padding-left: 0.5rem;
+            border-left: 3px solid #d4af37;
+        }
+    </style>
+
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="images/images.jpg">
 </head>
