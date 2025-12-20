@@ -126,12 +126,12 @@
     </section>
 
     <!-- About Section -->
-    <section class="about section" id="about">
-        <div class="container">
-            <h2 class="section__title fade-in" data-i18n="about.title">À propos de nous</h2>
-            <div class="about__content">
-                <div class="about__text fade-in">
-                    <p class="about__description" data-i18n="about.description">
+    <section class="py-24 bg-zinc-800" id="about">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="text-center mb-16 text-accent font-heading text-4xl md:text-5xl relative fade-in after:content-[''] after:block after:w-20 after:h-1 after:bg-accent after:mx-auto after:mt-4" data-i18n="about.title">À propos de nous</h2>
+            <div class="grid gap-16">
+                <div class="max-w-4xl mx-auto text-center fade-in">
+                    <p class="text-lg leading-relaxed text-zinc-300 mb-6" data-i18n="about.description">
                         Le Gamin de Poissy est bien plus qu'un restaurant : c'est un lieu de vie où se mêlent
                         gourmandise,
                         convivialité et authenticité. Niché au cœur de Poissy, notre établissement vous invite à
@@ -139,7 +139,7 @@
                         un moment chaleureux autour d'une cuisine française généreuse, faite maison et inspirée des
                         saveurs du terroir.
                     </p>
-                    <p class="about__description" data-i18n="about.description2">
+                    <p class="text-lg leading-relaxed text-zinc-300" data-i18n="about.description2">
                         Que ce soit pour un déjeuner entre collègues, un dîner en famille ou une soirée entre amis,
                         nous mettons un point d'honneur à vous accueillir comme à la maison. Dans une ambiance à la fois
                         élégante et décontractée, chaque plat raconte une histoire : celle des produits frais
@@ -148,30 +148,43 @@
                     </p>
                 </div>
 
-                <div class="about__features fade-in">
-                    <div class="feature">
-                        <i class="feature__icon">☀️</i>
-                        <h3 class="feature__title" data-i18n="features.terrace">Terrasse</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mt-8 fade-in">
+                    <div class="text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <h3 class="text-base text-white font-medium" data-i18n="features.terrace">Terrasse</h3>
                     </div>
-                    <div class="feature">
-                        <i class="feature__icon">❄️</i>
-                        <h3 class="feature__title" data-i18n="features.ac">Climatisation</h3>
+                    <div class="text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v8m-4-4h8"/>
+                        </svg>
+                        <h3 class="text-base text-white font-medium" data-i18n="features.ac">Climatisation</h3>
                     </div>
-                    <div class="feature">
-                        <i class="feature__icon">🥡</i>
-                        <h3 class="feature__title" data-i18n="features.takeaway">À emporter</h3>
+                    <div class="text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <h3 class="text-base text-white font-medium" data-i18n="features.takeaway">À emporter</h3>
                     </div>
-                    <div class="feature">
-                        <i class="feature__icon">📶</i>
-                        <h3 class="feature__title" data-i18n="features.wifi">Wi-Fi</h3>
+                    <div class="text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+                        </svg>
+                        <h3 class="text-base text-white font-medium" data-i18n="features.wifi">Wi-Fi</h3>
                     </div>
-                    <div class="feature">
-                        <i class="feature__icon">🐕</i>
-                        <h3 class="feature__title" data-i18n="features.pets">Animaux acceptés</h3>
+                    <div class="text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <h3 class="text-base text-white font-medium" data-i18n="features.pets">Animaux acceptés</h3>
                     </div>
-                    <div class="feature">
-                        <i class="feature__icon">♿</i>
-                        <h3 class="feature__title" data-i18n="features.accessible">Accessible PMR</h3>
+                    <div class="text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                        </svg>
+                        <h3 class="text-base text-white font-medium" data-i18n="features.accessible">Accessible PMR</h3>
                     </div>
                 </div>
             </div>
