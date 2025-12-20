@@ -564,37 +564,38 @@
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer__content">
-                <div class="footer__section">
-                    <h3 class="footer__title">Le Gamin de Poissy</h3>
-                    <p class="footer__text">Restaurant français authentique</p>
-                    <p class="footer__text">Cuisine généreuse et faite maison</p>
+    <footer class="bg-zinc-800 py-16 border-t border-zinc-700">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 mb-16">
+                <div>
+                    <h3 class="text-accent text-xl font-heading mb-4">Le Gamin de Poissy</h3>
+                    <p class="text-zinc-400 text-sm mb-2">Restaurant français authentique</p>
+                    <p class="text-zinc-400 text-sm">Cuisine généreuse et faite maison</p>
                 </div>
 
-                <div class="footer__section">
-                    <h3 class="footer__title" data-i18n="footer.links">Liens utiles</h3>
-                    <ul class="footer__links">
-                        <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
-                        <li><a href="#hours" data-i18n="nav.hours">Horaires</a></li>
-                        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                <div>
+                    <h3 class="text-accent text-xl font-heading mb-4" data-i18n="footer.links">Liens utiles</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#menu" class="text-zinc-400 hover:text-accent transition-colors text-sm" data-i18n="nav.menu">Menu</a></li>
+                        <li><a href="#hours" class="text-zinc-400 hover:text-accent transition-colors text-sm" data-i18n="nav.hours">Horaires</a></li>
+                        <li><a href="#contact" class="text-zinc-400 hover:text-accent transition-colors text-sm" data-i18n="nav.contact">Contact</a></li>
                     </ul>
                 </div>
 
-                <div class="footer__section">
-                    <h3 class="footer__title" data-i18n="footer.legal">Informations légales</h3>
-                    <ul class="footer__links">
-                        <li><a href="#" data-i18n="footer.privacy">Protection des données</a></li>
-                        <li><a href="#" data-i18n="footer.terms">Mentions légales</a></li>
+                <div>
+                    <h3 class="text-accent text-xl font-heading mb-4" data-i18n="footer.legal">Informations légales</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-zinc-400 hover:text-accent transition-colors text-sm" data-i18n="footer.privacy">Protection des données</a></li>
+                        <li><a href="#" class="text-zinc-400 hover:text-accent transition-colors text-sm" data-i18n="footer.terms">Mentions légales</a></li>
                     </ul>
                 </div>
             </div>
 
-            <div class="footer__bottom">
-                <p>&copy; 2024 Le Gamin de Poissy. Tous droits réservés.</p>
+            <div class="border-t border-zinc-700 pt-8 flex justify-between items-center flex-wrap gap-4">
+                <p class="text-zinc-500 text-sm">&copy; 2024 Le Gamin de Poissy. Tous droits réservés.</p>
                 <!-- Discreet admin access -->
-                <a href="admin/" class="admin-access" style="opacity: 0.05; font-size: 0.75rem; color: #666; transition: opacity 0.3s;" 
+                <a href="admin/" class="text-zinc-700 hover:text-zinc-500 transition-opacity text-xs" 
+                   style="opacity: 0.05;" 
                    onmouseover="this.style.opacity='0.3'" onmouseout="this.style.opacity='0.05'">🔒</a>
             </div>
         </div>
