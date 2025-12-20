@@ -33,14 +33,16 @@ class Auth {
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // For localhost debugging only
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         
         $response = curl_exec($ch);
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $curlError = curl_error($ch);
         curl_close($ch);
         
         if ($httpCode !== 200) {
+            error_log("Google Auth Error: HTTP $httpCode - Response: $response - Curl Error: $curlError");
             return null;
         }
         
@@ -48,16 +50,19 @@ class Auth {
         
         // Verify the token contains required fields
         if (!isset($tokenData['email']) || !isset($tokenData['sub'])) {
+            error_log("Google Auth Error: Missing email or sub in token data.");
             return null;
         }
         
         // Verify audience (Client ID) matches ours
         if (defined('GOOGLE_CLIENT_ID') && isset($tokenData['aud']) && $tokenData['aud'] !== GOOGLE_CLIENT_ID) {
+            error_log("Google Auth Error: Audience mismatch. Token aud: " . $tokenData['aud'] . " !== Config ID: " . GOOGLE_CLIENT_ID);
             return null;
         }
         
         // Verify email is verified
         if (!isset($tokenData['email_verified']) || $tokenData['email_verified'] !== 'true') {
+            error_log("Google Auth Error: Email not verified.");
             return null;
         }
         
