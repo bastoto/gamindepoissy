@@ -84,7 +84,9 @@ function createMenuItem(item) {
     // Add header (name and price)
     html += '<div class="menu__item-header">';
     html += `<h4 class="menu__item-name">${item.name}</h4>`;
-    html += `<span class="menu__item-price">${item.price}€</span>`;
+    // Format price with comma (replace . with ,)
+    const formattedPrice = item.price.toString().replace('.', ',');
+    html += `<span class="menu__item-price">${formattedPrice}€</span>`;
     html += '</div>';
 
     // Add description if exists
