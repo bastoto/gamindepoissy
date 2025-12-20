@@ -520,7 +520,7 @@
                     </div>
                 </div>
                 <div class="text-center mt-8 px-4 py-4 bg-zinc-900 rounded-lg">
-                    <span class="hours__status-text text-lg font-semibold" id="status-text">Actuellement fermé</span>
+                    <span class="hours__status-text text-lg font-semibold text-white" id="status-text">Actuellement fermé</span>
                 </div>
             </div>
         </div>
