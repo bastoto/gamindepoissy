@@ -86,12 +86,21 @@ function renderMenuCategory(categoryId, items) {
 function createMenuItem(item) {
     const div = document.createElement('div');
 
-    // Base classes - relative positioning for overlay
-    div.className = 'menu__item relative rounded-lg overflow-hidden border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent fade-in';
+    // Base classes - relative positioning for overlay, cursor pointer for clickable
+    div.className = 'menu__item relative rounded-lg overflow-hidden border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent fade-in cursor-pointer';
 
     if (item.highlight) {
-        div.className = 'menu__item relative rounded-lg overflow-hidden border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] fade-in';
+        div.className = 'menu__item relative rounded-lg overflow-hidden border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] fade-in cursor-pointer';
     }
+
+    // Store item data for lightbox
+    div.dataset.name = item.name;
+    div.dataset.price = item.price;
+    div.dataset.imageUrl = item.imageUrl || '';
+    div.dataset.description = item.description || '';
+
+    // Add click handler for lightbox
+    div.addEventListener('click', () => openMenuLightbox(item));
 
     // Build HTML
     let html = '';
@@ -117,3 +126,61 @@ function createMenuItem(item) {
     div.innerHTML = html;
     return div;
 }
+
+// Lightbox functions for menu item preview
+function openMenuLightbox(item) {
+    // Create lightbox if it doesn't exist
+    let lightbox = document.getElementById('menu-lightbox');
+    if (!lightbox) {
+        lightbox = document.createElement('div');
+        lightbox.id = 'menu-lightbox';
+        lightbox.className = 'fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300';
+        lightbox.innerHTML = `
+            <div class="relative max-w-4xl w-full bg-zinc-900 rounded-2xl overflow-hidden shadow-2xl">
+                <button onclick="closeMenuLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-black/50 hover:bg-black/70 rounded-full flex items-center justify-center text-white transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                <img id="lightbox-image" src="" alt="" class="w-full max-h-[60vh] object-cover">
+                <div class="p-6 bg-zinc-900">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 id="lightbox-name" class="font-heading text-accent text-2xl font-bold"></h3>
+                        <span id="lightbox-price" class="text-accent font-bold text-2xl"></span>
+                    </div>
+                    <p id="lightbox-description" class="text-zinc-300 text-base"></p>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(lightbox);
+
+        // Close on backdrop click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeMenuLightbox();
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMenuLightbox();
+        });
+    }
+
+    // Populate lightbox content
+    document.getElementById('lightbox-image').src = item.imageUrl || '';
+    document.getElementById('lightbox-name').textContent = item.name;
+    document.getElementById('lightbox-price').textContent = item.price.toString().replace('.', ',') + '€';
+    document.getElementById('lightbox-description').textContent = item.description || '';
+
+    // Show lightbox
+    lightbox.classList.remove('opacity-0', 'pointer-events-none');
+}
+
+function closeMenuLightbox() {
+    const lightbox = document.getElementById('menu-lightbox');
+    if (lightbox) {
+        lightbox.classList.add('opacity-0', 'pointer-events-none');
+    }
+}
+
+// Make closeMenuLightbox available globally
+window.closeMenuLightbox = closeMenuLightbox;
