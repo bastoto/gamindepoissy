@@ -192,9 +192,9 @@
     </section>
 
     <!-- Menu Section -->
-    <section class="menu section" id="menu">
-        <div class="container">
-            <h2 class="section__title fade-in" data-i18n="menu.title">Notre Menu</h2>
+    <section class="py-24 bg-zinc-900" id="menu">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="text-center mb-16 text-accent font-heading text-4xl md:text-5xl relative fade-in after:content-[''] after:block after:w-20 after:h-1 after:bg-accent after:mx-auto after:mt-4" data-i18n="menu.title">Notre Menu</h2>
 
             <!-- Special Offers -->
             <div class="menu__category fade-in">
@@ -465,42 +465,42 @@
     </section>
 
     <!-- Opening Hours -->
-    <section class="hours section" id="hours">
-        <div class="container">
-            <h2 class="section__title fade-in" data-i18n="hours.title">Horaires d'ouverture</h2>
-            <div class="hours__content fade-in">
-                <div class="hours__table">
-                    <div class="hours__row" data-day="1">
-                        <span class="hours__day" data-i18n="hours.monday">Lundi</span>
-                        <span class="hours__time" data-i18n="hours.closed">Fermé</span>
+    <section class="py-24 bg-zinc-800" id="hours">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="text-center mb-16 text-accent font-heading text-4xl md:text-5xl relative fade-in after:content-[''] after:block after:w-20 after:h-1 after:bg-accent after:mx-auto after:mt-4" data-i18n="hours.title">Horaires d'ouverture</h2>
+            <div class="max-w-2xl mx-auto fade-in">
+                <div class="bg-zinc-900 rounded-lg overflow-hidden">
+                    <div class="hours__row flex justify-between px-8 py-4 border-b border-zinc-800 hover:bg-zinc-800 transition-colors duration-200" data-day="1">
+                        <span class="font-semibold text-white" data-i18n="hours.monday">Lundi</span>
+                        <span class="text-zinc-400" data-i18n="hours.closed">Fermé</span>
                     </div>
-                    <div class="hours__row" data-day="2">
-                        <span class="hours__day" data-i18n="hours.tuesday">Mardi</span>
-                        <span class="hours__time">09:00 - 23:30</span>
+                    <div class="hours__row flex justify-between px-8 py-4 border-b border-zinc-800 hover:bg-zinc-800 transition-colors duration-200" data-day="2">
+                        <span class="font-semibold text-white" data-i18n="hours.tuesday">Mardi</span>
+                        <span class="text-zinc-400">09:00 - 23:30</span>
                     </div>
-                    <div class="hours__row" data-day="3">
-                        <span class="hours__day" data-i18n="hours.wednesday">Mercredi</span>
-                        <span class="hours__time">09:00 - 23:30</span>
+                    <div class="hours__row flex justify-between px-8 py-4 border-b border-zinc-800 hover:bg-zinc-800 transition-colors duration-200" data-day="3">
+                        <span class="font-semibold text-white" data-i18n="hours.wednesday">Mercredi</span>
+                        <span class="text-zinc-400">09:00 - 23:30</span>
                     </div>
-                    <div class="hours__row" data-day="4">
-                        <span class="hours__day" data-i18n="hours.thursday">Jeudi</span>
-                        <span class="hours__time">09:00 - 00:00</span>
+                    <div class="hours__row flex justify-between px-8 py-4 border-b border-zinc-800 hover:bg-zinc-800 transition-colors duration-200" data-day="4">
+                        <span class="font-semibold text-white" data-i18n="hours.thursday">Jeudi</span>
+                        <span class="text-zinc-400">09:00 - 00:00</span>
                     </div>
-                    <div class="hours__row" data-day="5">
-                        <span class="hours__day" data-i18n="hours.friday">Vendredi</span>
-                        <span class="hours__time">09:00 - 00:00</span>
+                    <div class="hours__row flex justify-between px-8 py-4 border-b border-zinc-800 hover:bg-zinc-800 transition-colors duration-200" data-day="5">
+                        <span class="font-semibold text-white" data-i18n="hours.friday">Vendredi</span>
+                        <span class="text-zinc-400">09:00 - 00:00</span>
                     </div>
-                    <div class="hours__row" data-day="6">
-                        <span class="hours__day" data-i18n="hours.saturday">Samedi</span>
-                        <span class="hours__time">09:00 - 00:00</span>
+                    <div class="hours__row flex justify-between px-8 py-4 border-b border-zinc-800 hover:bg-zinc-800 transition-colors duration-200" data-day="6">
+                        <span class="font-semibold text-white" data-i18n="hours.saturday">Samedi</span>
+                        <span class="text-zinc-400">09:00 - 00:00</span>
                     </div>
-                    <div class="hours__row" data-day="0">
-                        <span class="hours__day" data-i18n="hours.sunday">Dimanche</span>
-                        <span class="hours__time">10:00 - 16:00</span>
+                    <div class="hours__row flex justify-between px-8 py-4 hover:bg-zinc-800 transition-colors duration-200" data-day="0">
+                        <span class="font-semibold text-white" data-i18n="hours.sunday">Dimanche</span>
+                        <span class="text-zinc-400">10:00 - 16:00</span>
                     </div>
                 </div>
-                <div class="hours__status">
-                    <span class="hours__status-text" id="status-text">Actuellement fermé</span>
+                <div class="text-center mt-8 px-4 py-4 bg-zinc-900 rounded-lg">
+                    <span class="hours__status-text text-lg font-semibold" id="status-text">Actuellement fermé</span>
                 </div>
             </div>
         </div>
