@@ -33,7 +33,12 @@ class Auth {
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // For localhost debugging only
+        
+        // Disable SSL verification ONLY for localhost/WAMP debugging
+        // In production, this MUST be true for security
+        $isLocalhost = in_array($_SERVER['HTTP_HOST'], ['localhost', '127.0.0.1', '::1']);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, !$isLocalhost);
+        
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         
         $response = curl_exec($ch);
