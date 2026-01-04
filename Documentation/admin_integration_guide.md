@@ -95,7 +95,7 @@ project-root/
                     "description": "Description...",
                     "description_en": "...",
                     "description_es": "...",
-                    "imageUrl": "images/menu/filename.jpg",
+                    "imageUrl": "admin/images/productimages/filename.jpg",
                     "note": "Optional note"
                 }
             ]
@@ -440,8 +440,8 @@ The dynamic menu uses this card structure:
 6. [ ] Admin panel has matching editors for each content section
 7. [ ] `admin/upload.php` includes `config.php` for session
 8. [ ] All admin files include `config.php` for consistent session handling
-9. [ ] Image paths in content.json are relative: `images/menu/filename.jpg`
-10. [ ] Frontend prepends path if needed: `../images/menu/` for admin preview
+9. [ ] Image paths in content.json are relative: `admin/images/productimages/filename.jpg`
+10. [ ] Frontend prepends path if needed: `../admin/images/productimages/` for admin preview
 
 ---
 

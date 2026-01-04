@@ -33,6 +33,7 @@
     <!-- Styles -->
     <link rel="stylesheet" href="css/animations.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="css/reservation-modal.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="css/contact-form.css?v=<?php echo time(); ?>">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
@@ -172,7 +173,7 @@
              style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/hero-background.jpg') center/cover no-repeat;" id="home">
         <div class="relative z-10 text-center px-8 max-w-4xl">
             <img src="images/images.jpg" alt="Le Gamin de Poissy" class="w-36 h-36 mx-auto mb-8 rounded-full border-4 border-accent shadow-[0_0_20px_rgba(212,175,55,0.3)] fade-in">
-            <h1 class="font-heading text-5xl md:text-6xl lg:text-7xl text-accent mb-4 fade-in" style="text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.6);" data-i18n="hero.title">Le Gamin de Poissy</h1>
+            <h1 class="font-heading text-5xl md:text-6xl lg:text-7xl text-accent mb-4 fade-in" style="text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.6);">Le Gamin de Poissy</h1>
             <p class="font-accent text-xl md:text-2xl text-white mb-12 font-medium fade-in" style="text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 0, 0, 0.7);" data-i18n="hero.subtitle">Cuisine française généreuse et authentique</p>
             <div class="flex gap-4 justify-center flex-wrap fade-in">
                 <a href="#menu" class="bg-accent text-zinc-900 px-8 py-4 rounded-lg font-semibold uppercase text-sm tracking-wide hover:bg-accent-hover transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.3)]" data-i18n="hero.viewMenu">Voir le menu</a>
@@ -190,10 +191,10 @@
     <!-- About Section -->
     <section class="py-24 bg-zinc-800" id="about">
         <div class="max-w-7xl mx-auto px-8">
-            <h2 class="text-center mb-16 text-accent font-heading text-4xl md:text-5xl relative fade-in after:content-[''] after:block after:w-20 after:h-1 after:bg-accent after:mx-auto after:mt-4" data-i18n="about.title">À propos de nous</h2>
+            <h2 id="about-title" class="text-center mb-16 text-accent font-heading text-4xl md:text-5xl relative fade-in after:content-[''] after:block after:w-20 after:h-1 after:bg-accent after:mx-auto after:mt-4" data-i18n="about.title">À propos de nous</h2>
             <div class="grid gap-16">
                 <div class="max-w-4xl mx-auto text-center fade-in">
-                    <p class="text-lg leading-relaxed text-zinc-300 mb-6" data-i18n="about.description">
+                    <p id="about-description" class="text-lg leading-relaxed text-zinc-300 mb-6" data-i18n="about.description">
                         Le Gamin de Poissy est bien plus qu'un restaurant : c'est un lieu de vie où se mêlent
                         gourmandise,
                         convivialité et authenticité. Niché au cœur de Poissy, notre établissement vous invite à
@@ -201,7 +202,7 @@
                         un moment chaleureux autour d'une cuisine française généreuse, faite maison et inspirée des
                         saveurs du terroir.
                     </p>
-                    <p class="text-lg leading-relaxed text-zinc-300" data-i18n="about.description2">
+                    <p id="about-description-2" class="text-lg leading-relaxed text-zinc-300" data-i18n="about.description2">
                         Que ce soit pour un déjeuner entre collègues, un dîner en famille ou une soirée entre amis,
                         nous mettons un point d'honneur à vous accueillir comme à la maison. Dans une ambiance à la fois
                         élégante et décontractée, chaque plat raconte une histoire : celle des produits frais
@@ -273,6 +274,84 @@
             <h2 class="text-center mb-16 text-accent font-heading text-4xl md:text-5xl relative fade-in after:content-[''] after:block after:w-20 after:h-1 after:bg-accent after:mx-auto after:mt-4" data-i18n="contact.title">Nous contacter</h2>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
                 <div class="flex flex-col gap-8 fade-in">
+                    <!-- Contact Form -->
+                    <div class="contact-form">
+                        <h3 class="contact-form__title" data-i18n="form.title">Envoyez-nous un message</h3>
+                        
+                        <div class="contact-form__message"></div>
+                        
+                        <form id="contact-form">
+                            <div class="contact-form__group">
+                                <label class="contact-form__label contact-form__label--required" for="contact-name" data-i18n="form.name">Nom</label>
+                                <input 
+                                    type="text" 
+                                    id="contact-name" 
+                                    name="name" 
+                                    class="contact-form__input" 
+                                    required
+                                    data-i18n-placeholder="form.name.placeholder"
+                                    placeholder="Votre nom">
+                                <span class="contact-form__error-message"></span>
+                            </div>
+
+                            <div class="contact-form__group">
+                                <label class="contact-form__label contact-form__label--required" for="contact-email" data-i18n="form.email">Email</label>
+                                <input 
+                                    type="email" 
+                                    id="contact-email" 
+                                    name="email" 
+                                    class="contact-form__input" 
+                                    required
+                                    data-i18n-placeholder="form.email.placeholder"
+                                    placeholder="votre@email.com">
+                                <span class="contact-form__error-message"></span>
+                            </div>
+
+                            <div class="contact-form__group">
+                                <label class="contact-form__label" for="contact-phone" data-i18n="form.phone">Téléphone</label>
+                                <input 
+                                    type="tel" 
+                                    id="contact-phone" 
+                                    name="phone" 
+                                    class="contact-form__input"
+                                    data-i18n-placeholder="form.phone.placeholder"
+                                    placeholder="+33 6 12 34 56 78">
+                                <span class="contact-form__error-message"></span>
+                            </div>
+
+                            <div class="contact-form__group">
+                                <label class="contact-form__label contact-form__label--required" for="contact-subject" data-i18n="form.subject">Sujet</label>
+                                <input 
+                                    type="text" 
+                                    id="contact-subject" 
+                                    name="subject" 
+                                    class="contact-form__input" 
+                                    required
+                                    data-i18n-placeholder="form.subject.placeholder"
+                                    placeholder="Sujet de votre message">
+                                <span class="contact-form__error-message"></span>
+                            </div>
+
+                            <div class="contact-form__group">
+                                <label class="contact-form__label contact-form__label--required" for="contact-message" data-i18n="form.message">Message</label>
+                                <textarea 
+                                    id="contact-message" 
+                                    name="message" 
+                                    class="contact-form__textarea" 
+                                    required
+                                    data-i18n-placeholder="form.message.placeholder"
+                                    placeholder="Votre message..."></textarea>
+                                <span class="contact-form__error-message"></span>
+                            </div>
+
+                            <button type="submit" class="contact-form__submit" data-i18n="form.submit">
+                                Envoyer le message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Information -->
+
                     <a href="https://www.google.com/maps/search/?api=1&query=18+Rue+du+8+Mai+1945,+78300+Poissy,+France" target="_blank" rel="noopener noreferrer" class="block">
                         <div class="flex gap-4 p-8 bg-zinc-800 rounded-lg hover:bg-zinc-700 transition-colors cursor-pointer">
                             <svg class="w-8 h-8 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -441,10 +520,10 @@
     </nav>
 
     <!-- Scripts -->
-    <script src="js/i18n.js?v=<?php echo time(); ?>"></script>
     <script src="js/content-loader.js?v=<?php echo time(); ?>"></script>
     <script src="js/main.js?v=<?php echo time(); ?>"></script>
     <script src="js/reservation.js?v=<?php echo time(); ?>"></script>
+    <script src="js/contact-form.js?v=<?php echo time(); ?>"></script>
     
     <!-- Discreet Admin Access -->
     <script>

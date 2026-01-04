@@ -8,7 +8,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 // Paths
-define('DATA_DIR', __DIR__ . '/../data/');
+define('DATA_DIR', __DIR__ . '/data/');
 define('ADMIN_FILE', DATA_DIR . 'admin.json');
 define('CONTENT_FILE', DATA_DIR . 'content.json');
 
@@ -59,5 +59,8 @@ function sanitizeInput($data, $key = null) {
         return trim($clean);
     }
 
-    return htmlspecialchars(strip_tags(trim($data)), ENT_QUOTES, 'UTF-8');
+    // Decode first to prevent double-encoding, then sanitize
+    $decoded = html_entity_decode(trim($data), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $stripped = strip_tags($decoded);
+    return htmlspecialchars($stripped, ENT_QUOTES, 'UTF-8');
 }

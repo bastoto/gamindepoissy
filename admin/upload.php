@@ -15,7 +15,7 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
 }
 
 // Configuration
-$uploadDir = '../images/menu/';
+$uploadDir = 'images/productimages/';
 $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
 $maxFileSize = 5 * 1024 * 1024; // 5MB
 
@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Move uploaded file
     if (move_uploaded_file($file['tmp_name'], $destination)) {
         // Return the public URL for the image
-        $publicUrl = 'images/menu/' . $filename;
+        $publicUrl = 'admin/images/productimages/' . $filename;
         echo json_encode([
             'success' => true,
             'imageUrl' => $publicUrl,

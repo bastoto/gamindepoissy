@@ -1,145 +1,230 @@
 // ===================================
-// DYNAMIC CONTENT LOADER
+// UNIFIED CONTENT & TRANSLATION LOADER
 // ===================================
+// This file handles ALL content loading and translation.
+// No separate i18n.js needed - everything uses content.json as source of truth.
 
 // Global content cache
 window.menuContent = null;
+window.currentLanguage = 'fr';
 
+// ===================================
+// INITIALIZATION
+// ===================================
 document.addEventListener('DOMContentLoaded', async () => {
-    console.log('DOM loaded, starting content loader...');
+    console.log('Initializing unified content loader...');
+
+    // 1. Detect language first
+    detectLanguage();
+
+    // 2. Load content and render
     await loadDynamicContent();
 
-    // Listen for language changes
-    window.addEventListener('languageChanged', (e) => {
-        console.log('Language changed to:', e.detail.language);
-        if (window.menuContent) {
-            // Re-render menu with new language
-            renderAllCategories(window.menuContent);
-
-            // Re-render services with new language
-            if (window.menuContent.services && window.menuContent.services.items) {
-                renderServices(window.menuContent.services.items);
-            }
-
-            // Re-render about section
-            if (window.menuContent.about) {
-                const aboutTitle = document.getElementById('about-title');
-                const aboutDesc1 = document.getElementById('about-description');
-                const aboutDesc2 = document.getElementById('about-description-2');
-
-                if (aboutTitle) aboutTitle.textContent = getLocalizedContent(window.menuContent.about, 'title');
-                if (aboutDesc1) aboutDesc1.innerHTML = getLocalizedContent(window.menuContent.about, 'description');
-                if (aboutDesc2) aboutDesc2.innerHTML = getLocalizedContent(window.menuContent.about, 'description2');
-            }
-        }
-    });
+    // 3. Setup language selector
+    setupLanguageSelector();
 });
 
+// ===================================
+// LANGUAGE DETECTION
+// ===================================
+function detectLanguage() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlLang = urlParams.get('lang');
+    const savedLang = localStorage.getItem('preferredLanguage');
+    const browserLang = navigator.language.split('-')[0];
+
+    // Priority: URL > localStorage > browser > default (fr)
+    window.currentLanguage = urlLang || savedLang || browserLang || 'fr';
+
+    console.log('Language detected:', window.currentLanguage);
+}
+
+// ===================================
+// LANGUAGE SWITCHING
+// ===================================
+function changeLanguage(lang) {
+    window.currentLanguage = lang;
+
+    // Update URL
+    const url = new URL(window.location);
+    url.searchParams.set('lang', lang);
+    window.history.pushState({}, '', url);
+
+    // Save preference
+    localStorage.setItem('preferredLanguage', lang);
+
+    // Update HTML lang attribute
+    document.documentElement.lang = lang;
+
+    // Update language selector
+    const selector = document.getElementById('language-select');
+    if (selector) selector.value = lang;
+
+    // Re-render all content with new language
+    if (window.menuContent) {
+        renderAllContent(window.menuContent);
+    }
+
+    console.log('Language changed to:', lang);
+}
+
+function setupLanguageSelector() {
+    const selector = document.getElementById('language-select');
+    if (!selector) return;
+
+    // Set current value
+    selector.value = window.currentLanguage;
+
+    // Listen for changes
+    selector.addEventListener('change', (e) => {
+        changeLanguage(e.target.value);
+    });
+}
+
+// ===================================
+// CONTENT LOADING
+// ===================================
 async function loadDynamicContent() {
     try {
-        console.log('Loading dynamic content...');
-
         // Load content from JSON with cache busting
-        const response = await fetch('data/content.json?v=' + Date.now());
+        const response = await fetch('admin/data/content.json?v=' + Date.now());
 
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
 
         const content = await response.json();
-        window.menuContent = content; // Cache it
-        console.log('Content loaded successfully:', content);
+        window.menuContent = content;
+        console.log('Content loaded successfully');
 
-        renderAllCategories(content);
-
-        // Populate About Section
-        if (content.about) {
-            const aboutTitle = document.getElementById('about-title');
-            const aboutDesc1 = document.getElementById('about-description');
-            const aboutDesc2 = document.getElementById('about-description-2');
-
-            if (aboutTitle) aboutTitle.textContent = getLocalizedContent(content.about, 'title');
-            if (aboutDesc1) aboutDesc1.innerHTML = getLocalizedContent(content.about, 'description');
-            if (aboutDesc2) aboutDesc2.innerHTML = getLocalizedContent(content.about, 'description2');
-        }
-
-        // Update Language Selector
+        // Update language selector options based on available languages
         if (content.settings && content.settings.languages) {
-            updateLanguageSelector(content.settings.languages);
+            updateLanguageSelectorOptions(content.settings.languages);
         }
 
-        // Update Dynamic Translations (UI strings)
-        if (content.translations && window.updateTranslations) {
-            window.updateTranslations(content.translations);
-        }
-
-        // Render Services
-        if (content.services && content.services.items) {
-            renderServices(content.services.items);
-            // Optionally update title if element exists
-            // const serviceTitle = document.getElementById('services-title');
-            // if (serviceTitle) serviceTitle.textContent = getLocalizedContent(content.services, 'title');
-        }
-
-        // Set dynamic Google Maps URL for address card
-        if (content.contact && content.contact.address && content.contact.address.googleMapsUrl) {
-            const addressLink = document.querySelector('a[href*="google.com/maps"]');
-            if (addressLink) {
-                // Decode entities just in case
-                const url = content.contact.address.googleMapsUrl.replace(/&amp;/g, '&');
-                addressLink.href = url;
-            }
-        }
+        // Render all content
+        renderAllContent(content);
 
     } catch (error) {
         console.error('Failed to load dynamic content:', error);
-        // Silent fail or minimal alert
     }
 }
 
-// Update renderAllCategories to use dynamic structure
-function renderAllCategories(content) {
-    const parentContainer = document.querySelector('#menu .max-w-7xl');
-    if (!parentContainer) {
-        console.error('Menu container not found');
-        return;
+// ===================================
+// RENDER ALL CONTENT
+// ===================================
+function renderAllContent(content) {
+    // Update static UI elements (nav, hero, hours, contact, footer)
+    if (content.translations) {
+        updateStaticUI(content.translations);
     }
 
-    // Clear existing menu categories (keep the title)
-    // We assume the first child is the H2 title, we remove everything after it
+    // Render About Section
+    if (content.about) {
+        renderAboutSection(content.about);
+    }
+
+    // Render Menu
+    renderAllCategories(content);
+
+    // Render Services
+    if (content.services && content.services.items) {
+        renderServices(content.services.items);
+    }
+
+    // Render Contact Information
+    if (content.contact) {
+        renderContactInfo(content.contact);
+    }
+}
+
+// ===================================
+// STATIC UI TRANSLATION
+// ===================================
+function updateStaticUI(translations) {
+    const lang = window.currentLanguage;
+    const langTranslations = translations[lang] || translations['en'] || translations['fr'] || {};
+
+    // Get all elements with data-i18n attribute
+    const elements = document.querySelectorAll('[data-i18n]');
+
+    elements.forEach(element => {
+        const key = element.getAttribute('data-i18n');
+
+        // Skip about.* keys - they're handled separately from content.about
+        if (key.startsWith('about.')) return;
+
+        // Get translation
+        let translation = langTranslations[key];
+
+        // Fallback chain: requested lang > en > fr
+        if (!translation && translations['en']) {
+            translation = translations['en'][key];
+        }
+        if (!translation && translations['fr']) {
+            translation = translations['fr'][key];
+        }
+
+        if (translation) {
+            translation = decodeHtmlEntities(translation);
+
+            if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                element.placeholder = translation;
+            } else {
+                element.textContent = translation;
+            }
+        }
+    });
+}
+
+// ===================================
+// ABOUT SECTION
+// ===================================
+function renderAboutSection(about) {
+    const aboutTitle = document.querySelector('[data-i18n="about.title"]');
+    const aboutDesc1 = document.querySelector('[data-i18n="about.description"]');
+    const aboutDesc2 = document.querySelector('[data-i18n="about.description2"]');
+
+    if (aboutTitle) aboutTitle.textContent = getLocalizedContent(about, 'title');
+    if (aboutDesc1) aboutDesc1.innerHTML = getLocalizedContent(about, 'description');
+    if (aboutDesc2) aboutDesc2.innerHTML = getLocalizedContent(about, 'description2');
+}
+
+// ===================================
+// MENU RENDERING
+// ===================================
+function renderAllCategories(content) {
+    const parentContainer = document.querySelector('#menu .max-w-7xl');
+    if (!parentContainer) return;
+
+    // Keep the H2 title
     const title = parentContainer.querySelector('h2');
     parentContainer.innerHTML = '';
     if (title) parentContainer.appendChild(title);
 
-    // Render dynamic menu sections
+    // Render menu sections
     if (Array.isArray(content.menu)) {
         content.menu.forEach(section => {
             renderDynamicMenuSection(parentContainer, section);
         });
     }
 
-    console.log('All menu categories rendered successfully');
-
-    // Make menu items visible (trigger fade-in animation)
+    // Trigger fade-in animations
     setTimeout(() => {
-        const menuItems = document.querySelectorAll('.menu__item.fade-in');
-        menuItems.forEach(item => {
+        document.querySelectorAll('.menu__item.fade-in').forEach(item => {
             item.classList.add('visible');
         });
     }, 100);
 }
 
 function renderDynamicMenuSection(parentContainer, section) {
-    // Create Section Container
     const sectionDiv = document.createElement('div');
     sectionDiv.className = 'menu__category mb-12';
 
     // Section Title
     const title = document.createElement('h3');
     title.className = 'menu__category-title text-accent font-heading text-3xl font-bold text-center mb-8 relative inline-block w-full';
-    title.style.fontFamily = "'Playfair Display', serif"; // Ensure font
-
-    // Get translated title
+    title.style.fontFamily = "'Playfair Display', serif";
     title.textContent = getLocalizedContent(section, 'title');
 
     // Grid Container
@@ -149,8 +234,7 @@ function renderDynamicMenuSection(parentContainer, section) {
     // Render Items
     if (section.items && section.items.length > 0) {
         section.items.forEach(item => {
-            const itemEl = createMenuItem(item);
-            grid.appendChild(itemEl);
+            grid.appendChild(createMenuItem(item));
         });
     }
 
@@ -159,82 +243,37 @@ function renderDynamicMenuSection(parentContainer, section) {
     parentContainer.appendChild(sectionDiv);
 }
 
-// NOTE: renderMenuCategory is deprecated/removed in favor of renderDynamicMenuSection
-
-
 function createMenuItem(item) {
     const div = document.createElement('div');
     const name = getLocalizedContent(item, 'name');
     const price = item.price;
     const imageUrl = item.imageUrl || '';
 
-    // Base classes with aspect-ratio for proper height
-    div.className = 'menu__item relative rounded-lg overflow-hidden border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent fade-in cursor-pointer aspect-[4/3] bg-zinc-800';
+    div.className = item.highlight
+        ? 'menu__item relative rounded-lg overflow-hidden border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] fade-in cursor-pointer aspect-[4/3] bg-zinc-800'
+        : 'menu__item relative rounded-lg overflow-hidden border border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-accent fade-in cursor-pointer aspect-[4/3] bg-zinc-800';
 
-    if (item.highlight) {
-        div.className = 'menu__item relative rounded-lg overflow-hidden border-2 border-accent transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] fade-in cursor-pointer aspect-[4/3] bg-zinc-800';
-    }
-
-    // Store original item data for lightbox (helper will be called inside lightbox)
     div.itemData = item;
-
-    // Add click handler for lightbox
     div.addEventListener('click', () => openMenuLightbox(item));
 
-    // Build HTML
     let html = '';
-
-    // Full-bleed background image or placeholder
     if (imageUrl && imageUrl.trim() !== '') {
         html += `<img src="${imageUrl}" alt="${name}" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">`;
     }
-
-    // Dark gradient overlay
     html += '<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>';
-
-    // Label box at bottom with title and price
     html += '<div class="absolute bottom-0 left-0 right-0 p-3 bg-zinc-900/90 backdrop-blur-sm">';
     html += '<div class="flex justify-between items-center gap-2">';
     html += `<h4 class="font-accent text-accent text-lg font-semibold truncate">${name}</h4>`;
-
-    const formattedPrice = price.toString().replace('.', ',');
-    html += `<span class="text-accent font-bold text-lg whitespace-nowrap">${formattedPrice}€</span>`;
-    html += '</div>';
-    html += '</div>';
+    html += `<span class="text-accent font-bold text-lg whitespace-nowrap">${price.toString().replace('.', ',')}€</span>`;
+    html += '</div></div>';
 
     div.innerHTML = html;
     return div;
 }
 
-// Update language selector options
-function updateLanguageSelector(languages) {
-    const selector = document.getElementById('language-select');
-    if (!selector || !languages) return;
-
-    const flags = {
-        'fr': '🇫🇷 FR',
-        'en': '🇬🇧 EN',
-        'es': '🇪🇸 ES',
-        'de': '🇩🇪 DE',
-        'it': '🇮🇹 IT',
-        'pt': '🇵🇹 PT'
-    };
-
-    let html = '';
-    languages.forEach(lang => {
-        const label = flags[lang] || lang.toUpperCase();
-        html += `<option value="${lang}">${label}</option>`;
-    });
-
-    selector.innerHTML = html;
-
-    // Restore current selection
-    if (window.currentLanguage) {
-        selector.value = window.currentLanguage;
-    }
-}
-
-// Render services grid
+// ===================================
+// SERVICES RENDERING
+// ===================================
 function renderServices(services) {
     const container = document.getElementById('features-grid');
     if (!container || !services) return;
@@ -245,7 +284,6 @@ function renderServices(services) {
         if (!service.active) return;
 
         const name = getLocalizedContent(service, 'name');
-
         const div = document.createElement('div');
         div.className = 'text-center p-6 bg-zinc-900 rounded-lg transition-transform duration-300 hover:-translate-y-2';
         div.innerHTML = `
@@ -258,14 +296,95 @@ function renderServices(services) {
     });
 }
 
+// ===================================
+// CONTACT INFO RENDERING
+// ===================================
+function renderContactInfo(contact) {
+    if (!contact) return;
 
-// Lightbox functions for menu item preview
+    // Update address
+    if (contact.address) {
+        const addressLines = document.querySelectorAll('#contact .text-zinc-300');
+        if (addressLines.length >= 3) {
+            addressLines[0].textContent = contact.address.street || '';
+            addressLines[1].textContent = contact.address.additional || '';
+            addressLines[2].textContent = `${contact.address.city || ''}, ${contact.address.country || ''}`;
+        }
+
+        // Update Google Maps link
+        if (contact.address.googleMapsUrl) {
+            const addressLink = document.querySelector('a[href*="google.com/maps"]');
+            if (addressLink) {
+                addressLink.href = contact.address.googleMapsUrl.replace(/&amp;/g, '&');
+            }
+        }
+    }
+
+    // Update phone numbers
+    if (contact.phone) {
+        const phoneLinks = document.querySelectorAll('#contact a[href^="tel:"]');
+        if (phoneLinks.length >= 2) {
+            const mainPhone = contact.phone.main || '';
+            const mobilePhone = contact.phone.mobile || '';
+
+            // Format phone numbers for display and links
+            phoneLinks[0].href = `tel:${mainPhone.replace(/\s/g, '')}`;
+            phoneLinks[0].textContent = mainPhone;
+            phoneLinks[1].href = `tel:${mobilePhone.replace(/\s/g, '')}`;
+            phoneLinks[1].textContent = mobilePhone;
+
+            // Update the "Call now" button
+            const callButton = document.querySelector('#contact a.bg-accent[data-i18n="contact.call"]');
+            if (callButton) {
+                callButton.href = `tel:${mainPhone.replace(/\s/g, '')}`;
+            }
+        }
+    }
+
+    // Update email
+    if (contact.email) {
+        const emailLink = document.querySelector('a[href^="mailto:"]');
+        const emailText = document.querySelector('#contact p.text-zinc-300:last-of-type');
+        if (emailLink) {
+            emailLink.href = `mailto:${contact.email}`;
+        }
+        if (emailText && emailText.textContent.includes('@')) {
+            emailText.textContent = contact.email;
+        }
+    }
+}
+
+// ===================================
+// LANGUAGE SELECTOR OPTIONS
+// ===================================
+function updateLanguageSelectorOptions(languages) {
+    const selector = document.getElementById('language-select');
+    if (!selector || !languages) return;
+
+    const flags = {
+        'fr': '🇫🇷 FR',
+        'en': '🇬🇧 EN',
+        'es': '🇪🇸 ES',
+        'de': '🇩🇪 DE',
+        'it': '🇮🇹 IT',
+        'pt': '🇵🇹 PT'
+    };
+
+    selector.innerHTML = languages.map(lang =>
+        `<option value="${lang}">${flags[lang] || lang.toUpperCase()}</option>`
+    ).join('');
+
+    selector.value = window.currentLanguage;
+}
+
+// ===================================
+// LIGHTBOX
+// ===================================
 function openMenuLightbox(item) {
     const name = getLocalizedContent(item, 'name');
     const description = getLocalizedContent(item, 'description');
     const note = getLocalizedContent(item, 'note');
 
-    // Create lightbox if it doesn't exist
     let lightbox = document.getElementById('menu-lightbox');
     if (!lightbox) {
         lightbox = document.createElement('div');
@@ -291,31 +410,23 @@ function openMenuLightbox(item) {
         `;
         document.body.appendChild(lightbox);
 
-        // Close on backdrop click
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) closeMenuLightbox();
         });
 
-        // Close on Escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeMenuLightbox();
         });
     }
 
-    // Populate lightbox content
     const imgParam = item.imageUrl || '';
     document.getElementById('lightbox-image').src = imgParam;
     document.getElementById('lightbox-image').style.display = imgParam ? 'block' : 'none';
-
     document.getElementById('lightbox-name').textContent = name;
     document.getElementById('lightbox-price').textContent = item.price.toString().replace('.', ',') + '€';
     document.getElementById('lightbox-description').textContent = description;
+    document.getElementById('lightbox-note').textContent = note;
 
-    // Note field (added if exists)
-    const noteEl = document.getElementById('lightbox-note');
-    if (noteEl) noteEl.textContent = note;
-
-    // Show lightbox
     lightbox.classList.remove('opacity-0', 'pointer-events-none');
 }
 
@@ -326,5 +437,40 @@ function closeMenuLightbox() {
     }
 }
 
-// Make closeMenuLightbox available globally
 window.closeMenuLightbox = closeMenuLightbox;
+
+// ===================================
+// HELPER FUNCTIONS
+// ===================================
+
+// Get localized content from a data object
+// Looks for property_lang (e.g., name_en) or falls back to base property (e.g., name)
+function getLocalizedContent(obj, property) {
+    if (!obj) return '';
+
+    const lang = window.currentLanguage || 'fr';
+
+    // Try language-specific property first (e.g., name_en, title_es)
+    const localizedKey = `${property}_${lang}`;
+    if (obj[localizedKey] && obj[localizedKey].trim() !== '') {
+        return decodeHtmlEntities(obj[localizedKey]);
+    }
+
+    // Fall back to base property (e.g., name, title - usually French)
+    if (obj[property]) {
+        return decodeHtmlEntities(obj[property]);
+    }
+
+    return '';
+}
+
+// Helper to decode HTML entities (handles double-encoding)
+function decodeHtmlEntities(str) {
+    if (!str || typeof str !== 'string') return str;
+    const txt = document.createElement('textarea');
+    // Decode twice to handle double-encoded entities like &amp;#039;
+    txt.innerHTML = str;
+    let decoded = txt.value;
+    txt.innerHTML = decoded;
+    return txt.value;
+}

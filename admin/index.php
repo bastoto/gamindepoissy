@@ -106,6 +106,56 @@ require_once 'oauth-config.php';
             border-color: #10b981; /* emerald-500 */
             z-index: 10;
         }
+        
+        /* Email Template Tabs */
+        .email-template-tab {
+            background: #27272a;
+            color: #a1a1aa;
+            border: 1px solid #3f3f46;
+        }
+        .email-template-tab.active {
+            background: #6366f1;
+            color: white;
+            border-color: #6366f1;
+        }
+        .email-template-tab:hover:not(.active) {
+            background: #3f3f46;
+            color: white;
+        }
+        
+        /* View Tabs */
+        .view-tab {
+            background: #27272a;
+            color: #a1a1aa;
+            border: 1px solid #3f3f46;
+        }
+        .view-tab.active {
+            background: #6366f1;
+            color: white;
+            border-color: #6366f1;
+        }
+        .view-tab:hover:not(.active) {
+            background: #3f3f46;
+            color: white;
+        }
+        
+        /* Variable Pills in WYSIWYG */
+        .variable-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            margin: 0 2px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 1px 3px rgba(16, 185, 129, 0.3);
+        }
+        .variable-pill:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
     </style>
 </head>
 <body class="bg-zinc-950 text-white">
@@ -123,17 +173,6 @@ require_once 'oauth-config.php';
                     <p class="text-center text-zinc-400 mb-8">Link your Google account to claim admin access. The first account to sign in becomes the administrator.</p>
                     
                     <div id="setup-error" class="hidden text-red-400 text-sm mb-4 p-3 bg-red-500/10 border-l-4 border-red-500 rounded"></div>
-                    
-                    <!-- DEBUG START -->
-                    <div style="background: black; color: yellow; padding: 20px; font-family: monospace; z-index: 9999; position: relative;">
-                    <strong>DEBUG DIAGNOSTIC:</strong><br>
-                    VALUE: "<?php echo defined('GOOGLE_CLIENT_ID') ? GOOGLE_CLIENT_ID : 'UNDEFINED'; ?>"<br>
-                    LENGTH: <?php echo defined('GOOGLE_CLIENT_ID') ? strlen(GOOGLE_CLIENT_ID) : 0; ?><br>
-                    EXPECTED: "YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com"<br>
-                    MATCH CHECK: <?php echo (defined('GOOGLE_CLIENT_ID') && GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com') ? 'MATCHES (Should return False)' : 'DOES NOT MATCH (Returns True)'; ?><br>
-                    FUNCTION RESULT: <?php var_dump(isGoogleOAuthConfigured()); ?>
-                    </div>
-                    <!-- DEBUG END -->
                     
                     <?php if (isGoogleOAuthConfigured()): ?>
                     <!-- Google Sign-In Button -->
@@ -260,17 +299,17 @@ require_once 'oauth-config.php';
                     </button>
                 </div>
                 <nav class="p-3 flex-1">
-                    <a href="#languages" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
+                    <a href="#languages" class="sidebar-nav-item active flex items-center gap-3 px-4 py-2.5 text-sm font-medium bg-zinc-800 text-primary-500 rounded-lg transition-all cursor-pointer mb-1">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
                         </svg>
-                        Languages
+                        Langues
                     </a>
                     <a href="#about" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
-                        About Section
+                        Section À propos
                     </a>
                     <a href="#services" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -278,23 +317,29 @@ require_once 'oauth-config.php';
                         </svg>
                         Services & Équipements
                     </a>
-                    <a href="#menu" class="sidebar-nav-item active flex items-center gap-3 px-4 py-2.5 text-sm font-medium bg-zinc-800 text-primary-500 rounded-lg transition-all cursor-pointer mb-1">
+                    <a href="#menu" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
-                        Menu Management
+                        Gestion des produits
                     </a>
                     <a href="#hours" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
-                        Opening Hours
+                        Horaires d'ouverture
                     </a>
                     <a href="#contact" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
-                        Contact Info
+                        Informations de contact
+                    </a>
+                    <a href="#email-templates" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 19v-8.93a2 2 0 01.89-1.664l7-4.666a2 2 0 012.22 0l7 4.666A2 2 0 0121 10.07V19M3 19a2 2 0 002 2h14a2 2 0 002-2M3 19l6.75-4.5M21 19l-6.75-4.5M3 10l6.75 4.5M21 10l-6.75 4.5m0 0l-1.14.76a2 2 0 01-2.22 0l-1.14-.76"/>
+                        </svg>
+                        Modèles d'emails
                     </a>
                     <a href="#legal" class="sidebar-nav-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-all cursor-pointer mb-1">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -308,7 +353,7 @@ require_once 'oauth-config.php';
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                         </svg>
-                        Logout
+                        Déconnexion
                     </button>
                 </div>
             </aside>
@@ -323,14 +368,14 @@ require_once 'oauth-config.php';
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                             </svg>
                         </button>
-                        <h1 class="text-lg font-semibold truncate">Dashboard</h1>
+                        <h1 class="text-lg font-semibold truncate">Tableau de bord</h1>
                     </div>
 
                         <button id="save-all-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-4 py-2 rounded-lg transition-all text-sm hover:-translate-y-0.5 flex items-center gap-2">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
                             </svg>
-                            <span class="hidden sm:inline">Save All Changes</span>
+                            <span class="hidden sm:inline">Enregistrer</span>
                         </button>
                     <!-- End Header Flex -->
                 </header>
@@ -344,22 +389,22 @@ require_once 'oauth-config.php';
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
                                 </svg>
-                                Languages
+                                Langues
                             </h2>
                             <div class="bg-blue-500/10 border border-blue-500/20 text-blue-200 p-4 rounded-lg mb-6 text-sm flex items-start gap-3">
                                 <svg class="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                 </svg>
-                                <p>Saving changes on this admin page, automatically translate the text into the following activated languages, and make these languages available on the website</p>
+                                <p>L'enregistrement des modifications traduit automatiquement le texte dans les langues activées ci-dessous, et rend ces langues disponibles sur le site web.</p>
                             </div>
                             <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
                                 <div class="flex items-center gap-3 p-3 bg-zinc-800 rounded-lg border border-zinc-700">
                                     <input type="checkbox" id="lang-fr" value="fr" checked disabled class="w-4 h-4 text-emerald-500 rounded focus:ring-emerald-500 bg-zinc-700 border-zinc-600 cursor-not-allowed">
-                                    <label for="lang-fr" class="text-sm font-medium text-white cursor-not-allowed">Français (Default)</label>
+                                    <label for="lang-fr" class="text-sm font-medium text-white cursor-not-allowed">Français (Par défaut)</label>
                                 </div>
                                 <div class="flex items-center gap-3 p-3 bg-zinc-800 rounded-lg border border-zinc-700">
                                     <input type="checkbox" id="lang-en" value="en" class="w-4 h-4 text-emerald-500 rounded focus:ring-emerald-500 bg-zinc-700 border-zinc-600 cursor-pointer">
-                                    <label for="lang-en" class="text-sm font-medium text-white cursor-pointer">English</label>
+                                    <label for="lang-en" class="text-sm font-medium text-white cursor-pointer">Anglais</label>
                                 </div>
                                 <div class="flex items-center gap-3 p-3 bg-zinc-800 rounded-lg border border-zinc-700">
                                     <input type="checkbox" id="lang-es" value="es" class="w-4 h-4 text-emerald-500 rounded focus:ring-emerald-500 bg-zinc-700 border-zinc-600 cursor-pointer">
@@ -386,18 +431,18 @@ require_once 'oauth-config.php';
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
-                                About Section
+                                Section À propos
                             </h2>
                             <div class="mb-6">
-                                <label class="block text-sm font-medium text-zinc-300 mb-2">Title</label>
+                                <label class="block text-sm font-medium text-zinc-300 mb-2">Titre</label>
                                 <input type="text" id="about-title" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                             </div>
                             <div class="mb-6">
-                                <label class="block text-sm font-medium text-zinc-300 mb-2">Description (Paragraph 1)</label>
+                                <label class="block text-sm font-medium text-zinc-300 mb-2">Description (Paragraphe 1)</label>
                                 <textarea id="about-desc1" rows="4" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"></textarea>
                             </div>
                             <div class="mb-6">
-                                <label class="block text-sm font-medium text-zinc-300 mb-2">Description (Paragraph 2)</label>
+                                <label class="block text-sm font-medium text-zinc-300 mb-2">Description (Paragraphe 2)</label>
                                 <textarea id="about-desc2" rows="4" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"></textarea>
                             </div>
                         </section>
@@ -423,7 +468,7 @@ require_once 'oauth-config.php';
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                 </svg>
-                                Gestion du Menu
+                                Gestion des produits
                             </h2>
                             <p class="text-zinc-400 text-sm mb-6">Gérez les sections et les plats de votre carte. Vous pouvez ajouter, modifier ou supprimer des sections et des plats.</p>
                             
@@ -439,7 +484,7 @@ require_once 'oauth-config.php';
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
-                                Opening Hours
+                                Horaires d'ouverture
                             </h2>
                             <div id="hours-container" class="space-y-3"></div>
                         </section>
@@ -450,35 +495,35 @@ require_once 'oauth-config.php';
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                 </svg>
-                                Contact Information
+                                Informations de contact
                             </h2>
                             <div class="grid grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Street Address</label>
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Adresse</label>
                                     <input type="text" id="contact-street" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Additional Info</label>
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Complément d'adresse</label>
                                     <input type="text" id="contact-additional" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label class="block text-sm font-medium text-zinc-300 mb-2">City</label>
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Ville</label>
                                     <input type="text" id="contact-city" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Country</label>
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Pays</label>
                                     <input type="text" id="contact-country" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Main Phone</label>
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Téléphone principal</label>
                                     <input type="tel" id="contact-phone-main" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Mobile Phone</label>
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Téléphone mobile</label>
                                     <input type="tel" id="contact-phone-mobile" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                                 </div>
                             </div>
@@ -486,13 +531,73 @@ require_once 'oauth-config.php';
                                 <label class="block text-sm font-medium text-zinc-300 mb-2">Email</label>
                                 <input type="email" id="contact-email" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
                             </div>
+                            
+                            <!-- SMTP Settings -->
+                            <div class="mt-8 pt-6 border-t border-zinc-800">
+                                <h3 class="text-base font-semibold mb-4 flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                    Configuration SMTP (Formulaire de contact)
+                                </h3>
+                                <p class="text-xs text-zinc-500 mb-4">Configurez l'envoi d'emails via SMTP pour le formulaire de contact. Pour Gmail, utilisez un <a href="https://myaccount.google.com/apppasswords" target="_blank" class="text-primary-500 hover:underline">mot de passe d'application</a>.</p>
+                                
+                                <div class="mb-4">
+                                    <label class="flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" id="smtp-enabled" class="w-4 h-4 text-primary-500 rounded focus:ring-primary-500 bg-zinc-700 border-zinc-600">
+                                        <span class="text-sm font-medium text-zinc-300">Activer l'envoi SMTP</span>
+                                    </label>
+                                    <p class="text-xs text-zinc-500 mt-1 ml-6">Si désactivé, le formulaire utilisera la fonction mail() de PHP</p>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-zinc-300 mb-2">Serveur SMTP</label>
+                                        <input type="text" id="smtp-host" placeholder="smtp.gmail.com" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-zinc-300 mb-2">Port</label>
+                                        <input type="text" id="smtp-port" placeholder="587" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-zinc-300 mb-2">Sécurité</label>
+                                        <select id="smtp-secure" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                                            <option value="tls">TLS (Port 587)</option>
+                                            <option value="ssl">SSL (Port 465)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-zinc-300 mb-2">Nom d'expéditeur</label>
+                                        <input type="text" id="smtp-from-name" placeholder="Le Gamin de Poissy" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-zinc-300 mb-2">Nom d'utilisateur SMTP</label>
+                                        <input type="email" id="smtp-username" placeholder="votre@email.com" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-zinc-300 mb-2">Mot de passe SMTP</label>
+                                        <input type="password" id="smtp-password" placeholder="Mot de passe d'application" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-blue-500/10 border border-blue-500/20 text-blue-200 p-3 rounded-lg text-xs">
+                                    <strong>Gmail:</strong> Utilisez smtp.gmail.com, port 587, TLS. Créez un <a href="https://myaccount.google.com/apppasswords" target="_blank" class="underline">mot de passe d'application</a> (pas votre mot de passe habituel).
+                                </div>
+                            </div>
+                            
                             <div class="mt-4">
                                 <label class="block text-sm font-medium text-zinc-300 mb-2">Google Maps URL</label>
                                 <input type="url" id="contact-google-maps" placeholder="https://www.google.com/maps/search/?api=1&query=..." class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
-                                <p class="text-xs text-zinc-500 mt-1">The link used when clicking on the address card</p>
+                                <p class="text-xs text-zinc-500 mt-1">Le lien utilisé lorsqu'on clique sur la carte d'adresse</p>
                             </div>
                             <div class="mt-6">
-                                <label class="block text-sm font-medium text-zinc-300 mb-2">Map Preview</label>
+                                <label class="block text-sm font-medium text-zinc-300 mb-2">Aperçu de la carte</label>
                                 <a id="map-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="block">
                                     <div id="map-preview-container" class="w-full h-64 bg-zinc-800 border border-zinc-700 rounded-lg overflow-hidden cursor-pointer hover:border-primary-500 transition-colors">
                                         <iframe id="map-preview-iframe" 
@@ -506,7 +611,203 @@ require_once 'oauth-config.php';
                                         </iframe>
                                     </div>
                                 </a>
-                                <p class="text-xs text-zinc-500 mt-1">Click on the map to open in Google Maps</p>
+                                <p class="text-xs text-zinc-500 mt-1">Cliquez sur la carte pour ouvrir dans Google Maps</p>
+                            </div>
+                        </section>
+
+                        <!-- Email Templates Section -->
+                        <section id="email-templates" class="bg-zinc-900 p-6 rounded-xl mb-6 border border-zinc-800 scroll-mt-20">
+                            <h2 class="text-lg font-semibold mb-6 pb-4 border-b border-zinc-800 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                                Modèles d'emails
+                            </h2>
+                            
+                            <div class="bg-blue-500/10 border border-blue-500/20 text-blue-200 p-4 rounded-lg mb-6 text-sm">
+                                <p><strong>Deux emails sont envoyés :</strong></p>
+                                <ul class="list-disc ml-5 mt-2">
+                                    <li><strong>Email de confirmation</strong> → Envoyé à la personne qui remplit le formulaire</li>
+                                    <li><strong>Email de notification</strong> → Envoyé à l'administrateur (vous)</li>
+                                </ul>
+                            </div>
+
+                            <!-- Tabs -->
+                            <div class="flex gap-2 mb-6">
+                                <button onclick="switchEmailTemplate('confirmation')" id="tab-confirmation" class="email-template-tab active px-6 py-3 rounded-lg font-medium transition-all">
+                                    📧 Email de confirmation
+                                </button>
+                                <button onclick="switchEmailTemplate('notification')" id="tab-notification" class="email-template-tab px-6 py-3 rounded-lg font-medium transition-all">
+                                    🔔 Email de notification
+                                </button>
+                            </div>
+
+                            <!-- Confirmation Template -->
+                            <div id="template-confirmation" class="template-editor">
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Sujet de l'email</label>
+                                    <input type="text" id="email-subject-confirmation" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                                </div>
+
+                                <!-- Variable Buttons -->
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Variables disponibles (cliquez pour insérer)</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="insertVariable('confirmation', '{{sendername}}')" class="px-3 py-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs font-mono hover:bg-emerald-500/30 transition-all">
+                                            {{sendername}}
+                                        </button>
+                                        <button onclick="insertVariable('confirmation', '{{senderemail}}')" class="px-3 py-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs font-mono hover:bg-emerald-500/30 transition-all">
+                                            {{senderemail}}
+                                        </button>
+                                        <button onclick="insertVariable('confirmation', '{{senderphone}}')" class="px-3 py-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs font-mono hover:bg-emerald-500/30 transition-all">
+                                            {{senderphone}}
+                                        </button>
+                                        <button onclick="insertVariable('confirmation', '{{sendertopic}}')" class="px-3 py-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs font-mono hover:bg-emerald-500/30 transition-all">
+                                            {{sendertopic}}
+                                        </button>
+                                        <button onclick="insertVariable('confirmation', '{{sendermessage}}')" class="px-3 py-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs font-mono hover:bg-emerald-500/30 transition-all">
+                                            {{sendermessage}}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- View Tabs -->
+                                <div class="flex gap-2 mb-4 border-b border-zinc-700 pb-2">
+                                    <button onclick="switchView('confirmation', 'code')" id="view-tab-confirmation-code" class="view-tab active px-4 py-2 text-sm font-medium rounded-t transition-all">
+                                        1️⃣ Code HTML
+                                    </button>
+                                    <button onclick="switchView('confirmation', 'wysiwyg')" id="view-tab-confirmation-wysiwyg" class="view-tab px-4 py-2 text-sm font-medium rounded-t transition-all">
+                                        2️⃣ Éditeur visuel
+                                    </button>
+                                    <button onclick="switchView('confirmation', 'preview')" id="view-tab-confirmation-preview" class="view-tab px-4 py-2 text-sm font-medium rounded-t transition-all">
+                                        3️⃣ Aperçu
+                                    </button>
+                                </div>
+
+                                <!-- View 1: HTML Code Editor -->
+                                <div id="view-confirmation-code" class="email-view">
+                                    <textarea id="email-html-code-confirmation" rows="20" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm font-mono placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all resize-none" placeholder="Collez votre HTML ici..."></textarea>
+                                    <p class="text-xs text-zinc-500 mt-2">Modifiez le code HTML directement. Les changements se synchronisent automatiquement.</p>
+                                </div>
+
+                                <!-- View 2: WYSIWYG Editor -->
+                                <div id="view-confirmation-wysiwyg" class="email-view hidden">
+                                    <div class="mb-3 flex flex-wrap gap-2 p-3 bg-zinc-800 border border-zinc-700 rounded-lg">
+                                        <span class="text-xs text-zinc-400 mr-2">Insérer une variable:</span>
+                                        <button onclick="insertVariableQuill('confirmation', 'sendername')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                            + Nom
+                                        </button>
+                                        <button onclick="insertVariableQuill('confirmation', 'senderemail')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                            + Email
+                                        </button>
+                                        <button onclick="insertVariableQuill('confirmation', 'senderphone')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                            + Téléphone
+                                        </button>
+                                        <button onclick="insertVariableQuill('confirmation', 'sendertopic')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                            + Sujet
+                                        </button>
+                                        <button onclick="insertVariableQuill('confirmation', 'sendermessage')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                            + Message
+                                        </button>
+                                    </div>
+                                    <div id="email-wysiwyg-confirmation" style="height: 400px;"></div>
+                                    <p class="text-xs text-zinc-500 mt-2">Éditez le contenu comme dans un email. Les variables apparaissent comme des boutons colorés.</p>
+                                </div>
+
+                                <!-- View 3: Preview -->
+                                <div id="view-confirmation-preview" class="email-view hidden">
+                                    <div class="bg-white rounded-lg border-2 border-zinc-700 overflow-hidden">
+                                        <div class="text-sm text-zinc-700 px-4 py-3 border-b border-zinc-300 bg-zinc-50 font-medium">
+                                            <strong>Sujet:</strong> <span id="preview-subject-confirmation" class="text-zinc-900"></span>
+                                        </div>
+                                        <div id="preview-html-confirmation" class="text-zinc-900 p-4 min-h-[400px]"></div>
+                                    </div>
+                                    <p class="text-xs text-zinc-500 mt-2">Aperçu avec des données de test. C'est ce que vos utilisateurs verront.</p>
+                                </div>
+                            </div>
+
+                            <!-- Notification Template -->
+                            <div id="template-notification" class="template-editor hidden">
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Sujet de l'email</label>
+                                    <input type="text" id="email-subject-notification" class="w-full px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                                </div>
+
+                                <!-- Variable Buttons -->
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-zinc-300 mb-2">Variables disponibles (cliquez pour insérer)</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="insertVariable('notification', '{{sendername}}')" class="px-3 py-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs font-mono hover:bg-emerald-500/30 transition-all">
+                                            {{sendername}}
+                                        </button>
+                                        <button onclick="insertVariable('notification', '{{senderemail}}')" class="px-3 py-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs font-mono hover:bg-emerald-500/30 transition-all">
+                                            {{senderemail}}
+                                        </button>
+                                        <button onclick="insertVariable('notification', '{{senderphone}}')" class="px-3 py-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs font-mono hover:bg-emerald-500/30 transition-all">
+                                            {{senderphone}}
+                                        </button>
+                                        <button onclick="insertVariable('notification', '{{sendertopic}}')" class="px-3 py-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs font-mono hover:bg-emerald-500/30 transition-all">
+                                            {{sendertopic}}
+                                        </button>
+                                        <button onclick="insertVariable('notification', '{{sendermessage}}')" class="px-3 py-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs font-mono hover:bg-emerald-500/30 transition-all">
+                                            {{sendermessage}}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- View Tabs -->
+                                <div class="flex gap-2 mb-4 border-b border-zinc-700 pb-2">
+                                    <button onclick="switchView('notification', 'code')" id="view-tab-notification-code" class="view-tab active px-4 py-2 text-sm font-medium rounded-t transition-all">
+                                        1️⃣ Code HTML
+                                    </button>
+                                    <button onclick="switchView('notification', 'wysiwyg')" id="view-tab-notification-wysiwyg" class="view-tab px-4 py-2 text-sm font-medium rounded-t transition-all">
+                                        2️⃣ Éditeur visuel
+                                    </button>
+                                    <button onclick="switchView('notification', 'preview')" id="view-tab-notification-preview" class="view-tab px-4 py-2 text-sm font-medium rounded-t transition-all">
+                                        3️⃣ Aperçu
+                                    </button>
+                                </div>
+
+                                <!-- View 1: HTML Code Editor -->
+                                <div id="view-notification-code" class="email-view">
+                                    <textarea id="email-html-code-notification" rows="20" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-sm font-mono placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all resize-none" placeholder="Collez votre HTML ici..."></textarea>
+                                    <p class="text-xs text-zinc-500 mt-2">Modifiez le code HTML directement. Les changements se synchronisent automatiquement.</p>
+                                </div>
+
+                                <!-- View 2: WYSIWYG Editor -->
+                                <div id="view-notification-wysiwyg" class="email-view hidden">
+                                    <div class="mb-3 flex flex-wrap gap-2 p-3 bg-zinc-800 border border-zinc-700 rounded-lg">
+                                        <span class="text-xs text-zinc-400 mr-2">Insérer une variable:</span>
+                                        <button onclick="insertVariableQuill('notification', 'sendername')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                            + Nom
+                                        </button>
+                                        <button onclick="insertVariableQuill('notification', 'senderemail')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                            + Email
+                                        </button>
+                                        <button onclick="insertVariableQuill('notification', 'senderphone')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                            + Téléphone
+                                        </button>
+                                        <button onclick="insertVariableQuill('notification', 'sendertopic')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                            + Sujet
+                                        </button>
+                                        <button onclick="insertVariableQuill('notification', 'sendermessage')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                            + Message
+                                        </button>
+                                    </div>
+                                    <div id="email-wysiwyg-notification" style="height: 400px;"></div>
+                                    <p class="text-xs text-zinc-500 mt-2">Éditez le contenu comme dans un email. Les variables apparaissent comme des boutons colorés.</p>
+                                </div>
+
+                                <!-- View 3: Preview -->
+                                <div id="view-notification-preview" class="email-view hidden">
+                                    <div class="bg-white rounded-lg border-2 border-zinc-700 overflow-hidden">
+                                        <div class="text-sm text-zinc-700 px-4 py-3 border-b border-zinc-300 bg-zinc-50 font-medium">
+                                            <strong>Sujet:</strong> <span id="preview-subject-notification" class="text-zinc-900"></span>
+                                        </div>
+                                        <div id="preview-html-notification" class="text-zinc-900 p-4 min-h-[400px]"></div>
+                                    </div>
+                                    <p class="text-xs text-zinc-500 mt-2">Aperçu avec des données de test. C'est ce que vos utilisateurs verront.</p>
+                                </div>
                             </div>
                         </section>
 
@@ -568,7 +869,7 @@ require_once 'oauth-config.php';
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
                                 </svg>
-                                Save All Changes
+                                Enregistrer toutes les modifications
                             </button>
                         </div>
 

@@ -1,0 +1,95 @@
+{
+    "settings": {
+        "languages": [
+            "fr"
+        ]
+    },
+    "about": {
+        "title": "",
+        "description": "",
+        "description2": ""
+    },
+    "menu": [],
+    "hours": {
+        "monday": {
+            "closed": true,
+            "lunch": "",
+            "dinner": ""
+        },
+        "tuesday": {
+            "closed": false,
+            "lunch": "",
+            "dinner": ""
+        },
+        "wednesday": {
+            "closed": false,
+            "lunch": "",
+            "dinner": ""
+        },
+        "thursday": {
+            "closed": false,
+            "lunch": "",
+            "dinner": ""
+        },
+        "friday": {
+            "closed": false,
+            "lunch": "",
+            "dinner": ""
+        },
+        "saturday": {
+            "closed": false,
+            "lunch": "",
+            "dinner": ""
+        },
+        "sunday": {
+            "closed": false,
+            "lunch": "",
+            "dinner": ""
+        }
+    },
+    "contact": {
+        "address": {
+            "street": "",
+            "additional": "",
+            "city": "",
+            "country": "",
+            "googleMapsUrl": ""
+        },
+        "phone": {
+            "main": "",
+            "mobile": ""
+        },
+        "email": ""
+    },
+    "services": {
+        "items": []
+    },
+    "legal": {
+        "privacy": {
+            "content": ""
+        },
+        "terms": {
+            "content": ""
+        },
+        "cookies": {
+            "content": ""
+        }
+    },
+    "translations": {
+        "fr": {
+            "nav.home": "Accueil",
+            "nav.about": "À propos",
+            "nav.menu": "Carte",
+            "nav.hours": "Horaires",
+            "nav.contact": "Contact",
+            "hero.title": "Bienvenue",
+            "hero.subtitle": "",
+            "hero.cta": "Découvrir notre carte",
+            "about.title": "À propos de nous",
+            "menu.title": "Notre Carte",
+            "hours.title": "Horaires d'ouverture",
+            "contact.title": "Nous contacter",
+            "footer.rights": "Tous droits réservés"
+        }
+    }
+}

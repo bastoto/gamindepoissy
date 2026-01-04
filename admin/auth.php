@@ -79,6 +79,55 @@ class Auth {
         ];
     }
     
+    // Verify Google Access Token (for OAuth popup fallback)
+    public static function verifyAccessToken($accessToken) {
+        // Use Google's userinfo endpoint to verify the access token
+        $url = 'https://www.googleapis.com/oauth2/v3/userinfo';
+        
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'Authorization: Bearer ' . $accessToken
+        ]);
+        
+        // Disable SSL verification ONLY for localhost/WAMP debugging
+        $isLocalhost = in_array($_SERVER['HTTP_HOST'], ['localhost', '127.0.0.1', '::1']);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, !$isLocalhost);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+        
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $curlError = curl_error($ch);
+        curl_close($ch);
+        
+        if ($httpCode !== 200) {
+            error_log("Google Access Token Error: HTTP $httpCode - Response: $response - Curl Error: $curlError");
+            return null;
+        }
+        
+        $userData = json_decode($response, true);
+        
+        // Verify required fields
+        if (!isset($userData['email']) || !isset($userData['sub'])) {
+            error_log("Google Access Token Error: Missing email or sub in userinfo response.");
+            return null;
+        }
+        
+        // Verify email is verified
+        if (!isset($userData['email_verified']) || $userData['email_verified'] !== true) {
+            error_log("Google Access Token Error: Email not verified.");
+            return null;
+        }
+        
+        return [
+            'email' => $userData['email'],
+            'googleId' => $userData['sub'],
+            'name' => isset($userData['name']) ? $userData['name'] : null,
+            'picture' => isset($userData['picture']) ? $userData['picture'] : null
+        ];
+    }
+    
     // Register first admin with Google (first-time setup)
     public static function registerWithGoogle($idToken) {
         if (self::isSetupComplete()) {

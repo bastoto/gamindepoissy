@@ -58,7 +58,7 @@ async function checkAuth() {
         }
     } catch (error) {
         console.error('Auth check failed:', error);
-        showError('Failed to check authentication status');
+        showError('Échec de la vérification du statut d\'authentification');
     }
 }
 
@@ -146,21 +146,48 @@ function closeSidebar() {
 window.handleGoogleSignIn = function (mode) {
     currentAuthMode = mode;
 
-    // Initialize Google Sign-In
-    google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: handleGoogleCallback,
-        auto_select: false,
-        cancel_on_tap_outside: true
-    });
+    // Try FedCM first, with fallback to OAuth popup
+    try {
+        // Initialize Google Sign-In with FedCM support
+        google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleGoogleCallback,
+            auto_select: false,
+            cancel_on_tap_outside: true,
+            use_fedcm_for_prompt: true  // Required for Chrome FedCM migration
+        });
 
-    // Prompt the user
-    google.accounts.id.prompt((notification) => {
-        if (notification.isNotDisplayed()) {
-            // Fallback to OAuth popup if One Tap is not displayed
-            showGoogleOAuthPopup();
-        }
-    });
+        // Track if callback was triggered
+        let promptHandled = false;
+
+        // Set a timeout - if One Tap doesn't show within 2 seconds, use fallback
+        const fallbackTimeout = setTimeout(() => {
+            if (!promptHandled) {
+                console.log('One Tap timeout, using OAuth popup fallback');
+                showGoogleOAuthPopup();
+            }
+        }, 2000);
+
+        // Prompt the user - FedCM compatible
+        google.accounts.id.prompt((notification) => {
+            promptHandled = true;
+            clearTimeout(fallbackTimeout);
+
+            if (notification.isDismissedMoment()) {
+                const reason = notification.getDismissedReason();
+                console.log('One Tap dismissed:', reason);
+                // If dismissed due to FedCM being blocked, suggest fallback
+                if (reason === 'credential_returned') {
+                    // Success - callback will handle it
+                } else {
+                    // User dismissed, don't auto-fallback
+                }
+            }
+        });
+    } catch (error) {
+        console.error('Google Sign-In error, using fallback:', error);
+        showGoogleOAuthPopup();
+    }
 };
 
 // Fallback OAuth popup
@@ -170,35 +197,46 @@ function showGoogleOAuthPopup() {
         scope: 'email profile',
         callback: async (response) => {
             if (response.access_token) {
-                // Get user info from access token
-                const userInfo = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-                    headers: { Authorization: `Bearer ${response.access_token}` }
-                }).then(r => r.json());
-
-                // Get ID token via different method
-                handleGoogleCallbackWithUserInfo(userInfo);
+                // Use access token to authenticate
+                await handleGoogleCallbackWithAccessToken(response.access_token);
+            } else if (response.error) {
+                console.error('OAuth error:', response.error);
+                const errorEl = document.getElementById(currentAuthMode === 'register' ? 'setup-error' : 'login-error');
+                errorEl.textContent = 'Erreur OAuth: ' + (response.error_description || response.error);
+                errorEl.classList.remove('hidden');
             }
         }
     });
     client.requestAccessToken();
 }
 
-// Handle Google callback with user info (fallback method)
-async function handleGoogleCallbackWithUserInfo(userInfo) {
+// Handle Google callback with access token (fallback method)
+async function handleGoogleCallbackWithAccessToken(accessToken) {
     showLoading(true);
     const errorEl = document.getElementById(currentAuthMode === 'register' ? 'setup-error' : 'login-error');
 
     try {
-        // For fallback, we need to use a different approach
-        // This is less secure but works when One Tap fails
-        const endpoint = currentAuthMode === 'register' ? 'registerGoogle' : 'loginGoogle';
+        // Use the appropriate access token endpoint
+        const endpoint = currentAuthMode === 'register' ? 'registerGoogleAccessToken' : 'loginGoogleAccessToken';
 
-        // Note: This path requires the backend to accept user info directly
-        // For production, always use ID token verification
-        errorEl.textContent = 'Please try again. If Google One Tap is blocked, try using a different browser or allow popups.';
-        errorEl.classList.remove('hidden');
+        const result = await fetch(`api.php?action=${endpoint}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ accessToken: accessToken })
+        });
+
+        const data = await result.json();
+
+        if (data.success) {
+            showToast(currentAuthMode === 'register' ? 'Compte admin créé !' : 'Connexion réussie !');
+            setTimeout(() => window.location.reload(), 500);
+        } else {
+            errorEl.textContent = data.message || 'Échec de l\'authentification';
+            errorEl.classList.remove('hidden');
+        }
     } catch (error) {
-        errorEl.textContent = 'Authentication failed. Please try again.';
+        console.error('Auth error:', error);
+        errorEl.textContent = 'Échec de l\'authentification. Veuillez réessayer.';
         errorEl.classList.remove('hidden');
     } finally {
         showLoading(false);
@@ -235,7 +273,7 @@ async function handleGoogleCallback(response) {
         }
     } catch (error) {
         console.error('Auth error:', error);
-        errorEl.textContent = 'Authentication failed. Please try again.';
+        errorEl.textContent = 'Échec de l\'authentification. Veuillez réessayer.';
         errorEl.classList.remove('hidden');
     } finally {
         showLoading(false);
@@ -252,7 +290,7 @@ async function handleLogout() {
         await fetch('api.php?action=logout');
         window.location.reload();
     } catch (error) {
-        showError('Logout failed');
+        showError('Échec de la déconnexion');
     } finally {
         showLoading(false);
     }
@@ -274,7 +312,7 @@ async function loadContent() {
         }
     } catch (error) {
         console.error('Load content error:', error);
-        showError('Failed to load content: ' + error.message);
+        showError('Échec du chargement du contenu: ' + error.message);
     } finally {
         showLoading(false);
     }
@@ -324,6 +362,17 @@ function populateForm() {
     document.getElementById('contact-email').value = decodeHtml(contentData.contact.email);
     document.getElementById('contact-google-maps').value = decodeHtml(contentData.contact.address.googleMapsUrl || '');
 
+    // SMTP Settings
+    if (contentData.contact.smtp) {
+        document.getElementById('smtp-enabled').checked = contentData.contact.smtp.enabled || false;
+        document.getElementById('smtp-host').value = decodeHtml(contentData.contact.smtp.host || '');
+        document.getElementById('smtp-port').value = decodeHtml(contentData.contact.smtp.port || '');
+        document.getElementById('smtp-secure').value = contentData.contact.smtp.secure || 'tls';
+        document.getElementById('smtp-username').value = decodeHtml(contentData.contact.smtp.username || '');
+        document.getElementById('smtp-password').value = decodeHtml(contentData.contact.smtp.password || '');
+        document.getElementById('smtp-from-name').value = decodeHtml(contentData.contact.smtp.from_name || '');
+    }
+
     // Services
     // Support both array (legacy/fallback) and object (new)
     if (Array.isArray(contentData.services)) {
@@ -346,9 +395,202 @@ function populateForm() {
         }
     }
 
+    // Email Templates
+    if (contentData.emailTemplates) {
+        if (contentData.emailTemplates.confirmation) {
+            document.getElementById('email-subject-confirmation').value = decodeHtml(contentData.emailTemplates.confirmation.subject || '');
+            document.getElementById('email-html-code-confirmation').value = decodeHtml(contentData.emailTemplates.confirmation.html || '');
+        }
+        if (contentData.emailTemplates.notification) {
+            document.getElementById('email-subject-notification').value = decodeHtml(contentData.emailTemplates.notification.subject || '');
+            document.getElementById('email-html-code-notification').value = decodeHtml(contentData.emailTemplates.notification.html || '');
+        }
+    }
+
     // Update map preview
     updateMapPreview();
 }
+
+// ===================================
+// EMAIL TEMPLATE MANAGEMENT WITH QUILL
+// ===================================
+
+// Quill editor instances
+let quillConfirmation = null;
+let quillNotification = null;
+
+// Initialize Quill editors
+function initQuillEditors() {
+    // Confirmation editor
+    if (!quillConfirmation && document.getElementById('email-wysiwyg-confirmation')) {
+        quillConfirmation = new Quill('#email-wysiwyg-confirmation', {
+            theme: 'snow',
+            modules: {
+                toolbar: [
+                    ['bold', 'italic', 'underline'],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'align': [] }],
+                    ['link'],
+                    ['clean']
+                ]
+            }
+        });
+    }
+
+    // Notification editor
+    if (!quillNotification && document.getElementById('email-wysiwyg-notification')) {
+        quillNotification = new Quill('#email-wysiwyg-notification', {
+            theme: 'snow',
+            modules: {
+                toolbar: [
+                    ['bold', 'italic', 'underline'],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'align': [] }],
+                    ['link'],
+                    ['clean']
+                ]
+            }
+        });
+    }
+}
+
+// Switch between email template tabs
+window.switchEmailTemplate = function (type) {
+    // Update tabs
+    document.querySelectorAll('.email-template-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    document.getElementById(`tab-${type}`).classList.add('active');
+
+    // Update editors
+    document.querySelectorAll('.template-editor').forEach(editor => {
+        editor.classList.add('hidden');
+    });
+    document.getElementById(`template-${type}`).classList.remove('hidden');
+};
+
+// Switch between views (code, wysiwyg, preview)
+window.switchView = function (type, view) {
+    // Get the currently active view BEFORE switching
+    const currentActiveTab = document.querySelector(`[id^="view-tab-${type}-"].active`);
+    const currentView = currentActiveTab ? currentActiveTab.id.replace(`view-tab-${type}-`, '') : null;
+
+    // If we're LEAVING the WYSIWYG view, sync back to code
+    if (currentView === 'wysiwyg' && view !== 'wysiwyg') {
+        const codeEditor = document.getElementById(`email-html-code-${type}`);
+        const quill = type === 'confirmation' ? quillConfirmation : quillNotification;
+
+        if (quill && codeEditor) {
+            // Reconstruct full HTML from stored parts + Quill body content
+            const head = window[`emailTemplate_${type}_head`] || '<!DOCTYPE html><html><head><meta charset="UTF-8"></head>';
+            const bodyTag = window[`emailTemplate_${type}_bodyTag`] || '<body>';
+            const bodyContent = quill.root.innerHTML;
+            const tail = window[`emailTemplate_${type}_tail`] || '</body></html>';
+
+            // Only sync if Quill has actual content
+            if (bodyContent && bodyContent !== '<p><br></p>' && bodyContent.trim() !== '') {
+                codeEditor.value = head + bodyTag + bodyContent + tail;
+            }
+        }
+    }
+
+    // Update view tabs
+    document.querySelectorAll(`[id^="view-tab-${type}-"]`).forEach(tab => {
+        tab.classList.remove('active');
+    });
+    document.getElementById(`view-tab-${type}-${view}`).classList.add('active');
+
+    // Update views
+    document.querySelectorAll(`[id^="view-${type}-"]`).forEach(viewEl => {
+        viewEl.classList.add('hidden');
+    });
+    document.getElementById(`view-${type}-${view}`).classList.remove('hidden');
+
+    // Handle view-specific actions when ENTERING a view
+    if (view === 'wysiwyg') {
+        // Initialize Quill if not already done
+        if (!quillConfirmation || !quillNotification) {
+            initQuillEditors();
+        }
+
+        // Load HTML from code editor into Quill
+        const codeEditor = document.getElementById(`email-html-code-${type}`);
+        const quill = type === 'confirmation' ? quillConfirmation : quillNotification;
+
+        if (quill && codeEditor && codeEditor.value) {
+            // Quill can't handle full HTML documents - extract body content only
+            const fullHtml = codeEditor.value;
+
+            // Extract content between <body> tags
+            const bodyMatch = fullHtml.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+            const bodyContent = bodyMatch ? bodyMatch[1] : fullHtml;
+
+            // Store the full HTML template parts for later reconstruction
+            window[`emailTemplate_${type}_head`] = fullHtml.substring(0, fullHtml.indexOf('<body'));
+            window[`emailTemplate_${type}_bodyTag`] = bodyMatch ? bodyMatch[0].match(/<body[^>]*>/i)[0] : '<body>';
+            window[`emailTemplate_${type}_tail`] = fullHtml.substring(fullHtml.lastIndexOf('</body>') + 7);
+
+            // Set only the body content in Quill
+            setTimeout(() => {
+                if (quill && quill.root) {
+                    quill.root.innerHTML = bodyContent;
+                }
+            }, 100);
+        }
+    } else if (view === 'preview') {
+        refreshPreview(type);
+    }
+};
+
+// Insert variable using Quill
+window.insertVariableQuill = function (type, variable) {
+    const quill = type === 'confirmation' ? quillConfirmation : quillNotification;
+
+    if (!quill) {
+        initQuillEditors();
+        return;
+    }
+
+    const variableTag = `{{${variable}}}`;
+
+    // Get current selection/cursor position
+    const range = quill.getSelection(true);
+
+    // Insert the variable as text at cursor
+    quill.insertText(range.index, variableTag, {
+        'background': '#10b981',
+        'color': '#ffffff',
+        'bold': true
+    });
+
+    // Move cursor after the inserted variable
+    quill.setSelection(range.index + variableTag.length);
+};
+
+// Refresh preview with fake data
+window.refreshPreview = function (type) {
+    const subject = document.getElementById(`email-subject-${type}`).value;
+    const code = document.getElementById(`email-html-code-${type}`).value;
+
+    // Fake data
+    const fakeData = {
+        '{{sendername}}': 'Jean Dupont',
+        '{{senderemail}}': 'jean.dupont@example.com',
+        '{{senderphone}}': '+33 6 12 34 56 78',
+        '{{sendertopic}}': 'Réservation pour 4 personnes',
+        '{{sendermessage}}': 'Bonjour,<br><br>Je souhaite réserver une table pour 4 personnes ce samedi soir à 20h.<br><br>Merci d\'avance,<br>Jean Dupont'
+    };
+
+    // Replace variables
+    let previewHtml = code;
+    for (const [variable, value] of Object.entries(fakeData)) {
+        previewHtml = previewHtml.replace(new RegExp(variable.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), value);
+    }
+
+    // Update preview
+    document.getElementById(`preview-subject-${type}`).textContent = subject;
+    document.getElementById(`preview-html-${type}`).innerHTML = previewHtml;
+};
 
 // ===================================
 // DYNAMIC MENU MANAGEMENT
@@ -381,11 +623,27 @@ function renderMenuSections() {
             renderMenuSection(container, section, index);
         });
     }
+
+    // Add button at bottom too (for convenience when scrolled down)
+    if (contentData.menu && contentData.menu.length > 0) {
+        const addBtnBottom = document.createElement('button');
+        addBtnBottom.type = 'button';
+        addBtnBottom.className = 'group w-full py-4 bg-zinc-900 border-2 border-dashed border-zinc-700 rounded-xl text-zinc-500 hover:text-emerald-400 hover:border-emerald-500/50 transition-all flex items-center justify-center gap-3';
+        addBtnBottom.onclick = addMenuSection;
+        addBtnBottom.innerHTML = `
+            <div class="w-8 h-8 rounded-full bg-zinc-800 group-hover:bg-emerald-500/20 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-plus text-sm"></i>
+            </div>
+            <span class="font-medium">Ajouter une nouvelle section</span>
+        `;
+        container.appendChild(addBtnBottom);
+    }
 }
 
 function renderMenuSection(container, section, sectionIndex) {
     const sectionEl = document.createElement('div');
-    sectionEl.className = 'bg-zinc-900 rounded-xl p-6 border border-zinc-800 mb-8 relative group';
+    sectionEl.className = 'bg-zinc-900 rounded-xl p-6 border border-zinc-800 mb-8 relative group transition-all duration-300';
+    sectionEl.id = `menu-section-${sectionIndex}`;
     sectionEl.dataset.sectionIndex = sectionIndex;
 
     // Header with Title Input and Remove Button
@@ -394,15 +652,27 @@ function renderMenuSection(container, section, sectionIndex) {
 
     header.innerHTML = `
         <div class="flex-1 flex gap-4 items-center">
-            <div class="w-10 h-10 rounded-lg bg-zinc-800 flex items-center justify-center text-zinc-500 font-bold border border-zinc-700">
-                ${sectionIndex + 1}
+            <div class="relative">
+                <button type="button" 
+                    onclick="togglePositionDropdown(${sectionIndex})"
+                    class="w-10 h-10 rounded-lg bg-zinc-800 flex items-center justify-center text-zinc-500 font-bold border border-zinc-700 hover:border-accent hover:text-accent transition-all cursor-pointer"
+                    title="Cliquez pour changer la position">
+                    ${sectionIndex + 1}
+                </button>
+                <div id="position-dropdown-${sectionIndex}" 
+                    class="absolute top-12 left-0 z-50 hidden bg-zinc-900 border border-zinc-700 rounded-lg shadow-xl p-2 min-w-[120px]">
+                    <div class="text-xs text-zinc-500 px-2 py-1 mb-1">Position</div>
+                    <div id="position-options-${sectionIndex}" class="flex flex-wrap gap-1">
+                        <!-- Options will be generated dynamically -->
+                    </div>
+                </div>
             </div>
             <div class="flex-1">
                 <label class="block text-xs text-zinc-500 mb-1 uppercase tracking-wider">Titre de la section</label>
                 <input type="text" 
                     value="${decodeHtml(section.title || '')}" 
                     onchange="updateSectionTitle(${sectionIndex}, this.value)"
-                    class="w-full bg-transparent border-0 text-xl font-heading text-accent p-0 focus:ring-0 placeholder-zinc-700" 
+                    class="w-full bg-zinc-800 border border-zinc-700 rounded-lg text-xl font-heading text-accent px-4 py-2 focus:ring-2 focus:ring-accent focus:border-accent placeholder-zinc-600" 
                     placeholder="Nom de la section (ex: Entrées)">
             </div>
         </div>
@@ -428,7 +698,7 @@ function renderMenuSection(container, section, sectionIndex) {
     addItemBtn.onclick = () => addMenuItemToSection(sectionIndex);
     addItemBtn.innerHTML = `
         <i class="fa-solid fa-plus text-xs"></i>
-        <span>Ajouter un plat</span>
+        <span>Ajouter un produit</span>
     `;
 
     sectionEl.appendChild(header);
@@ -443,6 +713,95 @@ function updateSectionTitle(index, newTitle) {
     }
 }
 
+// Toggle position dropdown for section reordering
+function togglePositionDropdown(sectionIndex) {
+    const dropdown = document.getElementById(`position-dropdown-${sectionIndex}`);
+    const optionsContainer = document.getElementById(`position-options-${sectionIndex}`);
+
+    // Close all other dropdowns first
+    closeAllPositionDropdowns(sectionIndex);
+
+    if (dropdown.classList.contains('hidden')) {
+        // Populate options
+        const totalSections = contentData.menu ? contentData.menu.length : 0;
+        let optionsHtml = '';
+
+        for (let i = 0; i < totalSections; i++) {
+            const position = i + 1;
+            const isCurrentPosition = i === sectionIndex;
+            optionsHtml += `
+                <button type="button" 
+                    onclick="moveSectionToPosition(${sectionIndex}, ${i})"
+                    class="w-8 h-8 rounded-lg ${isCurrentPosition
+                    ? 'bg-accent text-zinc-900 font-bold'
+                    : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700 hover:text-accent border border-zinc-700'} 
+                    flex items-center justify-center text-sm transition-all"
+                    ${isCurrentPosition ? 'disabled' : ''}>
+                    ${position}
+                </button>
+            `;
+        }
+
+        optionsContainer.innerHTML = optionsHtml;
+        dropdown.classList.remove('hidden');
+    } else {
+        dropdown.classList.add('hidden');
+    }
+}
+
+// Close all position dropdowns except the one specified
+function closeAllPositionDropdowns(exceptIndex = -1) {
+    const dropdowns = document.querySelectorAll('[id^="position-dropdown-"]');
+    dropdowns.forEach(dropdown => {
+        const index = parseInt(dropdown.id.replace('position-dropdown-', ''));
+        if (index !== exceptIndex) {
+            dropdown.classList.add('hidden');
+        }
+    });
+}
+
+// Move section to a new position
+function moveSectionToPosition(fromIndex, toIndex) {
+    if (!contentData.menu || fromIndex === toIndex) {
+        closeAllPositionDropdowns();
+        return;
+    }
+
+    // Get the section to move
+    const section = contentData.menu.splice(fromIndex, 1)[0];
+
+    // Insert at new position
+    contentData.menu.splice(toIndex, 0, section);
+
+    // Close dropdown
+    closeAllPositionDropdowns();
+
+    // Re-render menu sections
+    renderMenuSections();
+
+    // Scroll to the moved section after render (wait for DOM to update)
+    requestAnimationFrame(() => {
+        setTimeout(() => {
+            const movedSection = document.getElementById(`menu-section-${toIndex}`);
+            if (movedSection) {
+                movedSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // Add highlight effect
+                movedSection.classList.add('ring-2', 'ring-accent');
+                setTimeout(() => {
+                    movedSection.classList.remove('ring-2', 'ring-accent');
+                }, 1500);
+            }
+        }, 300);
+    });
+}
+
+// Close dropdowns when clicking outside
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('[id^="position-dropdown-"]') && !e.target.closest('button[onclick^="togglePositionDropdown"]')) {
+        closeAllPositionDropdowns();
+    }
+});
+
 function addMenuSection() {
     if (!contentData.menu) contentData.menu = [];
     contentData.menu.push({
@@ -450,7 +809,24 @@ function addMenuSection() {
         title: "Nouvelle Section",
         items: []
     });
+
+    const newSectionIndex = contentData.menu.length - 1;
     renderMenuSections();
+
+    // Scroll to the new section
+    requestAnimationFrame(() => {
+        setTimeout(() => {
+            const newSection = document.getElementById(`menu-section-${newSectionIndex}`);
+            if (newSection) {
+                newSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // Add highlight effect
+                newSection.classList.add('ring-2', 'ring-accent');
+                setTimeout(() => {
+                    newSection.classList.remove('ring-2', 'ring-accent');
+                }, 1500);
+            }
+        }, 300);
+    });
 }
 
 function removeMenuSection(index) {
@@ -662,7 +1038,7 @@ function createMenuItemElement(item, sectionIndex, itemIndex) {
                 <!-- Name and Price side by side -->
                 <div class="flex flex-col sm:flex-row gap-3">
                     <div class="flex-1">
-                        <label class="block text-xs text-zinc-500 mb-1">Nom du plat</label>
+                        <label class="block text-xs text-zinc-500 mb-1">Nom du produit</label>
                         <input type="text" value="${decodeHtml(item.name || '')}"
                                onchange="updateMenuItemProperty(${sectionIndex}, ${itemIndex}, 'name', this.value)"
                                class="w-full px-3 py-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder-zinc-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors text-base"
@@ -740,7 +1116,7 @@ async function handleImageUpload(input, sectionIndex, itemIndex, imageInputId) {
 
     const previewContainer = document.getElementById('preview-' + imageInputId);
     if (previewContainer) {
-        previewContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-zinc-400 text-xs">Uploading...</div>';
+        previewContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-zinc-400 text-xs">Envoi en cours...</div>';
     }
 
     try {
@@ -885,7 +1261,7 @@ function renderHours() {
 
 // Save all changes
 async function saveAllChanges() {
-    if (!await customConfirm('Save Changes', 'Save all changes to the website content?')) return;
+    if (!await customConfirm('Sauvegarder', 'Enregistrer toutes les modifications du contenu du site ?')) return;
 
     showLoading(true);
 
@@ -920,7 +1296,26 @@ async function saveAllChanges() {
                     main: document.getElementById('contact-phone-main').value,
                     mobile: document.getElementById('contact-phone-mobile').value
                 },
-                email: document.getElementById('contact-email').value
+                email: document.getElementById('contact-email').value,
+                smtp: {
+                    enabled: document.getElementById('smtp-enabled') ? document.getElementById('smtp-enabled').checked : false,
+                    host: document.getElementById('smtp-host') ? document.getElementById('smtp-host').value : 'smtp.gmail.com',
+                    port: document.getElementById('smtp-port') ? document.getElementById('smtp-port').value : '587',
+                    secure: document.getElementById('smtp-secure') ? document.getElementById('smtp-secure').value : 'tls',
+                    username: document.getElementById('smtp-username') ? document.getElementById('smtp-username').value : '',
+                    password: document.getElementById('smtp-password') ? document.getElementById('smtp-password').value : '',
+                    from_name: document.getElementById('smtp-from-name') ? document.getElementById('smtp-from-name').value : 'Le Gamin de Poissy'
+                }
+            },
+            emailTemplates: {
+                confirmation: {
+                    subject: document.getElementById('email-subject-confirmation') ? document.getElementById('email-subject-confirmation').value : '',
+                    html: document.getElementById('email-html-code-confirmation') ? document.getElementById('email-html-code-confirmation').value : ''
+                },
+                notification: {
+                    subject: document.getElementById('email-subject-notification') ? document.getElementById('email-subject-notification').value : '',
+                    html: document.getElementById('email-html-code-notification') ? document.getElementById('email-html-code-notification').value : ''
+                }
             },
             legal: {
                 privacy: {
@@ -949,15 +1344,15 @@ async function saveAllChanges() {
         const result = await response.json();
 
         if (result.success) {
-            showToast('✅ Changes saved successfully!');
+            showToast('✅ Modifications enregistrées avec succès !');
             contentData = updatedData;
         } else {
             console.error('Save failed:', result);
-            showError('Failed to save changes: ' + (result.message || 'Unknown error'));
+            showError('Échec de l\'enregistrement: ' + (result.message || 'Erreur inconnue'));
         }
     } catch (error) {
         console.error('Save error:', error);
-        showError('Failed to save changes. Check console for details.');
+        showError('Échec de l\'enregistrement. Consultez la console pour plus de détails.');
     } finally {
         showLoading(false);
     }
@@ -1011,7 +1406,7 @@ function showToast(message) {
 
 // Show error
 function showError(message) {
-    customAlert('Error', message, 'error');
+    customAlert('Erreur', message, 'error');
 }
 
 // Custom modal functions
@@ -1228,7 +1623,7 @@ function handleDrop(e) {
     reorderMenuItems(draggedCategory, draggedIndex, dropIndex);
 
     dropTarget.classList.remove('drag-over', 'border-t-2', 'border-accent');
-    showToast('Item reordered! Remember to save changes.');
+    showToast('Élément réorganisé ! N\'oubliez pas de sauvegarder.');
 }
 
 function reorderMenuItems(category, fromIndex, toIndex) {

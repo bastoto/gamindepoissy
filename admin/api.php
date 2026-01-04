@@ -75,6 +75,122 @@ switch ($action) {
         echo json_encode($result);
         break;
     
+    case 'registerGoogleAccessToken':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            echo json_encode(['success' => false, 'message' => 'Method not allowed']);
+            break;
+        }
+        
+        $data = json_decode(file_get_contents('php://input'), true);
+        $accessToken = isset($data['accessToken']) ? $data['accessToken'] : '';
+        
+        if (empty($accessToken)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'Access token required']);
+            break;
+        }
+        
+        // Verify access token and get user info
+        $userData = Auth::verifyAccessToken($accessToken);
+        if (!$userData) {
+            echo json_encode(['success' => false, 'message' => 'Invalid access token']);
+            break;
+        }
+        
+        // Check if already set up
+        if (Auth::isSetupComplete()) {
+            echo json_encode(['success' => false, 'message' => 'Admin already registered. Please sign in.']);
+            break;
+        }
+        
+        // Register this email as the admin
+        $adminData = [
+            'setupComplete' => true,
+            'authorizedEmail' => $userData['email'],
+            'googleId' => $userData['googleId'],
+            'adminName' => $userData['name'],
+            'registeredAt' => date('c'),
+            'lastLogin' => date('c')
+        ];
+        
+        if (writeJsonFile(ADMIN_FILE, $adminData)) {
+            $_SESSION['admin_logged_in'] = true;
+            $_SESSION['admin_email'] = $userData['email'];
+            $_SESSION['admin_name'] = $userData['name'];
+            $_SESSION['admin_picture'] = $userData['picture'];
+            $_SESSION['login_time'] = time();
+            
+            echo json_encode([
+                'success' => true, 
+                'message' => 'Admin account created successfully',
+                'email' => $userData['email'],
+                'name' => $userData['name']
+            ]);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Failed to create admin account']);
+        }
+        break;
+    
+    case 'loginGoogleAccessToken':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            echo json_encode(['success' => false, 'message' => 'Method not allowed']);
+            break;
+        }
+        
+        $data = json_decode(file_get_contents('php://input'), true);
+        $accessToken = isset($data['accessToken']) ? $data['accessToken'] : '';
+        
+        if (empty($accessToken)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'Access token required']);
+            break;
+        }
+        
+        // Verify access token
+        $userData = Auth::verifyAccessToken($accessToken);
+        if (!$userData) {
+            echo json_encode(['success' => false, 'message' => 'Invalid access token']);
+            break;
+        }
+        
+        // Check if setup is complete
+        if (!Auth::isSetupComplete()) {
+            echo json_encode(['success' => false, 'message' => 'No admin registered. Please set up first.', 'needsSetup' => true]);
+            break;
+        }
+        
+        // Check if email matches registered admin
+        $adminData = readJsonFile(ADMIN_FILE);
+        if (!$adminData || strtolower($userData['email']) !== strtolower($adminData['authorizedEmail'])) {
+            echo json_encode([
+                'success' => false, 
+                'message' => 'This Google account is not authorized.',
+                'unauthorized' => true
+            ]);
+            break;
+        }
+        
+        // Login successful
+        $_SESSION['admin_logged_in'] = true;
+        $_SESSION['admin_email'] = $userData['email'];
+        $_SESSION['admin_name'] = $userData['name'];
+        $_SESSION['admin_picture'] = $userData['picture'];
+        $_SESSION['login_time'] = time();
+        
+        $adminData['lastLogin'] = date('c');
+        writeJsonFile(ADMIN_FILE, $adminData);
+        
+        echo json_encode([
+            'success' => true, 
+            'message' => 'Login successful',
+            'email' => $userData['email'],
+            'name' => $userData['name'],
+            'picture' => $userData['picture']
+        ]);
+        break;
+    
     case 'logout':
         $result = Auth::logout();
         echo json_encode($result);
