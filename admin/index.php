@@ -694,24 +694,24 @@ require_once 'oauth-config.php';
                                 <div id="view-confirmation-wysiwyg" class="email-view hidden">
                                     <div class="mb-3 flex flex-wrap gap-2 p-3 bg-zinc-800 border border-zinc-700 rounded-lg">
                                         <span class="text-xs text-zinc-400 mr-2">Insérer une variable:</span>
-                                        <button onclick="insertVariableQuill('confirmation', 'sendername')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                        <button onclick="insertVariable('confirmation', 'sendername')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
                                             + Nom
                                         </button>
-                                        <button onclick="insertVariableQuill('confirmation', 'senderemail')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                        <button onclick="insertVariable('confirmation', 'senderemail')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
                                             + Email
                                         </button>
-                                        <button onclick="insertVariableQuill('confirmation', 'senderphone')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                        <button onclick="insertVariable('confirmation', 'senderphone')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
                                             + Téléphone
                                         </button>
-                                        <button onclick="insertVariableQuill('confirmation', 'sendertopic')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                        <button onclick="insertVariable('confirmation', 'sendertopic')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
                                             + Sujet
                                         </button>
-                                        <button onclick="insertVariableQuill('confirmation', 'sendermessage')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                        <button onclick="insertVariable('confirmation', 'sendermessage')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
                                             + Message
                                         </button>
                                     </div>
-                                    <div id="email-wysiwyg-confirmation" style="height: 400px;"></div>
-                                    <p class="text-xs text-zinc-500 mt-2">Éditez le contenu comme dans un email. Les variables apparaissent comme des boutons colorés.</p>
+                                    <iframe id="email-wysiwyg-confirmation" class="w-full h-[500px] bg-white border-2 border-zinc-700 rounded-lg"></iframe>
+                                    <p class="text-xs text-zinc-500 mt-2">Aperçu du rendu HTML. Les modifications ne sont PAS synchronisées automatiquement - utilisez le bouton "Enregistrer" pour sauvegarder.</p>
                                 </div>
 
                                 <!-- View 3: Preview -->
@@ -778,24 +778,24 @@ require_once 'oauth-config.php';
                                 <div id="view-notification-wysiwyg" class="email-view hidden">
                                     <div class="mb-3 flex flex-wrap gap-2 p-3 bg-zinc-800 border border-zinc-700 rounded-lg">
                                         <span class="text-xs text-zinc-400 mr-2">Insérer une variable:</span>
-                                        <button onclick="insertVariableQuill('notification', 'sendername')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                        <button onclick="insertVariable('notification', 'sendername')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
                                             + Nom
                                         </button>
-                                        <button onclick="insertVariableQuill('notification', 'senderemail')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                        <button onclick="insertVariable('notification', 'senderemail')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
                                             + Email
                                         </button>
-                                        <button onclick="insertVariableQuill('notification', 'senderphone')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                        <button onclick="insertVariable('notification', 'senderphone')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
                                             + Téléphone
                                         </button>
-                                        <button onclick="insertVariableQuill('notification', 'sendertopic')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                        <button onclick="insertVariable('notification', 'sendertopic')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
                                             + Sujet
                                         </button>
-                                        <button onclick="insertVariableQuill('notification', 'sendermessage')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
+                                        <button onclick="insertVariable('notification', 'sendermessage')" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs hover:bg-emerald-500/30 transition-all">
                                             + Message
                                         </button>
                                     </div>
-                                    <div id="email-wysiwyg-notification" style="height: 400px;"></div>
-                                    <p class="text-xs text-zinc-500 mt-2">Éditez le contenu comme dans un email. Les variables apparaissent comme des boutons colorés.</p>
+                                    <iframe id="email-wysiwyg-notification" class="w-full h-[500px] bg-white border-2 border-zinc-700 rounded-lg"></iframe>
+                                    <p class="text-xs text-zinc-500 mt-2">Aperçu du rendu HTML. Les modifications ne sont PAS synchronisées automatiquement - utilisez le bouton "Enregistrer" pour sauvegarder.</p>
                                 </div>
 
                                 <!-- View 3: Preview -->
@@ -907,5 +907,6 @@ require_once 'oauth-config.php';
         window.GOOGLE_CLIENT_ID = '<?php echo defined("GOOGLE_CLIENT_ID") ? GOOGLE_CLIENT_ID : ""; ?>';
     </script>
     <script src="js/admin.js?v=<?php echo time(); ?>"></script>
+    <script src="js/email-templates.js?v=<?php echo time(); ?>"></script>
 </body>
 </html>

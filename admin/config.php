@@ -53,8 +53,8 @@ function sanitizeInput($data, $key = null) {
         return $sanitized;
     }
 
-    // Allow HTML for 'content' fields (used in legal section) - just remove scripts
-    if ($key === 'content') {
+    // Allow HTML for 'content' and 'html' fields (used in legal section and email templates) - just remove scripts
+    if ($key === 'content' || $key === 'html') {
         $clean = preg_replace('/<script\b[^>]*>(.*?)<\/script>/is', "", $data);
         return trim($clean);
     }

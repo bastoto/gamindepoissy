@@ -378,14 +378,14 @@
                         </div>
                     </div>
 
-                    <a href="mailto:contactlegamindepoissy@gmail.com" class="block">
+                    <a href="mailto:contactlegamindepoissy@gmail.com" class="block" data-contact-email-link>
                         <div class="flex gap-4 p-8 bg-zinc-800 rounded-lg hover:bg-zinc-700 transition-colors cursor-pointer">
                             <svg class="w-8 h-8 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                             </svg>
                             <div>
                                 <h3 class="text-accent text-lg mb-2 font-semibold" data-i18n="contact.email">Email</h3>
-                                <p class="text-zinc-300">contactlegamindepoissy@gmail.com</p>
+                                <p class="text-zinc-300" data-contact-email-text>contactlegamindepoissy@gmail.com</p>
                             </div>
                         </div>
                     </a>

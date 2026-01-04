@@ -1026,10 +1026,10 @@
             "googleMapsUrl": "https:\/\/www.google.com\/maps\/search\/?api=1&amp;query=18+Rue+du+8+Mai+1945,+78300+Poissy,+France"
         },
         "phone": {
-            "main": "0749118383",
-            "mobile": "+33 6 61 42 54 22"
+            "main": "0749118384",
+            "mobile": "+33 6 61 42 54 24"
         },
-        "email": "bastien.berardi@gmail.com",
+        "email": "contact@bastienberardi.website",
         "smtp": {
             "enabled": "1",
             "host": "smtp.gmail.com",
@@ -1043,11 +1043,11 @@
     "emailTemplates": {
         "confirmation": {
             "subject": "Merci pour votre message - Le Gamin de Poissy",
-            "html": "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><style>body{font-family:Arial,sans-serif;line-height:1.6;color:#333;margin:0;padding:0}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4af37;color:#000;padding:20px;text-align:center}.content{padding:20px;background:#f9f9f9}.footer{text-align:center;padding:20px;color:#666;font-size:12px}</style></head><body><div class=\"container\"><div class=\"header\"><h1>Le Gamin de Poissy</h1></div><div class=\"content\"><h2>Merci {{sendername}} !</h2><p>Nous avons bien reçu votre message concernant : <strong>{{sendertopic}}</strong></p><p>Nous vous répondrons dans les plus brefs délais à l'adresse : {{senderemail}}</p><hr><p><strong>Votre message :</strong></p><p>{{sendermessage}}</p></div><div class=\"footer\"><p>Le Gamin de Poissy - 34 Boulevard de la Paix, Poissy</p><p>Téléphone : 0749118383</p></div></div></body></html>"
+            "html": "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><style>body{font-family:Arial,sans-serif;line-height:1.6;color:#333;margin:0;padding:0}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4af37;color:#000;padding:20px;text-align:center}.content{padding:20px;background:#f9f9f9}.footer{text-align:center;padding:20px;color:#666;font-size:12px}<\/style><\/head><body style=\"min-height: 400px; font-family: Arial, sans-serif;\"><div class=\"container\"><div class=\"header\"><h1>Le Gamin de Poissy<\/h1><\/div><div class=\"content\"><h2>Merci {{sendername}} !<\/h2><p>Nous avons bien reçu votre message concernant : <strong>{{sendertopic}}<\/strong><\/p><p>Nous vous répondrons dans les plus brefs délais à l'adresse : <strong>{{senderemail}}<\/strong><\/p><hr><p><strong>Votre message :<\/strong><\/p><blockquote>{{sendermessage}}<\/blockquote><\/div><div class=\"footer\"><p>Le Gamin de Poissy - 34 Boulevard de la Paix, Poissy<\/p><p>Téléphone : 0749118383<\/p><\/div><\/div><\/body><\/html>"
         },
         "notification": {
             "subject": "Nouveau message de contact",
-            "html": "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><style>body{font-family:Arial,sans-serif;line-height:1.6;color:#333;margin:0;padding:0}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#1a1a1a;color:#d4af37;padding:20px}.content{padding:20px;background:#fff;border:1px solid #ddd}.field{margin-bottom:15px;padding:10px;background:#f9f9f9;border-left:3px solid #d4af37}.label{font-weight:bold;color:#666;display:block;margin-bottom:5px}</style></head><body><div class=\"container\"><div class=\"header\"><h2>📧 Nouveau message de contact</h2></div><div class=\"content\"><div class=\"field\"><span class=\"label\">Nom :</span>{{sendername}}</div><div class=\"field\"><span class=\"label\">Email :</span>{{senderemail}}</div><div class=\"field\"><span class=\"label\">Téléphone :</span>{{senderphone}}</div><div class=\"field\"><span class=\"label\">Sujet :</span>{{sendertopic}}</div><hr><div class=\"field\"><span class=\"label\">Message :</span><p>{{sendermessage}}</p></div></div></div></body></html>"
+            "html": "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><style>body{font-family:Arial,sans-serif;line-height:1.6;color:#333;margin:0;padding:0}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#333;color:#fff;padding:20px;text-align:center}.content{padding:20px;background:#fff;border:1px solid #ddd}.footer{text-align:center;padding:20px;color:#666;font-size:12px}<\/style><\/head><body style=\"min-height: 400px; font-family: Arial, sans-serif;\"><div class=\"container\"><div class=\"header\"><h1>Nouveau Contact<\/h1><\/div><div class=\"content\"><h2>Détails du message<\/h2><p><strong>Nom :<\/strong> {{sendername}} <\/p><p><strong>Email :<\/strong> {{senderemail}}<\/p><p><strong>Téléphone :<\/strong> {{senderphone}}<\/p><p><strong>Sujet :<\/strong> {{sendertopic}}<\/p><hr><p><strong>Message :<\/strong><\/p><blockquote>{{sendermessage}}<\/blockquote><\/div><div class=\"footer\"><p>Email automatique du site Le Gamin de Poissy<\/p><\/div><\/div><\/body><\/html>"
         }
     },
     "legal": {

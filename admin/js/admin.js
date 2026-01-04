@@ -412,9 +412,12 @@ function populateForm() {
 }
 
 // ===================================
-// EMAIL TEMPLATE MANAGEMENT WITH QUILL
+// EMAIL TEMPLATE MANAGEMENT - DISABLED (replaced by email-templates.js)
+// The Quill-based editor has been replaced by an iframe-based editor.
+// This code is kept for reference but is no longer used.
 // ===================================
 
+/*
 // Quill editor instances
 let quillConfirmation = null;
 let quillNotification = null;
@@ -481,16 +484,18 @@ window.switchView = function (type, view) {
         const quill = type === 'confirmation' ? quillConfirmation : quillNotification;
 
         if (quill && codeEditor) {
+            console.log('Syncing FROM WYSIWYG to code...');
             // Reconstruct full HTML from stored parts + Quill body content
             const head = window[`emailTemplate_${type}_head`] || '<!DOCTYPE html><html><head><meta charset="UTF-8"></head>';
             const bodyTag = window[`emailTemplate_${type}_bodyTag`] || '<body>';
             const bodyContent = quill.root.innerHTML;
             const tail = window[`emailTemplate_${type}_tail`] || '</body></html>';
 
-            // Only sync if Quill has actual content
-            if (bodyContent && bodyContent !== '<p><br></p>' && bodyContent.trim() !== '') {
-                codeEditor.value = head + bodyTag + bodyContent + tail;
-            }
+            console.log('Body content from Quill:', bodyContent.substring(0, 100));
+            console.log('Reconstructed HTML length:', (head + bodyTag + bodyContent + tail).length);
+
+            // Always sync - replace the code editor content completely
+            codeEditor.value = head + bodyTag + bodyContent + tail;
         }
     }
 
@@ -521,21 +526,42 @@ window.switchView = function (type, view) {
             // Quill can't handle full HTML documents - extract body content only
             const fullHtml = codeEditor.value;
 
+            console.log('=== QUILL LOADING DEBUG ===');
+            console.log('Full HTML length:', fullHtml.length);
+            console.log('Full HTML first 200 chars:', fullHtml.substring(0, 200));
+
             // Extract content between <body> tags
             const bodyMatch = fullHtml.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+            console.log('Body regex match:', bodyMatch ? 'FOUND' : 'NOT FOUND');
+
             const bodyContent = bodyMatch ? bodyMatch[1] : fullHtml;
+            console.log('Body content length:', bodyContent.length);
+            console.log('Body content first 200 chars:', bodyContent.substring(0, 200));
 
             // Store the full HTML template parts for later reconstruction
             window[`emailTemplate_${type}_head`] = fullHtml.substring(0, fullHtml.indexOf('<body'));
             window[`emailTemplate_${type}_bodyTag`] = bodyMatch ? bodyMatch[0].match(/<body[^>]*>/i)[0] : '<body>';
             window[`emailTemplate_${type}_tail`] = fullHtml.substring(fullHtml.lastIndexOf('</body>') + 7);
 
-            // Set only the body content in Quill
+            console.log('Stored head:', window[`emailTemplate_${type}_head`].substring(0, 100));
+            console.log('Stored body tag:', window[`emailTemplate_${type}_bodyTag`]);
+            console.log('Stored tail:', window[`emailTemplate_${type}_tail`].substring(0, 50));
+
+            // Set only the body content in Quill using proper API
             setTimeout(() => {
                 if (quill && quill.root) {
-                    quill.root.innerHTML = bodyContent;
+                    console.log('About to set Quill content using clipboard API...');
+                    // IMPORTANT: Completely clear Quill first to prevent duplication
+                    quill.setContents([{ insert: '\n' }]); // Empty delta
+                    quill.deleteText(0, quill.getLength()); // Delete all text
+                    // Use Quill's clipboard API to properly insert HTML
+                    quill.clipboard.dangerouslyPasteHTML(0, bodyContent);
+                    console.log('Quill content AFTER setting:', quill.root.innerHTML.substring(0, 200));
+                    console.log('=== END DEBUG ===');
                 }
             }, 100);
+        } else {
+            console.log('SKIPPED - Missing:', { quill: !!quill, codeEditor: !!codeEditor, value: codeEditor?.value?.length || 0 });
         }
     } else if (view === 'preview') {
         refreshPreview(type);
@@ -591,6 +617,8 @@ window.refreshPreview = function (type) {
     document.getElementById(`preview-subject-${type}`).textContent = subject;
     document.getElementById(`preview-html-${type}`).innerHTML = previewHtml;
 };
+
+*/  // END OF DISABLED QUILL CODE
 
 // ===================================
 // DYNAMIC MENU MANAGEMENT

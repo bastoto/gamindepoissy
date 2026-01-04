@@ -343,12 +343,12 @@ function renderContactInfo(contact) {
 
     // Update email
     if (contact.email) {
-        const emailLink = document.querySelector('a[href^="mailto:"]');
-        const emailText = document.querySelector('#contact p.text-zinc-300:last-of-type');
+        const emailLink = document.querySelector('[data-contact-email-link]');
+        const emailText = document.querySelector('[data-contact-email-text]');
         if (emailLink) {
             emailLink.href = `mailto:${contact.email}`;
         }
-        if (emailText && emailText.textContent.includes('@')) {
+        if (emailText) {
             emailText.textContent = contact.email;
         }
     }
