@@ -7,6 +7,9 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
+// Include storage abstraction layer
+require_once __DIR__ . '/storage.php';
+
 // Paths
 define('DATA_DIR', __DIR__ . '/data/');
 define('ADMIN_FILE', DATA_DIR . 'admin.json');
@@ -28,8 +31,17 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Helper function to read JSON file
+// Helper function to read JSON file (now uses storage abstraction)
 function readJsonFile($filepath) {
+    // Convert file path to storage key
+    $key = StorageManager::filePathToKey($filepath);
+    
+    if ($key) {
+        // Use storage manager for known config files
+        return StorageManager::get($key);
+    }
+    
+    // Fallback to direct file read for other files
     if (!file_exists($filepath)) {
         return null;
     }
@@ -37,8 +49,17 @@ function readJsonFile($filepath) {
     return json_decode($content, true);
 }
 
-// Helper function to write JSON file
+// Helper function to write JSON file (now uses storage abstraction)
 function writeJsonFile($filepath, $data) {
+    // Convert file path to storage key
+    $key = StorageManager::filePathToKey($filepath);
+    
+    if ($key) {
+        // Use storage manager for known config files
+        return StorageManager::set($key, $data);
+    }
+    
+    // Fallback to direct file write for other files
     $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     return file_put_contents($filepath, $json) !== false;
 }

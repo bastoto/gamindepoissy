@@ -86,8 +86,8 @@ function setupLanguageSelector() {
 // ===================================
 async function loadDynamicContent() {
     try {
-        // Load content from JSON with cache busting
-        const response = await fetch('admin/data/content.json?v=' + Date.now());
+        // Load content from API endpoint (works with both KV and JSON storage)
+        const response = await fetch('api/get-content.php?v=' + Date.now());
 
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);

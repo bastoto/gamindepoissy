@@ -1,15 +1,36 @@
 <?php
-/**
- * Contact Form Email Handler with Dual Email System
- * Sends confirmation to sender and notification to admin using HTML templates
- */
+// ===================================
+// CONTACT FORM HANDLER
+// ===================================
 
-// Set headers for JSON response
+// Include necessary files
+require_once __DIR__ . '/smtp_config.php';
+require_once __DIR__ . '/admin/storage.php';
+
+// FOR TESTING ONLY - Remove or comment out JSON response in production
 header('Content-Type: application/json');
 
-// Enable error reporting for debugging (disable in production)
-error_reporting(E_ALL);
+// Disable display errors for clean JSON response
 ini_set('display_errors', 0);
+error_reporting(E_ALL);
+
+// CORS headers (if needed for cross-origin requests)
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
+
+// Handle preflight requests
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit;
+}
+
+// Only accept POST requests
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['success' => false, 'message' => 'Method not allowed']);
+    exit;
+}
 
 // Load PHPMailer at the top
 require_once __DIR__ . '/vendor/autoload.php';
@@ -24,20 +45,11 @@ $response = [
 ];
 
 try {
-    // Check if request is POST
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        throw new Exception('Invalid request method');
-    }
-
-    // Load content configuration
-    $configFile = __DIR__ . '/admin/data/content.json';
-    if (!file_exists($configFile)) {
-        throw new Exception('Configuration file not found');
-    }
-
-    $config = json_decode(file_get_contents($configFile), true);
+    // Get configuration from storage (works with both KV and JSON)
+    $config = StorageManager::get('content_config');
+    
     if (!$config || !isset($config['contact']['email'])) {
-        throw new Exception('Email configuration not found');
+        throw new Exception('Configuration not found or invalid');
     }
 
     $toEmail = $config['contact']['email'];
