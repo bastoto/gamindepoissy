@@ -5,7 +5,6 @@
 
 // Include necessary files
 require_once __DIR__ . '/smtp_config.php';
-require_once __DIR__ . '/admin/storage.php';
 
 // FOR TESTING ONLY - Remove or comment out JSON response in production
 header('Content-Type: application/json');
@@ -45,9 +44,10 @@ $response = [
 ];
 
 try {
-    // Get configuration from storage (works with both KV and JSON)
-    $config = StorageManager::get('content_config');
-    
+    // Get configuration from JSON file
+    $contentFile = __DIR__ . '/admin/data/content.json';
+    $config = file_exists($contentFile) ? json_decode(file_get_contents($contentFile), true) : null;
+
     if (!$config || !isset($config['contact']['email'])) {
         throw new Exception('Configuration not found or invalid');
     }

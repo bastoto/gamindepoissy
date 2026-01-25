@@ -2,9 +2,7 @@
 // ===================================
 // PUBLIC API: GET CONTENT
 // ===================================
-// Serves website content from storage (KV or JSON)
-
-require_once __DIR__ . '/../admin/storage.php';
+// Serves website content from JSON file
 
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
@@ -16,10 +14,11 @@ ini_set('log_errors', 1);
 error_reporting(E_ALL);
 
 try {
-    // Get content from storage
-    $content = StorageManager::get('content_config');
-    
-    if ($content) {
+    // Get content from JSON file
+    $contentFile = __DIR__ . '/../admin/data/content.json';
+
+    if (file_exists($contentFile)) {
+        $content = json_decode(file_get_contents($contentFile), true);
         echo json_encode($content, JSON_UNESCAPED_UNICODE);
     } else {
         http_response_code(404);
